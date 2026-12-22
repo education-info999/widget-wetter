@@ -33,6 +33,7 @@ public final class Probe extends Activity {
   }
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b); FrameLayout f = new FrameLayout(this); setContentView(f);
+    if (getIntent().hasExtra("pin")) { android.appwidget.AppWidgetManager.getInstance(this).requestPinAppWidget(new android.content.ComponentName(this, Widget.class), null, null); return; }
     if (getIntent().hasExtra("nr")) { aufs(getIntent().getIntExtra("nr", 0)); return; }
     Object[][] l = {
       {"01_daheim_heute", "2026-12-22T14:00:00Z", 2, 4.0, 0.0, 374f, 204f, true}, {"02_schnee", "2027-01-15T11:00:00Z", 73, -4.0, 0.8, 374f, 204f, true}, {"03_regen", "2027-10-10T11:00:00Z", 63, 11.0, 2.0, 374f, 204f, true},
