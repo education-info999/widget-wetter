@@ -21,11 +21,15 @@ jobs:
           profile: pixel_7
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
+            adb shell cmd location set-location-enabled true
+            adb emu geo fix 11.184 48.892
             adb install -g alt.apk >> /tmp/a/p.txt 2>&1
             adb shell am start -W -n de.lengenfeld.wetter/.App >> /tmp/a/p.txt 2>&1
+            for i in 1 2 3 4 5 6 7 8 9 10 11 12; do adb emu geo fix 11.184 48.892; sleep 4; done
             sleep 25; adb exec-out screencap -p > /tmp/a/s1.png
             adb install -r app.apk >> /tmp/a/p.txt 2>&1
             adb shell am start -W -n de.lengenfeld.wetter/.App >> /tmp/a/p.txt 2>&1
+            for i in 1 2 3 4 5 6; do adb emu geo fix 11.184 48.892; sleep 4; done
             sleep 20; adb exec-out screencap -p > /tmp/a/s2.png
             adb logcat -d | grep -E "FATAL|AndroidRuntime.*lengenfeld" >> /tmp/a/p.txt || true
       - if: always()
