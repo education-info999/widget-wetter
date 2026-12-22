@@ -1,0 +1,249 @@
+# Name | Artikel in der deutschen Wikipedia | Umkreis km | Art (s See, b Berg/Landschaft, w Wahrzeichen)
+Altmühlsee|Altmühlsee|2.6|s
+Großer Brombachsee|Großer Brombachsee|3.2|s
+Kleiner Brombachsee|Kleiner Brombachsee|1.8|s
+Igelsbachsee|Igelsbachsee|1.5|s
+Hahnenkammsee|Hahnenkammsee|1.0|s
+Rothsee|Rothsee (Mittelfranken)|2.2|s
+Dennenloher See|Schloss Dennenlohe|1.2|s
+Dutzendteich|Dutzendteiche|0.9|s
+Wöhrder See|Wöhrder See|0.9|s
+Happurger See|Happurger See|1.2|s
+Starnberger See|Starnberger See|7|s
+Ammersee|Ammersee|7|s
+Chiemsee|Chiemsee|8|s
+Tegernsee|Tegernsee|3.5|s
+Schliersee|Schliersee (See)|2|s
+Königssee|Königssee|4|s
+Eibsee|Eibsee|1.8|s
+Walchensee|Walchensee|4.5|s
+Kochelsee|Kochelsee|3|s
+Staffelsee|Staffelsee|3|s
+Forggensee|Forggensee|4.5|s
+Alpsee|Alpsee (Schwangau)|1.2|s
+Großer Alpsee|Großer Alpsee|2|s
+Waginger See|Waginger See|4|s
+Großer Arbersee|Großer Arbersee|1.2|s
+Hintersee|Hintersee (Ramsau)|1.2|s
+Sylvensteinsee|Sylvensteinspeicher|2.5|s
+Wörthsee|Wörthsee (See)|2|s
+Bodensee|Bodensee|14|s
+Titisee|Titisee|1.5|s
+Schluchsee|Schluchsee|3|s
+Edersee|Edersee|5|s
+Müritz|Müritz|9|s
+Großer Wannsee|Großer Wannsee|1.5|s
+Maschsee|Maschsee|1.2|s
+Steinhuder Meer|Steinhuder Meer|4|s
+Laacher See|Laacher See|2|s
+Eckernförder Bucht|Eckernförder Bucht|5|s
+Gardasee|Gardasee|15|s
+Comer See|Comer See|14|s
+Lago Maggiore|Lago Maggiore|14|s
+Kalterer See|Kalterer See|1.5|s
+Pragser Wildsee|Pragser Wildsee|1.5|s
+Achensee|Achensee|4|s
+Wolfgangsee|Wolfgangsee|5|s
+Hallstätter See|Hallstätter See|4|s
+Wörthersee|Wörther See|7|s
+Attersee|Attersee (See)|8|s
+Mondsee|Mondsee (See)|5|s
+Traunsee|Traunsee|6|s
+Zeller See|Zeller See (Salzburg)|2|s
+Neusiedler See|Neusiedler See|14|s
+Vierwaldstättersee|Vierwaldstättersee|12|s
+Genfersee|Genfersee|20|s
+Bleder See|Bleder See|2|s
+Plitvicer Seen|Nationalpark Plitvicer Seen|7|s
+Hesselberg|Hesselberg|2|b
+Zwölf Apostel|Zwölf Apostel (Altmühltal)|0.9|b
+Altmühltal|Naturpark Altmühltal|1|b
+Donaudurchbruch|Weltenburger Enge|2|b
+Walberla|Ehrenbürg|1.8|b
+Ochsenkopf|Ochsenkopf (Fichtelgebirge)|2.5|b
+Schneeberg|Schneeberg (Fichtelgebirge)|1.5|b
+Großer Arber|Großer Arber|2|b
+Großer Rachel|Großer Rachel|2.5|b
+Wasserkuppe|Wasserkuppe|2|b
+Kreuzberg|Kreuzberg (Rhön)|2|b
+Zugspitze|Zugspitze|2.5|b
+Watzmann|Watzmann|4|b
+Wendelstein|Wendelstein (Berg)|2.5|b
+Nebelhorn|Nebelhorn|2.5|b
+Karwendel|Karwendel|10|b
+Wank|Wank (Berg)|2|b
+Herzogstand|Herzogstand|1.8|b
+Kampenwand|Kampenwand|2.5|b
+Brauneck|Brauneck|2.5|b
+Partnachklamm|Partnachklamm|1|b
+Jenner|Jenner (Berg)|2|b
+Feldberg|Feldberg (Berg)|3|b
+Belchen|Belchen (Schwarzwald)|2|b
+Brocken|Brocken|3|b
+Bastei|Bastei (Sächsische Schweiz)|1.5|b
+Fichtelberg|Fichtelberg|2|b
+Loreley|Loreley|1.5|b
+Kreidefelsen|Königsstuhl (Rügen)|2.5|b
+Externsteine|Externsteine|1|b
+Lüneburger Heide|Wilseder Berg|5|b
+Winterberg|Kahler Asten|2.5|b
+Großglockner|Großglockner|4|b
+Dachstein|Hoher Dachstein|4|b
+Ortler|Ortler|4|b
+Drei Zinnen|Drei Zinnen|3|b
+Seiser Alm|Seiser Alm|5|b
+Marmolata|Marmolata|4|b
+Matterhorn|Matterhorn|5|b
+Jungfraujoch|Jungfraujoch|5|b
+Mont Blanc|Mont Blanc|6|b
+Saalbach-Hinterglemm|Saalbach-Hinterglemm|5|b
+Kitzbühel|Kitzbühel|4|b
+Sölden|Sölden|6|b
+Ischgl|Ischgl|4|b
+Finale Ligure|Finale Ligure|5|b
+Cinque Terre|Cinque Terre|6|b
+Cliffs of Moher|Cliffs of Moher|4|b
+Vesuv|Vesuv|3|b
+Ätna|Ätna|10|b
+Teide|Teide|9|b
+Geirangerfjord|Geirangerfjord|8|b
+Preikestolen|Preikestolen|3|b
+Tatra|Hohe Tatra|10|b
+Kaiserburg Nürnberg|Nürnberger Burg|0.3|w
+Hauptmarkt Nürnberg|Schöner Brunnen (Nürnberg)|0.2|w
+Reichsparteitagsgelände|Kongresshalle (Nürnberg)|0.5|w
+Playmobil-FunPark|Playmobil-FunPark|0.6|w
+Schloss Neuschwanstein|Schloss Neuschwanstein|1|w
+Schloss Hohenschwangau|Schloss Hohenschwangau|0.4|w
+Schloss Linderhof|Schloss Linderhof|1|w
+Schloss Herrenchiemsee|Neues Schloss Herrenchiemsee|0.9|w
+Schloss Nymphenburg|Schloss Nymphenburg|0.7|w
+Olympiapark München|Olympiapark (München)|0.9|w
+Allianz Arena|Allianz Arena|0.7|w
+Englischer Garten|Englischer Garten (München)|0.6|w
+Wieskirche|Wieskirche|0.8|w
+Kloster Ettal|Kloster Ettal|0.8|w
+Kloster Andechs|Kloster Andechs|0.8|w
+Kloster Weltenburg|Kloster Weltenburg|0.5|w
+Befreiungshalle|Befreiungshalle|0.6|w
+Walhalla|Walhalla|0.8|w
+Regensburger Dom|Regensburger Dom|0.2|w
+Willibaldsburg|Willibaldsburg|0.5|w
+Burg Prunn|Burg Prunn|0.8|w
+Burg Harburg|Harburg (Schwaben)|0.8|w
+Bamberger Dom|Bamberger Dom|0.25|w
+Vierzehnheiligen|Basilika Vierzehnheiligen|0.8|w
+Kloster Banz|Kloster Banz|0.8|w
+Würzburger Residenz|Würzburger Residenz|0.35|w
+Festung Marienberg|Festung Marienberg|0.5|w
+Plönlein|Plönlein|0.15|w
+Burg Pottenstein|Burg Pottenstein|0.8|w
+Burg Hohenzollern|Burg Hohenzollern|1.2|w
+Schloss Lichtenstein|Schloss Lichtenstein (Württemberg)|0.8|w
+Ulmer Münster|Ulmer Münster|0.4|w
+Blautopf|Blautopf|0.5|w
+Heidelberger Schloss|Heidelberger Schloss|0.5|w
+Europa-Park|Europa-Park|1|w
+Freiburger Münster|Freiburger Münster|0.3|w
+Insel Mainau|Mainau|0.8|w
+Kölner Dom|Kölner Dom|0.4|w
+Schloss Drachenburg|Schloss Drachenburg|0.8|w
+Burg Eltz|Burg Eltz|1.2|w
+Deutsches Eck|Deutsches Eck|0.4|w
+Aachener Dom|Aachener Dom|0.3|w
+Zeche Zollverein|Zeche Zollverein|0.8|w
+Nürburgring|Nürburgring|3|w
+Wartburg|Wartburg|1|w
+Erfurter Dom|Erfurter Dom|0.4|w
+Völkerschlachtdenkmal|Völkerschlachtdenkmal|0.6|w
+Frauenkirche Dresden|Frauenkirche (Dresden)|0.25|w
+Zwinger|Zwinger (Dresden)|0.25|w
+Schloss Moritzburg|Schloss Moritzburg (Sachsen)|1|w
+Festung Königstein|Festung Königstein|1|w
+Brandenburger Tor|Brandenburger Tor|0.35|w
+Reichstag|Reichstagsgebäude|0.25|w
+Fernsehturm Berlin|Berliner Fernsehturm|0.4|w
+Museumsinsel|Museumsinsel (Berlin)|0.35|w
+Schloss Sanssouci|Schloss Sanssouci|0.8|w
+Speicherstadt|Speicherstadt|0.5|w
+Elbphilharmonie|Elbphilharmonie|0.35|w
+Holstentor|Holstentor|0.35|w
+Schweriner Schloss|Schweriner Schloss|0.5|w
+Bremer Marktplatz|Bremer Marktplatz|0.3|w
+Schloss Herrenhausen|Herrenhäuser Gärten|0.8|w
+Goslar|Kaiserpfalz Goslar|0.6|w
+Westerheversand|Leuchtturm Westerheversand|2|w
+Seebrücke Sellin|Seebrücke Sellin|0.8|w
+Sylt|Sylt|14|w
+Helgoland|Helgoland|3|w
+Norderney|Norderney|6|w
+Schloss Schönbrunn|Schloss Schönbrunn|0.7|w
+Stephansdom|Stephansdom|0.35|w
+Festung Hohensalzburg|Festung Hohensalzburg|0.4|w
+Hallstatt|Hallstatt|1.2|w
+Goldenes Dachl|Goldenes Dachl|0.2|w
+Stift Melk|Stift Melk|0.8|w
+Prager Burg|Prager Burg|0.5|w
+Karlsbrücke|Karlsbrücke|0.25|w
+Krumau|Český Krumlov|2|w
+Karlsbad|Karlsbad|3|w
+Eiffelturm|Eiffelturm|0.7|w
+Louvre|Louvre|0.5|w
+Notre-Dame|Kathedrale Notre-Dame de Paris|0.35|w
+Arc de Triomphe|Arc de Triomphe de l’Étoile|0.35|w
+Sacré-Cœur|Sacré-Cœur de Montmartre|0.4|w
+Schloss Versailles|Schloss Versailles|1.2|w
+Mont-Saint-Michel|Mont-Saint-Michel|2|w
+Straßburger Münster|Straßburger Münster|0.4|w
+Colmar|Colmar|3|w
+Pont du Gard|Pont du Gard|1|w
+Papstpalast|Papstpalast (Avignon)|0.5|w
+Kolosseum|Kolosseum|0.4|w
+Petersdom|Petersdom|0.6|w
+Trevi-Brunnen|Trevi-Brunnen|0.2|w
+Pantheon|Pantheon (Rom)|0.2|w
+Schiefer Turm von Pisa|Schiefer Turm von Pisa|0.6|w
+Dom von Florenz|Santa Maria del Fiore|0.4|w
+Markusplatz|Markusplatz|0.35|w
+Rialtobrücke|Rialtobrücke|0.2|w
+Mailänder Dom|Mailänder Dom|0.4|w
+Pompeji|Pompeji|1.2|w
+Amalfiküste|Amalfi|6|w
+Arena von Verona|Arena di Verona|0.4|w
+Sagrada Família|Sagrada Família|0.4|w
+Park Güell|Park Güell|0.4|w
+Alhambra|Alhambra|0.7|w
+Mezquita|Mezquita-Catedral de Córdoba|0.4|w
+Plaza de España|Plaza de España (Sevilla)|0.4|w
+Kathedrale von Palma|Kathedrale von Palma|0.6|w
+Torre de Belém|Torre de Belém|0.5|w
+Palácio da Pena|Palácio Nacional da Pena|1|w
+Big Ben|Palace of Westminster|0.4|w
+Tower Bridge|Tower Bridge|0.35|w
+Buckingham Palace|Buckingham Palace|0.4|w
+Stonehenge|Stonehenge|1.5|w
+Edinburgh Castle|Edinburgh Castle|0.5|w
+Atomium|Atomium|0.6|w
+Grand-Place|Grand-Place/Grote Markt (Brüssel)|0.3|w
+Brügge|Brügge|3|w
+Keukenhof|Keukenhof|1.2|w
+Kinderdijk|Windmühlen von Kinderdijk|2|w
+Akropolis|Akropolis (Athen)|0.5|w
+Meteora|Metéora|3|w
+Santorin|Santorin|9|w
+Dubrovnik|Dubrovnik|3|w
+Hagia Sophia|Hagia Sophia|0.4|w
+Parlament Budapest|Parlamentsgebäude (Budapest)|0.4|w
+Fischerbastei|Fischerbastei|0.3|w
+Schloss Bran|Schloss Bran|1|w
+Wawel|Wawel|0.5|w
+Marienburg|Ordensburg Marienburg|1|w
+Kleine Meerjungfrau|Kleine Meerjungfrau|0.4|w
+Nyhavn|Nyhavn|0.3|w
+Legoland|Legoland Billund|1|w
+Tallinner Altstadt|Tallinner Altstadt|0.8|w
+Luzern|Kapellbrücke|1.5|w
+Schloss Chillon|Schloss Chillon|0.8|w
+Rheinfall|Rheinfall|1.2|w
+Schloss Vaduz|Schloss Vaduz|1|w
+Rothenburg o.d. Tauber|Rothenburg ob der Tauber|3|w

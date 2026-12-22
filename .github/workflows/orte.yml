@@ -1,0 +1,16 @@
+name: Ortsfotos sammeln
+on:
+  push:
+    branches: [ortsfotos]
+permissions: {contents: write}
+jobs:
+  orte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - run: mkdir -p /tmp/a && pip install -q requests && (python3 orte/sammeln.py /tmp/a 2>&1 | tee /tmp/a/log.txt)
+      - if: always()
+        run: |
+          cd /tmp/a && git init -q -b test-orte && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Ortsfotos"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-orte
