@@ -1,0 +1,12 @@
+package t.t;
+import android.app.Activity;import android.appwidget.*;import android.content.*;import android.graphics.*;import android.os.Bundle;import android.util.Log;import android.widget.RemoteViews;import java.io.*;
+public class A extends Activity {
+  static RemoteViews v(Context x,int n){ RemoteViews v=new RemoteViews(x.getPackageName(),R.layout.w); v.setTextViewText(R.id.t,"n"+n); v.removeAllViews(R.id.k); v.addStableView(R.id.k,new RemoteViews(x.getPackageName(),R.layout.film),77); v.addStableView(R.id.k,new RemoteViews(x.getPackageName(),R.layout.zug),78); v.addStableView(R.id.k,new RemoteViews(x.getPackageName(),R.layout.blitz),79); v.removeAllViews(R.id.k2); v.addView(R.id.k2,new RemoteViews(x.getPackageName(),R.layout.film)); return v; }
+  @Override protected void onCreate(Bundle b){ super.onCreate(b);
+    if(getIntent().hasExtra("n")){ int n=getIntent().getIntExtra("n",0); AppWidgetManager m=AppWidgetManager.getInstance(this); m.updateAppWidget(new ComponentName(this,W.class),v(this,n)); finish(); return; }
+    new Thread(()->{ try{ BufferedReader r=new BufferedReader(new InputStreamReader(getAssets().open("shader.glsl"),"UTF-8")); StringBuilder s=new StringBuilder(); for(String z;(z=r.readLine())!=null;) s.append(z).append('\n');
+      Bitmap f=BitmapFactory.decodeStream(getAssets().open("winter.jpg")); int[][] g={{1080,590},{1080,1210}};
+      for(int i=0;i<2;i++){ long t0=System.currentTimeMillis(); try(Grafik q=new Grafik(g[i][0],g[i][1],s.toString())){ long t1=System.currentTimeMillis(); q.bild(0,f); q.wert("uH",g[i][1]/(float)g[i][0]); q.wert("uW",374f); q.wert("uHor",.145f); float zs=f.getWidth()/(float)f.getHeight(), zz=g[i][0]/(float)g[i][1]; float[] ca= zs>zz? new float[]{(1-zz/zs)/2,0,zz/zs,1}: new float[]{0,(1-zs/zz)*.5f,1,zs/zz}; q.wert("uCA",ca); q.wert("uCB",ca); q.wert("uHell",1);q.wert("uFarbe",1);q.wert("uTag",1);q.wert("uTiefe",1);q.wert("uBreit",1);q.wert("uNebel",.3f);q.wert("uBeschlag",.6f);q.wert("uT",50);
+        Bitmap a=q.male(0,0,g[i][0],g[i][1]); long t2=System.currentTimeMillis(); q.male(0,0,g[i][0],g[i][1]); long t3=System.currentTimeMillis(); Log.i("T","GL "+(t1-t0)+" "+(t2-t1)+" "+(t3-t2)); try(OutputStream o=new FileOutputStream(new File(getExternalFilesDir(null),"gl"+i+".png"))){a.compress(Bitmap.CompressFormat.PNG,100,o);} } }
+      }catch(Throwable e){Log.e("T","FEHLER",e);} Log.i("T","FERTIG"); runOnUiThread(()->AppWidgetManager.getInstance(this).requestPinAppWidget(new ComponentName(this,W.class),null,null)); }).start(); }
+}

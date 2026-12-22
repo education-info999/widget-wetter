@@ -1,0 +1,29 @@
+name: Technik
+on: {push: {branches: [technik]}}
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {api: ['34', '36', '37.0']}}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3   # v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: |
+          mkdir -p /tmp/aus; set -o pipefail; bash technik/bauen.sh /tmp/t0.apk 2>&1 | tee /tmp/aus/bau.txt
+          BT=$(ls -d $ANDROID_HOME/build-tools/3[5-9]* | sort -V | tail -1); keytool -genkeypair -keystore /tmp/t.jks -storepass android -keypass android -alias a -keyalg RSA -dname CN=Test -validity 100; $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/t.apk /tmp/t0.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d   # v2
+        continue-on-error: true
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash technik/test.sh
+      - name: Ergebnis ablegen
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
+        with: {name: "erg${{ matrix.api }}", path: /tmp/aus}
