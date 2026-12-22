@@ -1,0 +1,319 @@
+00 München -> München [Q1726] (5741 ms)
+   256 Stadtbild München.jpg
+   81 Aerial image of the Hofgarten München (view from the southeast).jpg
+   80 Aerial image of the headquarters of Munich Re (view from the southeast).jpg
+   79 Aerial image of Munich Residenz.jpg
+   76 Luftbild Muenchen Innenstadt II.jpg
+   74 Aerial image of the Blutenburg Castle (view from the southeast).jpg
+   74 Aerial image of the Badenburg (view from the south).jpg
+   72 Aerial image of the Academy of Fine Arts Munich.jpg
+01 Nürnberg -> Nürnberg [Q2090] (4196 ms)
+   224 Nuremberg, view from Sinwell Tower 2012.06.16 - panoramio.jpg
+   74 Nuremberg Aerial Castle.JPG
+   60 Nuremberg Aerial Tullnau Moegeldorf.JPG
+   60 Blick von der Nürnberger Burg 07.jpg
+   60 Nuremberg Aerial Plaerrer.JPG
+   60 Nuremberg Aerial Hauptmarkt.JPG
+   59 Nuremberg Aerial Bundesagentur Arbeit.JPG
+   57 Aerial Nuremberg Woehrder-See-Norikus.jpg
+02 Ingolstadt -> Ingolstadt [Q3004] (2646 ms)
+   234 Panorama von Ingolstadt.jpg
+   59 GER Ingolstadt Rathausplatz 013.jpg
+   47 Ingolstadt - 01-2013 - panoramio.jpg
+   38 Blick auf den Taschenturm und die Altstadt.jpg
+   36 HNO Zentrum Ingolstadt Brutarchitekt.jpg
+   34 GER Ingolstadt, Münster Zur Schönen Unserer Lieben Frau, Südturm, Aussicht 0025.jpg
+   33 GER Ingolstadt, Münster Zur Schönen Unserer Lieben Frau, Südturm, Aussicht 0026.jpg
+   33 Frühlingslandschaft - panoramio (1).jpg
+03 Augsburg -> Augsburg [Q2749] (2238 ms)
+   232 Plaza del Ayuntamiento, Augsburgo, Alemania, 2021-06-04, DD 32-34 HDR.jpg
+   76 Augsburg Luftbild.jpg
+   49 Das WashTec Firmengelände am Stadtrand der Augsburger Altstadt.jpg
+   44 Augsburg Hbf.JPG
+   40 Perlachturm Augsburg 06.jpg
+   35 Augsburg Schwalllech in der Schwibbogengasse ShiftN.jpg
+   32 Ruine Großbunker Arno Augsburg Wolfzahnau.jpg
+   32 Graffiti in Augsburg 5641 plakatieren verboten.jpg
+04 Regensburg -> Regensburg [Q2978] (2392 ms)
+   262 Regensburger Altstadt von oben .jpg
+   74 Aerial image of the Prüfening Abbey (view from the southwest).jpg
+   66 Regensburg 08 2006 2.jpg
+   65 Regensburg luftaufnahme 2019-10-31 2.jpg
+   65 Regensburg luftaufnahme 2019-10-31.jpg
+   62 Regensburg - panoramio (100).jpg
+   62 Regensburg - panoramio (34).jpg
+   62 Regensburg - panoramio (36).jpg
+05 Ansbach -> Ansbach [Q14859] (2690 ms)
+   222 Ansbach, Martin-Luther-Platz-001.jpg
+   90 Aerial image of the Orangerie Ansbach (view from the south).jpg
+   81 Aerial image of the Hofgarten Ansbach (view from the south).jpg
+   28 Ansbach, Johann-Sebastian-Bach-Platz-7-002.jpg
+   28 St. Gumbertus Ansbach 20220102 0468.jpg
+   28 Promenade, Neues Alexander-Tor Ansbach 20220106 0397.jpg
+   21 Ansbach, Karlsbader Straße und Berliner Straße 9 20241218 130202.jpg
+   21 Ansbach, Rügländer Straße-Weinberg 20241119 091436.jpg
+06 Eichstätt -> Eichstätt [Q252772] (6286 ms)
+   240 Eichstätt Blick vom Frauenberg 03.jpg
+   46 Eichstätt Blick vom Frauenberg 05.jpg
+   46 Eichstätt Blick vom Frauenberg 02.jpg
+   46 Eichstätt Blick vom Frauenberg 01.jpg
+   46 Eichstätt Blick vom Frauenberg 04.jpg
+   44 Eichstätt Residenzplatz (20326609594).jpg
+   44 Eichstätt Residenzplatz (20956529031).jpg
+   44 Luftbild Eichstätt, Germany (49877770626).jpg
+07 Donauwörth -> Donauwörth [Q53742] (2334 ms)
+   56 Donauwörth - Kalvarienberg - Donauwörth v NO 01.jpg
+   51 Panoramablick vom Donauwörther Münsterturm nach Südosten.jpg
+   48 Panoramic view of Donauwörth from the Schellenberg, March 2025 01.jpg
+   48 Panoramic view of Donauwörth from the Schellenberg, March 2025 02.jpg
+   48 Panoramic view of Donauwörth from the Schellenberg, March 2025 03.jpg
+   48 Panoramic view of Donauwörth from the Schellenberg, March 2025 04.jpg
+   43 Donauwörth - Münster und Heilig-Kreuz-Kirche rechts.jpg
+   43 Donauwörth - Münster links, Heiligkreuzkirche, Wörnitz.jpg
+08 Nördlingen -> Nördlingen [Q489902] (2409 ms)
+   222 Nördlingen 009.jpg
+   56 View from the Daniel tower of St. George’s Church in Nördlingen, 20250501 1241 8352.jpg
+   53 Noerdlingen Luftbild.JPG
+   46 View from the Daniel tower of St. George’s Church in Nördlingen, 20250501 1242 8359.jpg
+   43 Germany-Noerdlingen-Aerial.jpg
+   38 Nördlingen - panoramio (4).jpg
+   38 Nördlingen - panoramio (3).jpg
+   34 St-Georges-kirche - panoramio.jpg
+09 Dinkelsbühl -> Dinkelsbühl [Q491743] (3052 ms)
+   220 Dinkelsbuehl Kirchturm West.jpg
+   55 Altstadt, 91550 Dinkelsbühl, Germany - panoramio (1).jpg
+   55 Altstadt, 91550 Dinkelsbühl, Germany - panoramio.jpg
+   55 Altstadt, 91550 Dinkelsbühl, Germany - panoramio (2).jpg
+   48 Dinkelsbühl-Luftbild-2.jpg
+   48 Dinkelsbühl-Luftbild.jpg
+   40 Dinkelsbühl Altstadt Münster St. Georg-001.JPG
+   40 Dinkelsbühl Altstadt von Osten-001.JPG
+10 Rothenburg -> Rothenburg o.d. Tauber [Q153494] (2334 ms)
+   62 Burgweg Panorama vom Mühlacker Rothenburg ob der Tauber 20180216 014.jpg
+   62 Rothenburg ob der Tauber, Panorama von Westen-20160424-026.jpg
+   62 Rothenburg ob der Tauber, Panorama von Westen-20160424-009.jpg
+   62 Burgweg Panorama vom Spitalhof Rothenburg ob der Tauber 20180216 006.jpg
+   62 Rothenburg ob der Tauber, Panorama von Westen-20160424-022.jpg
+   62 Rothenburg ob der Tauber, Panorama von Westen-20160424-011.jpg
+   62 Rothenburg ob der Tauber, Panorama Alte Burg, Burgtor, Turm an der Fürbringerscheune-001.jpg
+   62 Burgweg Panorama vom Spitalhof Rothenburg ob der Tauber 20180216 013.jpg
+11 Schwabach -> Schwabach [Q14889] (1612 ms)
+   236 Schwabach Altstadt Mai 2021 4.jpg
+   58 Schwabach - Marktplatz 1.jpg
+   44 Schwabach Altstadt Mai 2021 3.jpg
+   44 Schwabach Altstadt Mai 2021 2.jpg
+   44 Schwabach Altstadt Mai 2021 1.jpg
+   33 Franzosenkirche Schwabach.jpg
+   27 Schwabach Gambrinus Bierbrunnen 110 P1051077 20200916.JPG
+   27 Schwabach Hochwassermarke1732 Spitalkirche 345 P1051076 20200916.JPG
+12 Roth -> Roth [Q504019] (8310 ms)
+   62 Roth (Zapfendorf) Luftbild-20250421-RM-170104.jpg
+   57 Roth (Mittelfranken) Marktplatz 2005.JPG
+   55 Roth (Zapfendorf) Kapelle aerial photo-20250421-RM-165937.jpg
+   52 Roth (Zapfendorf) Luftbild-20250421-RM-170136.jpg
+   27 Schlosspark Ratibor (27714508090).jpg
+   27 Schloss Ratibor (27369342203).jpg
+   27 Schloss Ratibor (28031530365).jpg
+   21 Unterrichtungstafel Triathlonregion Rothsee (2009).jpg
+13 Würzburg -> Würzburg [Q2999] (2212 ms)
+   262 Residenz Würzburg von oben.jpg
+   94 Aerial image of Würzburg Residence (view from the east).jpg
+   68 Wuerzburg Panorama.jpg
+   62 Über den Dächern von Würzburg.jpg
+   54 Würzburg, zicht op het noordelijke deel van de oostelijke Mainzijde foto6 2016-08-07 13.56.jpg
+   53 Dom R1.jpg
+   52 Würzburg, Germany - panoramio (7).jpg
+   51 Enjoying a coffee and looking the rain, Würzburg, 22 Aug 2010 - panoramio.jpg
+14 Bamberg -> Bamberg [Q3936] (2543 ms)
+   272 Bamberg Neue Residenz Luftbild-20230406-RM-162028.jpg
+   86 Bamberg Kirche Wunderburg Luftbild-20211031-RM-112625.jpg
+   80 Bamberg Altenburg Luftaufnahme-20221115-RM-112209.jpg
+   76 Bamberg Neue Residenz Luftbild-20230406-RM-162143.jpg
+   76 Bamberg Altenburg Luftaufnahme-20221115-RM-111739.jpg
+   72 GMS Gau Bamberg Luftaufnahme-20210618-RM-172018.jpg
+   72 Bamberg Luftbild-20211029-RM-153955.jpg
+   72 Bamberg Weyermann Luftbild-20240728-RM-162155.jpg
+15 Stuttgart -> Stuttgart [Q1022] (6683 ms)
+   94 Aerial image of the Old Castle Stuttgart (view from the east).jpg
+   80 Neues Schloss Schlossplatzspringbrunnen Jubiläumssäule Schlossplatz Stuttgart 2015 01.jpg
+   60 Aerial image of Solitude Palace (view from the northeast).jpg
+   58 Neues Schloss Schlossplatzspringbrunnen Jubiläumssäule Schlossplatz Stuttgart 2015 02.jpg
+   54 Stuttgart-Gaisburg Panorama.jpg
+   52 20210808 Panorama Stuttgart-West.jpg
+   50 Stuttgart Aerial view.jpg
+   48 Stuttgart-Vaihingen-aerial-view-Luftbild2.jpg
+16 Berlin -> Berlin [Q64, Q64] (2701 ms)
+   250 Cityscape Berlin.jpg
+   78 An aerial view of Berlin.jpg
+   74 Aerial image of Schloss Charlottenburg (view from the southwest).jpg
+   70 2009-09-22-luftbild-berlin-by-RalfR-10.jpg
+   68 Berlin Skyline from Berliner Dom Deutschland (19386183345).jpg
+   67 SkylineBerlin.JPG
+   64 Dec-2026-Berlin Skyline 05.jpg
+   63 Dec-2026-Berlin Skyline 03.jpg
+17 Hamburg -> Hamburg [Q1055, Q1055] (6072 ms)
+   246 Hamburg view St. Nikolai.jpg
+   76 Hamburg aerial 3.jpg
+   67 Neue Skyline Hamburg.JPG
+   62 Altstadt, Hamburg, Germany - panoramio (144).jpg
+   62 Hamburg Skyline (15289218984).jpg
+   60 Hamburg, Blick auf die Altstadt -- 2023 -- 6617-21.jpg
+   60 Ericushöft (Hamburg-HafenCity).14.12471.ajb.jpg
+   58 Hamburg city skyline.jpg
+18 Köln -> Köln [Q365] (3901 ms)
+   234 Stadtbild Köln (50MP).jpg
+   94 Blick über Alte Wache und Zeughaus Köln Richtung Westen mit Kölner Dom - Luftaufnahme-0054.jpg
+   78 Panorama Innerer Grüngürtel über Köln-Neustadt bis zum Kölner Dom-Altstadt - Luftbild.jpg
+   66 Köln-Altstadt, Rhein, Hohenzollernbrücke - Luftaufnahme-0073.jpg
+   66 Köln Dom Altstadt Luftbild - cologne aerial (24984614319).jpg
+   66 Köln Dom Altstadt Luftbild - cologne aerial (24725508443).jpg
+   66 Köln Dom Altstadt Luftbild - cologne aerial (24984631159).jpg
+   65 Köln-Altstadt-Nord - Luftaufnahme-0134.jpg
+19 Frankfurt -> Frankfurt a. Main [Q1794] (4154 ms)
+   256 Blick vom Kaiserdom über Frankfurt zur Skyline.jpg
+   84 Skyline Frankfurt am Main 2015.jpg
+   78 Skyline Frankfurt am Main 2019.jpg
+   78 Frankfurt am Main Skyline from Ignatz Bubis Bridge.jpg
+   75 Skyline Frankfurt am Main.jpg
+   70 Frankfurter Altstadt mit Skyline 2019.jpg
+   70 Frankfurter Altstadt mit Skyline 2012-04.jpg
+   68 Frankfurt am Main, zuidelijk deel van de Ignatz Bubis Brücke met skyline op achtergrond IMG 1494 2024-05-26 11.49.jpg
+20 Dresden -> Dresden [Q1731] (2410 ms)
+   254 Dresden-Elbpanorama-Staendehaus-Residenz-Hofkirche-Zwinger-gje.jpg
+   76 Luftbild Dresden-Altstadt 10.jpg
+   74 Aerial image of Schlosspark Pillnitz (view from the southwest).jpg
+   74 Aerial image of Schlosspark Pillnitz (view from the south).jpg
+   64 Aerial image of Schlosspark Pillnitz (view from the southeast).jpg
+   63 Luftbild Dresden-Altstadt 22 mit Elbe, Fährschiffen, Terrassenufer, Carolabrücke, Königsufer und Carolaplatz (cropped).jpg
+   58 Dresden Neumarkt Ausgrabungen Luftbild 2014-03-29.jpg
+   56 01067 Dresden, Frauenkirche Panorama Westen 2023-06-10.jpg
+21 Passau -> Passau [Q4190] (2206 ms)
+   92 Aerial image of Passau.jpg
+   59 Passau - Dom (1).JPG
+   54 Passau Donau-Inn-Zusammenfluss Panorama.jpg
+   51 Passau - panoramio (1).jpg
+   49 Passau aerial view 2.jpg
+   48 Passau Donauufer Stadtpanorama.JPG
+   48 Dreiflüsseeck-Passau-Aerial (P1140080E).jpg
+   47 Panorama Passau 14.JPG
+22 Garmisch -> Garmisch-Partenkirchen [Q127043] (2341 ms)
+   205 Garmisch P.jpg
+   69 Garmisch-Partenkirchen (Luftbild).jpg
+   43 20100923075442!Garmisch-Partenkirchen (Luftbild bearb Sp).jpg
+   34 Zugspitze - panoramio (5).jpg
+   34 Blick auf Garmisch v d Daxkapelle aus.jpg
+   34 Garmisch Blick auf Zugspitze.jpg
+   30 Garmisch-Partenkirchen and mountain.jpg
+   29 Garmisch-Partenkirchen.JPG
+23 Dollnstein -> Dollnstein [Q521067] (1313 ms)
+   56 2017 Dollnstein 01.jpg
+   42 Blick auf Dollnstein.jpg
+   30 2017 Dollnstein 02.jpg
+   30 Dollnstein EI 035.JPG
+   30 Dollnstein EI 041.JPG
+   30 Dollnstein EI 031.JPG
+   21 Dollnstein - Marktbefestigung.jpg
+   20 GER Dollnstein, Trockenhänge 011.jpg
+24 Wemding -> Wemding [Q502758] (2305 ms)
+   69 Wemding - Marktplatz mit histor. Rathaus links.jpg
+   44 Panorama of the Nördlinger Ries and the Maria Brünnlein seen from Wemding, March 2025 02.jpg
+   44 Panorama of the Nördlinger Ries and the Maria Brünnlein seen from Wemding, March 2025 04.jpg
+   44 Panorama of the Nördlinger Ries and the Maria Brünnlein seen from Wemding, March 2025 03.jpg
+   44 Panorama of the Nördlinger Ries and the Maria Brünnlein seen from Wemding, March 2025 01.jpg
+   43 Wemding - Marktplatz mit histor. Rathaus links02.jpg
+   34 Marktplatz Wemding.jpg
+   28 Wemding - Stadttor.jpg
+25 Hilpoltstein -> Hilpoltstein [Q521132] (1507 ms)
+   69 Hilpoltstein - Rathaus 1417.JPG
+   30 Hilpoltstein HIP 023.jpg
+   30 Hilpoltstein HIP 022.jpg
+   30 Hilpoltstein HIP 050.jpg
+   30 Hilpoltstein HIP 021.jpg
+   30 Hilpoltstein HIP 019.jpg
+   30 Hilpoltstein HIP 078.jpg
+   30 Hilpoltstein HIP 067.jpg
+26 Salzburg -> Salzburg [Q34713, Q43325] (3056 ms)
+   264 Salzburg Altstadt Panorama 20170409 01.jpg
+   94 Aerial image of Hohensalzburg Fortress (view from the southwest).jpg
+   84 Aerial view of Salzburg 6.jpg
+   84 Aerial view of Salzburg 5.jpg
+   78 Salzburg Altstadt Panorama 20240728 Blau P.jpg
+   78 Salzburg Altstadt Panorama 20170409 02.jpg
+   78 Salzburg Altstadt Panorama 20240728 Gold P.jpg
+   76 Festung Hohensalzburg aerial view 003.jpg
+27 Innsbruck -> Innsbruck [Q18412690, Q1735] (1633 ms)
+   255 Innsbruck aerial view of the old city.jpg
+   99 Aerial view of Innsbruck 01.jpg
+   74 Innsbruck - panoramio (45).jpg
+28 Riva -> Riva del Garda [Q194136] (3167 ms)
+   240 Riva del Garda, Province of Trento, Italy - panoramio (4).jpg
+   48 View to Riva del Garda - panoramio.jpg
+   48 Riva del Garda, Province of Trento, Italy - panoramio (11).jpg
+   48 View to Riva del Garda - panoramio (1).jpg
+   48 Nago-Torbole Blick auf Riva del Garda.jpg
+   45 Riva del Garda , Panorama - panoramio.jpg
+   42 Riva del Garda - Altstadt (13) - Uferpromenade (35740962173).jpg
+   42 Riva del Garda - Altstadt (25) - Uferpromenade (23922533008).jpg
+29 Finale Ligure -> Finale Ligure [Q270737] (1199 ms)
+   46 Finale Ligure.JPG
+   42 Finale Ligure SV (panorama da Capra Zoppa direzione levante) - panoramio.jpg
+   35 Finale Ligure-panorama1.jpg
+   32 Finale Ligure-panorama.JPG
+   30 Veduta su Finale Ligure dalla Fortezza di Castelfranco.jpg
+   26 Finalborgo panorama.jpg
+   26 Finalborgo.jpeg
+   21 Castello - panoramio.jpg
+30 Paris -> Paris [Q90, Q90] (4555 ms)
+   222 La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg
+   62 Paris Paris Skyline (37328639624).jpg
+   61 Aerial photographs of Paris IMG 0075.JPG
+   61 Aerial photographs of Paris IMG 0082.JPG
+   59 Paris aerial view (1).JPG
+   58 Panorama of the Paris Skyline 4.jpg
+   58 Panorama of the Paris Skyline 5.jpg
+   54 View from Printemps, south west towards the Eiffel Tower, Paris 5 September 2008.jpg
+31 Lissabon -> Lissabon [Q597] (2854 ms)
+   218 Aerial photograph of Lisbon 3.jpg
+   62 Lisbon from above (34720208840).jpg
+   62 Aerial photograph of Lisbon 2.jpg
+   56 View from Castelo de S. Jorge - Lisbon - Portugal.jpg
+   56 View of Lisbon and Tejo - 01.jpg
+   40 Panorama with Nossa Senhora da Penha de França Convent at sunrise, Lisbon, Portugal julesvernex2.jpg
+   40 View of Lisbon from the Chiado.jpg
+   39 Alfama, Lisbon (DSC03373).jpg
+32 Prag -> Prag [Q1085, Q1085] (2843 ms)
+   253 20190817 View of Prague Castle from Petřín 1345 5542.jpg
+   72 View of Prague and St. Vitus Cathedral from Vyšehrad. Czech Republic.jpg
+   66 Prag, Blick von der Prager Burg -- 2019 -- 6672-5.jpg
+   54 The Vltava, Charles Bridge, Old Town Bridge Tower and Church of St. Francis of Assisi. Prague, Czech Republic.jpg
+   47 Pražský hrad Prague Castle - View from Petrin Tower (32700536812).jpg
+   46 Vltava river in Prague.jpg
+   44 130 00 Prague 3, Czech Republic - panoramio (17).jpg
+   44 Praha Panorama from Petřín 20170430.jpg
+33 Windsbach -> Windsbach [Q502441] (1576 ms)
+   30 Windsbach13.JPG
+   29 Windsbach14.JPG
+   29 Windsbach37.JPG
+   22 Windsbach 3219.jpg
+   22 Windsbach 2715.jpg
+   21 Moosbach (Windsbach) 2.jpg
+   14 Sauernheim 2672.jpg
+   7 Gersbach (Mitteleschenbach) 3365.jpg
+34 Neumarkt -> Neumarkt i.d. Oberpfalz [Q14887] (3074 ms)
+   42 Neumarkt Oberpfalz 11052008.jpg
+   40 GER — BY — Oberpfalz — Lkr. NM — Neumarkt in der Oberpfalz — Stadtpark (ehemalige Schlossschanze) — Mattes 2022-02-24.jpg
+   34 Stauf - Blick auf Neumarkt 005.jpg
+   34 Stauf - Blick auf Neumarkt 003.jpg
+   34 Stauf - Blick auf Neumarkt 001.jpg
+   34 Stauf - Blick auf Neumarkt 002.jpg
+   34 Blick vom Riesenrad auf Neumarkt 010.jpg
+   34 Blick vom Riesenrad auf Neumarkt 011.jpg
+35 Spalt -> Spalt [Q312335] (1598 ms)
+   240 Spalt Stadtansicht.jpg
+   52 Fünfbronn (Spalt) Luftaufnahme (2020).jpg
+   50 St. Nikolaus (Spalt) D-5-76-147-145 01.jpg
+   48 Blick auf das Plateau von Burg Sandeskron.jpg
+   46 Keilberg (Spalt) Luftaufnahme (2020).jpg
+   36 Spalt 002.jpg
+   32 Rathaus Spalt.jpg
+   32 Riesen-Holzstühle zum Relaxen - panoramio.jpg
