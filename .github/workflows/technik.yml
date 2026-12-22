@@ -25,5 +25,6 @@ jobs:
           script: bash technik/test.sh
       - name: Ergebnis ablegen
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
-        with: {name: "erg${{ matrix.api }}", path: /tmp/aus}
+        run: |
+          cd /tmp/aus && git init -q -b t-${{ github.run_number }}-${{ matrix.api }} && git add -A . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm t
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" t-${{ github.run_number }}-${{ matrix.api }}
