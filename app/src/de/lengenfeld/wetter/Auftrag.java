@@ -22,7 +22,8 @@ public final class Auftrag extends JobService {
 
   @Override public boolean onStartJob(JobParameters p) {
     new Thread(() -> {
-      try { new Daten(this).auffrischen(p.getJobId() == SOFORT); } finally { jobFinished(p, false); }
+      boolean gut = false;
+      try { gut = new Daten(this).auffrischen(p.getJobId() == SOFORT); } finally { jobFinished(p, !gut); }   // bei einem Fehler versucht es Android nach kurzer Pause noch einmal
     }, "auffrischen").start();
     return true;
   }

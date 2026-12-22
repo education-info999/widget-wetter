@@ -59,6 +59,7 @@ final class Daten {
         CancellationSignal ende = new CancellationSignal();
         m.getCurrentLocation(a, ende, Runnable::run, l -> { r.set(l); fertig.countDown(); });
         if (!fertig.await(a.equals(LocationManager.GPS_PROVIDER) ? 25 : 12, TimeUnit.SECONDS)) ende.cancel();
+        android.util.Log.i("Wetter", a + ": " + (r.get() == null ? "kein neuer Wert" : "Wert, " + Math.round(r.get().getAccuracy()) + " m, " + (System.currentTimeMillis() - r.get().getTime()) / 1000 + " s alt"));
         if (brauchbar(r.get(), 10)) return r.get();
         Location l = m.getLastKnownLocation(a);
         if (brauchbar(l, 120) && (beste == null || l.getTime() > beste.getTime())) beste = l;
@@ -83,11 +84,13 @@ final class Daten {
   boolean auffrischen(boolean jetzt) {
     synchronized (SPERRE) {
       boolean gut = true;
+      long start = System.currentTimeMillis();
       try {
         Ort alt = ort(), o = bestimme(alt);
         boolean neu = !o.key().equals(alt.key()) || !p.contains("wetter");
         if (jetzt || neu || System.currentTimeMillis() - p.getLong("geladen", 0) > 25 * Wetter.MIN) {
-          JSONObject w = Netz.json(Wetter.adresseWetter(o));
+          JSONObject w;
+          try { w = Netz.json(Wetter.adresseWetter(o)); } catch (java.io.IOException e) { Thread.sleep(1500); w = Netz.json(Wetter.adresseWetter(o)); }   // ein kurzer Aussetzer kostet nicht gleich den ganzen Durchgang
           JSONObject poll = still(Wetter.adressePollen(o)), dwd = still(Wetter.adresseDwd(o));
           long t = System.currentTimeMillis();
           new Wetter(o, w, poll, dwd, t);   // prüft das Format und setzt die Zeitzone des Orts; erst dann wird gewechselt
@@ -96,9 +99,10 @@ final class Daten {
           if (dwd != null) e.putString("dwd", dwd.toString()); else if (neu) e.remove("dwd");
           e.commit();
         } else if (!o.daheim) p.edit().putString("ort", o.speichern().toString()).commit();
-      } catch (Exception e) { gut = false; }
+      } catch (Exception e) { gut = false; android.util.Log.w("Wetter", "Laden: " + e); }
       Widget.alle(x);
       Ort o = ort();
+      android.util.Log.i("Wetter", "Stand " + (o.daheim ? "daheim" : "unterwegs") + ", Standort " + p.getString("lage", "") + ", gut " + gut + ", " + (System.currentTimeMillis() - start) + " ms");
       if (!o.daheim && !o.offen && !fotoKey(o).equals(p.getString("fotokey", ""))) {
         try {
           List<Foto> l = Foto.suche(o);
