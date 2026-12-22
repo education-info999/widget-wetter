@@ -1,0 +1,33 @@
+name: Signatur pruefen
+on:
+  push:
+    branches: [pruefung2]
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/3[5-9]* | sort -V | tail -1)
+          mkdir /tmp/a; ($BT/apksigner verify --verbose --print-certs --min-sdk-version 31 app.apk; $BT/zipalign -c -v 4 app.apk | tail -1; $BT/aapt2 dump badging app.apk | grep -E "package|permission|Sdk") > /tmp/a/p.txt 2>&1 || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-k.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install alt.apk >> /tmp/a/p.txt 2>&1
+            adb install -r app.apk >> /tmp/a/p.txt 2>&1
+            adb shell am start -W -n de.lengenfeld.wetter/.App >> /tmp/a/p.txt 2>&1
+            sleep 25; adb exec-out screencap -p > /tmp/a/s1.png
+            adb shell input tap 540 1140; sleep 4; adb exec-out screencap -p > /tmp/a/s2.png
+            adb logcat -d | grep -E "FATAL|AndroidRuntime.*lengenfeld" >> /tmp/a/p.txt || true
+      - if: always()
+        run: |
+          cd /tmp/a && git init -q -b test-pruefung && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm p
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-pruefung
