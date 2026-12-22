@@ -11,6 +11,7 @@ import org.json.*;
 
 /** Nur im Testbau: malt erfundene Wetterlagen in verschiedenen Größen als Bilder. */
 public final class Probe extends Activity {
+  @Override protected void onStop() { super.onStop(); if (getIntent().hasExtra("pin")) finish(); }
   /** Setzt ein Beispielwetter in das echte Widget auf dem Startbildschirm. */
   private void aufs(int nr) {
     new Thread(() -> { try {

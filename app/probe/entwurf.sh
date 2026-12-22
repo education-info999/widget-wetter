@@ -21,12 +21,9 @@ done
 adb shell input keyevent HOME; sleep 8; adb exec-out screencap -p > $A/start.png; adb shell dumpsys appwidget | sed -n '/^Widgets/,/^Hosts/p' > $A/appwidget.txt
 adb logcat -c
 for n in ${NUMMERN:-$(seq 1 22)}; do
-  adb shell am start -n $P/.Probe --ei nr $n; for i in $(seq 30); do adb logcat -d -s Probe | grep -q -E "(AUF|FEHLER) $n( |$)" && break; sleep 1; done
-  adb shell input keyevent HOME; sleep 5; for k in 1 2 3; do adb exec-out screencap -p > $A/w/$(printf %02d $n)_$k.png; sleep 1; done
+  adb shell am start -f 0x18000000 -n $P/.Probe --ei nr $n; for i in $(seq 30); do adb logcat -d -s Probe | grep -q -E "(AUF|FEHLER) $n( |$)" && break; sleep 1; done
+  adb shell input keyevent HOME; sleep 3; for k in 1 2; do adb exec-out screencap -p > $A/w/$(printf %02d $n)_$k.png; sleep 1; done
 done
-for n in ${FILME:-5 7 17}; do adb shell am start -n $P/.Probe --ei nr $n; sleep 9; adb shell input keyevent HOME; sleep 3; adb shell screenrecord --bit-rate 9000000 --time-limit 14 /sdcard/f$n.mp4; adb pull /sdcard/f$n.mp4 $A/film$n.mp4; done
-adb logcat -d | grep -E "Probe|$P|AndroidRuntime|Wetter|RemoteViews|AppWidget|AnimatedImage" | tail -150 | cut -c1-300 > $A/log.txt
-python3 - <<'PY'
-import glob,subprocess
-PY
+for n in ${FILME:-5 7 17}; do adb shell am start -f 0x18000000 -n $P/.Probe --ei nr $n; sleep 9; adb shell input keyevent HOME; sleep 3; adb shell screenrecord --bit-rate 9000000 --time-limit 14 /sdcard/f$n.mp4; adb pull /sdcard/f$n.mp4 $A/film$n.mp4; done
+adb logcat -d | grep -E "Probe|$P|AndroidRuntime|Wetter|RemoteViews|AppWidget|AnimatedImage" | grep -v -E "WindowManager|InputManager|CoreBackPreview|SplashScreen" | tail -300 | cut -c1-300 > $A/log.txt
 true
