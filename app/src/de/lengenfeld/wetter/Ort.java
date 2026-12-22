@@ -8,7 +8,7 @@ import org.json.JSONObject;
 
 /** Ort: im Landkreis Weißenburg-Gunzenhausen immer Lengenfeld, außerhalb der Ort, an dem man ist. */
 final class Ort {
-  String name = "Lengenfeld", tz = "Europe/Berlin", stadt = "";
+  String name = "Lengenfeld", tz = "Europe/Berlin", stadt = "", basis = "", fest = "";   // basis: Ortsname ohne See oder Berg; fest: Bildpfad aus der Fotoliste
   double lat = 49.006, lon = 10.871;
   boolean daheim = true, bayern = true, offen = false;
   List<String> ids = new ArrayList<>();
@@ -81,14 +81,19 @@ final class Ort {
   }
 
   JSONObject speichern() throws Exception {
-    return new JSONObject().put("name", name).put("stadt", stadt).put("tz", tz).put("lat", lat).put("lon", lon).put("daheim", daheim).put("bayern", bayern).put("offen", offen).put("ids", new JSONArray(ids)).put("am", am);
+    return new JSONObject().put("name", name).put("basis", basis).put("fest", fest).put("stadt", stadt).put("tz", tz).put("lat", lat).put("lon", lon).put("daheim", daheim).put("bayern", bayern).put("offen", offen).put("ids", new JSONArray(ids)).put("am", am);
   }
 
   static Ort laden(String s) {
     try {
       JSONObject j = Netz.objekt(s);
-      if (j.optBoolean("daheim", true)) return heim();
       Ort o = new Ort();
+      if (j.optBoolean("daheim", true)) {
+        String f = j.optString("fest"), n = Netz.text(j.optString("name"), 28);
+        if (!f.isEmpty() && f.length() < 900 && !n.isEmpty()) { o.name = n; o.fest = f; o.basis = "Lengenfeld"; o.am = j.optLong("am"); }
+        return o;
+      }
+      o.basis = Netz.text(j.optString("basis"), 28); o.fest = j.optString("fest").length() < 900 ? j.optString("fest") : "";
       o.daheim = false; o.lat = j.getDouble("lat"); o.lon = j.getDouble("lon"); o.name = Netz.text(j.optString("name"), 28); o.stadt = Netz.text(j.optString("stadt"), 60);
       o.tz = zone(j.optString("tz"), "Europe/Berlin"); o.bayern = j.optBoolean("bayern"); o.offen = j.optBoolean("offen"); o.am = j.optLong("am");
       JSONArray a = j.optJSONArray("ids");

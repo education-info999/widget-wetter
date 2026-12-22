@@ -55,7 +55,7 @@ public final class Widget extends AppWidgetProvider {
     z.radius = x.getResources().getDimension(android.R.dimen.system_app_widget_background_radius) / x.getResources().getDisplayMetrics().density;
     if (o.ecken >= 0) z.radius = o.ecken;
     v.setViewOutlinePreferredRadius(android.R.id.background, z.radius, android.util.TypedValue.COMPLEX_UNIT_DIP);
-    String key = w.geladen + "|" + w.now / 60000 + "|" + w.ort.key() + "|" + b + "x" + h + "|" + o.key() + "|" + w.t + "," + w.c + "," + w.lichtFest + "|" + (foto == null ? "" : foto.getWidth() + d.p.getString("fotovon", "") + d.p.getInt("fotonr", 0));
+    String key = w.geladen + "|" + w.now / 60000 + "|" + w.ort.key() + w.ort.name + "|" + b + "x" + h + "|" + o.key() + "|" + w.t + "," + w.c + "," + w.lichtFest + "|" + (foto == null ? "" : foto.getWidth() + d.p.getString("fotovon", "") + d.p.getInt("fotonr", 0));
     Zeichner alt0 = letzter;
     if (key.equals(letzterKey) && letztesBild != null && alt0 != null) { z.ortX = alt0.ortX; z.ortY = alt0.ortY; z.ortSichtbar = alt0.ortSichtbar; } else { letztesBild = z.hintergrund(foto); letzterKey = key; letzter = z; }
     v.setImageViewBitmap(R.id.bild, letztesBild);

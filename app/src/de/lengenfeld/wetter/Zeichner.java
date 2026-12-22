@@ -67,7 +67,7 @@ final class Zeichner {
     if (foto != null) {
       float z = Math.max(W / foto.getWidth(), H / foto.getHeight()), bw = W / z, bh = H / z, x = (foto.getWidth() - bw) / 2, y = (foto.getHeight() - bh) * o.ausschnitt;
       c.drawBitmap(foto, new Rect(Math.round(x), Math.round(y), Math.round(x + bw), Math.round(y + bh)), alles, fp);
-      if (o.fenster && w.ort.daheim && licht < 0.75) fenster(c, 1 - licht / 0.75, z, x, y, foto.getWidth() / 1672f);
+      if (o.fenster && w.ort.daheim && w.ort.fest.isEmpty() && licht < 0.75) fenster(c, 1 - licht / 0.75, z, x, y, foto.getWidth() / 1672f);
     } else {
       int[] f = licht < 0.3 ? new int[] {0xFF2A4478, 0xFF24365C, 0xFF0C1322} : w.c <= 1 ? new int[] {0xFF3F86C9, 0xFFA9D2EE, 0xFF5D7F8E} : w.c == 2 ? new int[] {0xFF5789B5, 0xFFB7CFE0, 0xFF5F7885} : new int[] {0xFF5D6B79, 0xFF9DABB7, 0xFF4D5A64};
       fp.setShader(new LinearGradient(0, 0, 0, H, f, new float[] {0, 0.65f, 1}, Shader.TileMode.CLAMP));
@@ -390,8 +390,8 @@ final class Zeichner {
     Random r = new Random(w.now / (15 * Wetter.MIN)); float y0 = oben(), y1 = Math.max(y0 + 10, H - unten()); int m = w.monat(); boolean trocken = !Wetter.nass(w.c) && !Wetter.schnee(w.c), klima = w.ort.daheim || (w.ort.lat > 42 && w.ort.lat < 58);
     if (o.sterne && w.tageslicht() < 0.35 && w.c <= 2) {
       double blass = 1 - 0.7 * w.blau();
-      for (int i = 0; i < 34; i++) c.drawCircle(6 + r.nextFloat() * (W - 12), y0 + 2 + r.nextFloat() * (y1 - y0) * 0.5f, 0.4f + r.nextFloat() * 0.6f, voll(h((0.35 + 0.5 * r.nextDouble()) * blass)));
-      mond(c, W * 0.84f, y0 + 16, 8);
+      for (int i = 0; i < 34; i++) c.drawCircle(6 + r.nextFloat() * (W - 12), H * (0.012f + 0.1f * r.nextFloat()), 0.4f + r.nextFloat() * 0.6f, voll(h((0.35 + 0.5 * r.nextDouble()) * blass)));
+      mond(c, W * 0.72f, Math.max(9, H * 0.075f), 6);   // oben am Himmel, nicht über den Häusern
     }
     if (!w.nacht && w.c <= 1) { Paint p = new Paint(); p.setShader(new RadialGradient(W * 0.08f, H * 0.04f, W * 0.42f, mitAlpha(0xFFD68C, 0.22 + 0.1 * w.gold()), mitAlpha(0xFFD68C, 0), Shader.TileMode.CLAMP)); c.drawRect(0, 0, W, H, p); }
     if (Wetter.nass(w.c)) for (int i = 0; i < Math.round(12 * o.effekte); i++) { float x = 8 + r.nextFloat() * (W - 16), y = y0 + 5 + r.nextFloat() * (y1 - y0 - 10), g = 1.8f + r.nextFloat() * 2.4f; c.drawCircle(x, y, g, voll(0x33D7E8FA)); c.drawCircle(x, y, g, strich(h(0.5), 0.8f)); c.drawCircle(x - g * 0.35f, y - g * 0.35f, g * 0.28f, voll(h(0.75))); }

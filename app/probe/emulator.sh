@@ -11,6 +11,8 @@ adb shell cmd location set-location-enabled true
 ort() { for i in 1 2 3 4 5 6; do adb emu geo fix $2 $3; sleep 1; done; adb shell am force-stop $P; adb shell am start -n $P/.App; for i in $(seq 8); do adb emu geo fix $2 $3; sleep 4; done; sleep 12; adb exec-out screencap -p > $A/$1.png; }
 ort app1_muenchen 11.575 48.137
 adb shell dumpsys location | grep -E "last location|last coarse" >> $A/orte.txt; adb shell run-as $P cat shared_prefs/w.xml > $A/prefs1.xml || true
+for o in "altmuehlsee 10.72 49.128" "brombachsee 10.93 49.13" "neuschwanstein 10.75 47.558" "eichstaett 11.184 48.892" "daheim 10.9 49.01"; do ort ort_$o; adb shell run-as $P cat shared_prefs/w.xml | grep -o -E "name=.(ort|fotokey|fotovon|lage).>[^<]*" >> $A/plaetze.txt; done
+ort app1_muenchen 11.575 48.137
 # Widget anheften
 adb shell uiautomator dump /sdcard/u.xml; adb pull /sdcard/u.xml $A/u1.xml
 tipp() { adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; python3 - "$1" <<'PY' | xargs -r adb shell input tap

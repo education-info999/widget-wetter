@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -70,10 +71,13 @@ final class Daten {
     if (!folgen()) return Ort.heim();
     if (!darfOrt()) { p.edit().putString("lage", "verboten").apply(); return Ort.heim(); }
     Location l = position();
-    if (l == null) { if (!"aus".equals(p.getString("lage", ""))) p.edit().putString("lage", "leer").apply(); return alt.daheim || System.currentTimeMillis() - alt.am > 24 * Wetter.HR ? Ort.heim() : alt; }
+    if (l == null) { if (!"aus".equals(p.getString("lage", ""))) p.edit().putString("lage", "leer").apply(); return System.currentTimeMillis() - alt.am > 24 * Wetter.HR ? Ort.heim() : alt; }
     p.edit().putString("lage", "ok").apply();
+    return Platz.setze(x, an(alt, l), l.getLatitude(), l.getLongitude(), p.getBoolean("platz", true));
+  }
+  private static Ort an(Ort alt, Location l) {
     if (Ort.imKreis(l.getLatitude(), l.getLongitude())) return Ort.heim();
-    if (!alt.daheim && !alt.offen && alt.km(l.getLatitude(), l.getLongitude()) < 1.5) { alt.am = System.currentTimeMillis(); return alt; }
+    if (!alt.daheim && !alt.offen && alt.km(l.getLatitude(), l.getLongitude()) < 1.5) return alt;
     return Ort.suche(l.getLatitude(), l.getLongitude());
   }
 
@@ -95,29 +99,39 @@ final class Daten {
           if (poll != null) e.putString("pollen", poll.toString()); else if (neu) e.remove("pollen");
           if (dwd != null) e.putString("dwd", dwd.toString()); else if (neu) e.remove("dwd");
           e.commit();
-        } else if (!o.daheim) p.edit().putString("ort", o.speichern().toString()).commit();
+        } else p.edit().putString("ort", o.speichern().toString()).commit();
       } catch (Exception e) { gut = false; android.util.Log.w("Wetter", "Laden: " + e.getClass().getSimpleName()); /* ohne Meldungstext, der könnte Ortsdaten enthalten */ }
       Widget.alle(x);
       Meldung.pruefe(this);
       Ort o = ort();
       android.util.Log.i("Wetter", "Stand " + (o.daheim ? "daheim" : "unterwegs") + ", Standort " + p.getString("lage", "") + ", gut " + gut + ", " + (System.currentTimeMillis() - start) + " ms");
-      if (!o.daheim && !o.offen && !fotoKey(o).equals(p.getString("fotokey", ""))) {
+      if (((!o.daheim && !o.offen) || !o.fest.isEmpty()) && !fotoKey(o).equals(p.getString("fotokey", ""))) {
         try {
-          List<Foto> l = Foto.suche(o);
-          JSONArray a = new JSONArray();
-          for (Foto f : l) a.put(new JSONObject().put("url", f.url).put("von", f.von));
-          p.edit().putString("fotos", a.toString()).putInt("fotonr", 0).commit();
-          if (l.isEmpty()) { fotoDatei().delete(); p.edit().putString("fotokey", fotoKey(o)).putString("fotovon", "").commit(); }
-          else for (int i = 0; i < l.size() && !nimmFoto(o, i); i++) { /* nächstes probieren */ }
+          // zuerst das geprüfte Foto aus der Liste, danach unterwegs die Suche für „Anderes Foto“
+          Foto f = Platz.foto(x, o.fest);
+          boolean da = f != null && merke(Collections.singletonList(f)) && nimmFoto(o, 0);
+          if (da) Widget.alle(x);
+          if (!o.daheim && !o.offen) {
+            List<Foto> l = new ArrayList<>(Foto.suche(o));
+            if (da) { l.removeIf(g -> g.url.equals(f.url)); l.add(0, f); }
+            merke(l);
+            if (!da && l.isEmpty()) { fotoDatei().delete(); p.edit().putString("fotokey", fotoKey(o)).putString("fotovon", "").commit(); }
+            else for (int i = 0; !da && i < l.size() && !nimmFoto(o, i); i++) { /* nächstes probieren */ }
+          }
         } catch (Exception e) { gut = false; }
         Widget.alle(x);
       }
       return gut;
     }
   }
+  private boolean merke(List<Foto> l) throws Exception {
+    JSONArray a = new JSONArray();
+    for (Foto f : l) a.put(new JSONObject().put("url", f.url).put("von", f.von));
+    return p.edit().putString("fotos", a.toString()).putInt("fotonr", 0).commit();
+  }
   private static JSONObject still(String u) { try { return Netz.json(u); } catch (Exception e) { return null; } }
   /** Innerhalb derselben Gemeinde bleibt das Foto. */
-  static String fotoKey(Ort o) { return o.daheim ? "heim" : o.name + (o.ids.isEmpty() ? o.key() : o.ids.get(0)); }
+  static String fotoKey(Ort o) { return !o.fest.isEmpty() ? "p" + o.fest : o.daheim ? "heim" : o.name + (o.ids.isEmpty() ? o.key() : o.ids.get(0)); }
 
   int fotoAnzahl() { try { return Netz.liste(p.getString("fotos", "[]")).length(); } catch (Exception e) { return 0; } }
   boolean nimmFoto(Ort o, int i) {
@@ -140,8 +154,9 @@ final class Daten {
   Bitmap foto(Wetter w) {
     try {
       BitmapFactory.Options o = new BitmapFactory.Options(); o.inPreferredConfig = Bitmap.Config.ARGB_8888;
-      if (w.ort.daheim) try (InputStream i = x.getAssets().open((optik().foto > 0 ? Optik.FOTOS[optik().foto] : w.dorffoto()) + ".jpg")) { return BitmapFactory.decodeStream(i, null, o); }
-      return fotoKey(w.ort).equals(p.getString("fotokey", "")) && fotoDatei().exists() ? klein(fotoDatei().getPath(), o) : null;
+      boolean da = fotoKey(w.ort).equals(p.getString("fotokey", "")) && fotoDatei().exists();
+      if (w.ort.daheim && (w.ort.fest.isEmpty() || !da)) try (InputStream i = x.getAssets().open((optik().foto > 0 ? Optik.FOTOS[optik().foto] : w.dorffoto()) + ".jpg")) { return BitmapFactory.decodeStream(i, null, o); }
+      return da ? klein(fotoDatei().getPath(), o) : null;
     } catch (Exception e) { return null; }
   }
 
@@ -155,10 +170,10 @@ final class Daten {
   String status() {
     StringBuilder b = new StringBuilder();
     Wetter w = wetter(); Ort o = ort();
-    b.append(o.daheim ? "Lengenfeld (im Landkreis)" : o.name).append(w == null ? " · noch keine Daten" : " · Stand " + w.hm(w.geladen));
+    b.append(o.daheim ? (o.fest.isEmpty() ? "Lengenfeld (im Landkreis)" : o.name + " (Wetter von Lengenfeld)") : o.name).append(w == null ? " · noch keine Daten" : " · Stand " + w.hm(w.geladen));
     String l = p.getString("lage", "");
     if (folgen()) b.append("\n").append(!darfOrt() ? "Standort ist noch nicht erlaubt" : !darfImmer() ? "Standort nur bei geöffneter App erlaubt, fürs Widget bitte „Immer zulassen“" : l.equals("aus") ? "Der Standort ist am Handy ausgeschaltet" : l.equals("leer") ? "Gerade kein genauer Standort" : "Standort läuft automatisch");
-    if (!o.daheim && !p.getString("fotovon", "").isEmpty()) b.append("\n").append(p.getString("fotovon", ""));
+    if ((!o.daheim || !o.fest.isEmpty()) && !p.getString("fotovon", "").isEmpty()) b.append("\n").append(p.getString("fotovon", ""));
     long t = p.getLong("tipp", 0);
     if (w != null && System.currentTimeMillis() - t < 10 * Wetter.MIN) b.append("\nLetzter Tipp auf die untere Leiste: ").append(w.hm(t));
     return b.toString();

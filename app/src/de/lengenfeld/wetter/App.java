@@ -88,7 +88,7 @@ public final class App extends Activity {
     a = gruppe(7, "Untere Leiste", null);
     wahl(a, "Wechselt von selbst", "wechsel", 2, "Nie", "5 s", "10 s", "20 s", "30 s", "60 s"); schalter(a, "Tage", "tage", true); schalter(a, "Wetterbericht", "bericht", true); schalter(a, "Sonne, UV, Wind, Regen", "sonne", true); schalter(a, "Stunden", "stunden", true); schalter(a, "Garten-Tipps", "tipps", true); schalter(a, "Überblenden statt schieben", "blende", false); schalter(a, "Tippen reagiert nicht? Anderen Weg nutzen", "tippweg", false);
     a = gruppe(8, "Ort, Aktualisierung, Erinnerung", null);
-    schalter(a, "Standort folgen (außerhalb des Landkreises)", "folgen", true); wahlWert(a, "Wetter neu laden alle", "neualle", 25, new int[] {15, 25, 55, 115}, "15 min", "30 min", "1 h", "2 h"); schalter(a, "Am Abend an Frost erinnern", "frostmeldung", false);
+    schalter(a, "Standort folgen (außerhalb des Landkreises)", "folgen", true); schalter(a, "Fotos von Seen, Bergen, Sehenswürdigkeiten", "platz", true); wahlWert(a, "Wetter neu laden alle", "neualle", 25, new int[] {15, 25, 55, 115}, "15 min", "30 min", "1 h", "2 h"); schalter(a, "Am Abend an Frost erinnern", "frostmeldung", false);
     knopf(regler, "Aussehen zurücksetzen", false, v -> new AlertDialog.Builder(this).setMessage("Alle Einstellungen zum Aussehen auf Standard setzen?").setPositiveButton("Zurücksetzen", (q, w) -> nimm(0)).setNegativeButton("Abbrechen", null).show());
   }
   private static String grad(float x) { return (x == Math.round(x) ? String.valueOf(Math.round(x)) : String.valueOf(x).replace('.', ',')).replace("-", "\u2212") + "°"; }
@@ -157,7 +157,7 @@ public final class App extends Activity {
     Switch s = new Switch(this); s.setText(t); s.setTextSize(14); s.setTextColor(0xDBFFFFFF); s.setChecked(d.p.getBoolean(k, sonst)); l.addView(s, new LinearLayout.LayoutParams(-1, i(48)));
     s.setOnCheckedChangeListener((b, an) -> {
       d.p.edit().putBoolean(k, an).apply();
-      if (k.equals("folgen")) lade(true); else if (k.equals("frostmeldung")) { if (an && android.os.Build.VERSION.SDK_INT >= 33 && !d.darf(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 3); } else geaendert(true);
+      if (k.equals("folgen") || k.equals("platz")) lade(true); else if (k.equals("frostmeldung")) { if (an && android.os.Build.VERSION.SDK_INT >= 33 && !d.darf(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 3); } else geaendert(true);
     });
   }
   private void geaendert(boolean vorschauAuch) { if (isDestroyed()) return; if (vorschauAuch) male(); maler.execute(() -> Widget.alle(this)); }
