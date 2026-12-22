@@ -2,6 +2,10 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/rund" android:clipToOutline="true">
   <ImageView android:id="@+id/bild" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
   <FrameLayout android:id="@+id/zone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="66dp" android:paddingBottom="56dp">
+    <ViewFlipper android:id="@+id/hitze" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:autoStart="true" android:flipInterval="6000" android:inAnimation="@anim/hitze_rein" android:outAnimation="@anim/hitze_raus">
+      <ImageView android:id="@+id/hitze_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+      <ImageView android:id="@+id/hitze_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    </ViewFlipper>
     <ViewFlipper android:id="@+id/schnee_fern" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:autoStart="true" android:flipInterval="14000" android:inAnimation="@anim/schnee_fern_rein" android:outAnimation="@anim/schnee_fern_raus">
       <ImageView android:id="@+id/schnee_fern_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
       <ImageView android:id="@+id/schnee_fern_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
@@ -28,22 +32,5 @@
     <FrameLayout android:id="@+id/tipp_app" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:contentDescription="App öffnen"/>
     <FrameLayout android:id="@+id/tipp_neu" android:layout_width="48dp" android:layout_height="match_parent" android:contentDescription="Aktualisieren"/>
   </LinearLayout>
-  <ViewFlipper android:id="@+id/seiten3" android:layout_width="match_parent" android:layout_height="52dp" android:layout_gravity="bottom" android:layout_marginBottom="3dp" android:visibility="gone" android:autoStart="true" android:flipInterval="10000" android:inAnimation="@anim/rein" android:outAnimation="@anim/raus">
-    <ImageView android:id="@+id/seite3_0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite3_1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite3_2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-  </ViewFlipper>
-  <ViewFlipper android:id="@+id/seiten4" android:layout_width="match_parent" android:layout_height="52dp" android:layout_gravity="bottom" android:layout_marginBottom="3dp" android:visibility="gone" android:autoStart="true" android:flipInterval="10000" android:inAnimation="@anim/rein" android:outAnimation="@anim/raus">
-    <ImageView android:id="@+id/seite4_0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite4_1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite4_2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite4_3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-  </ViewFlipper>
-  <ViewFlipper android:id="@+id/seiten5" android:layout_width="match_parent" android:layout_height="52dp" android:layout_gravity="bottom" android:layout_marginBottom="3dp" android:visibility="gone" android:autoStart="true" android:flipInterval="10000" android:inAnimation="@anim/rein" android:outAnimation="@anim/raus">
-    <ImageView android:id="@+id/seite5_0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite5_1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite5_2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite5_3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-    <ImageView android:id="@+id/seite5_4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
-  </ViewFlipper>
+  <ViewFlipper android:id="@+id/seiten" android:layout_width="match_parent" android:layout_height="52dp" android:layout_gravity="bottom" android:layout_marginBottom="3dp" android:autoStart="true" android:flipInterval="10000" android:inAnimation="@anim/rein" android:outAnimation="@anim/raus"/>
 </FrameLayout>

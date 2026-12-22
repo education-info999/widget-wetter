@@ -154,6 +154,8 @@ final class Daten {
     String l = p.getString("lage", "");
     if (folgen()) b.append("\n").append(!darfOrt() ? "Standort ist noch nicht erlaubt" : !darfImmer() ? "Standort nur bei geöffneter App erlaubt, fürs Widget bitte „Immer zulassen“" : l.equals("aus") ? "Der Standort ist am Handy ausgeschaltet" : l.equals("leer") ? "Gerade kein genauer Standort" : "Standort läuft automatisch");
     if (!o.daheim && !p.getString("fotovon", "").isEmpty()) b.append("\n").append(p.getString("fotovon", ""));
+    long t = p.getLong("tipp", 0);
+    if (w != null && System.currentTimeMillis() - t < 10 * Wetter.MIN) b.append("\nLetzter Tipp auf die untere Leiste: ").append(w.hm(t));
     return b.toString();
   }
 }

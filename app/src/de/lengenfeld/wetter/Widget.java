@@ -15,9 +15,6 @@ import java.util.List;
 
 public final class Widget extends AppWidgetProvider {
   static final String NEU = "de.lengenfeld.wetter.NEU", WEITER = "de.lengenfeld.wetter.WEITER";
-  /** Je Seitenzahl ein eigener Wechsler: so gibt es keine doppelten Seiten, und beim Neuzeichnen bleibt die gewählte Seite stehen. */
-  static final int[] WECHSLER = {R.id.seiten3, R.id.seiten4, R.id.seiten5};
-  private static final int[][] SEITEN = {{R.id.seite3_0, R.id.seite3_1, R.id.seite3_2}, {R.id.seite4_0, R.id.seite4_1, R.id.seite4_2, R.id.seite4_3}, {R.id.seite5_0, R.id.seite5_1, R.id.seite5_2, R.id.seite5_3, R.id.seite5_4}};
 
   @Override public void onEnabled(Context x) { Auftrag.plane(x); Auftrag.sofort(x); }
   @Override public void onDisabled(Context x) { Auftrag.ende(x); }
@@ -26,8 +23,10 @@ public final class Widget extends AppWidgetProvider {
   @Override public void onReceive(Context x, Intent i) {
     if (NEU.equals(i.getAction())) { Auftrag.plane(x); Auftrag.sofort(x); }
     else if (WEITER.equals(i.getAction())) {
-      RemoteViews v = new RemoteViews(x.getPackageName(), R.layout.widget); for (int f : WECHSLER) v.showNext(f);
-      AppWidgetManager.getInstance(x).partiallyUpdateAppWidget(i.getIntExtra("id", 0), v);
+      // Der Tipp verrät, welche Seite gerade zu sehen war; die nächste wird als erste neu eingesetzt
+      int id = i.getIntExtra("id", 0), seite = i.getIntExtra("seite", 0);
+      x.getSharedPreferences("w", Context.MODE_PRIVATE).edit().putInt("seite" + id, seite + 1).putLong("tipp", System.currentTimeMillis()).commit();
+      imFaden(x);
     } else super.onReceive(x, i);
   }
   private void imFaden(Context x) { PendingResult r = goAsync(); new Thread(() -> { try { alle(x); } finally { r.finish(); } }).start(); }
@@ -45,7 +44,8 @@ public final class Widget extends AppWidgetProvider {
     } catch (Exception e) { android.util.Log.e("Wetter", "malen", e); }
   }
 
-  static RemoteViews baue(Context x, Daten d, Wetter w, Bitmap foto, float b, float h, int id) {
+  private static String letzterKey; private static Bitmap letztesBild; private static Zeichner letzter;
+  static synchronized RemoteViews baue(Context x, Daten d, Wetter w, Bitmap foto, float b, float h, int id) {
     RemoteViews v = new RemoteViews(x.getPackageName(), R.layout.widget);
     v.setOnClickPendingIntent(R.id.tipp_app, PendingIntent.getActivity(x, 1, new Intent(x, App.class), PendingIntent.FLAG_IMMUTABLE));
     v.setOnClickPendingIntent(R.id.tipp_neu, PendingIntent.getBroadcast(x, 2, new Intent(x, Widget.class).setAction(NEU).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE));
@@ -53,7 +53,10 @@ public final class Widget extends AppWidgetProvider {
     float dichte = Math.min(3f, x.getResources().getDisplayMetrics().density);
     Zeichner z = new Zeichner(w, b, h, dichte, d.hell(), d.deck(), d.leiste());
     z.radius = x.getResources().getDimension(android.R.dimen.system_app_widget_background_radius) / x.getResources().getDisplayMetrics().density;
-    v.setImageViewBitmap(R.id.bild, z.hintergrund(foto));
+    String key = w.geladen + "|" + w.now / 60000 + "|" + w.ort.key() + "|" + b + "x" + h + "|" + d.hell() + d.deck() + d.leiste() + (foto == null ? "" : foto.getWidth() + d.p.getString("fotovon", "") + d.p.getInt("fotonr", 0));
+    Zeichner alt0 = letzter;
+    if (key.equals(letzterKey) && letztesBild != null && alt0 != null) { z.ortX = alt0.ortX; z.ortY = alt0.ortY; z.ortSichtbar = alt0.ortSichtbar; } else { letztesBild = z.hintergrund(foto); letzterKey = key; letzter = z; }
+    v.setImageViewBitmap(R.id.bild, letztesBild);
     v.setContentDescription(R.id.bild, w.ort.name + ", " + Wetter.grad(w.t) + ", " + Wetter.wort(w.c) + ". " + w.berichtKurz());
     v.setInt(android.R.id.background, "setBackgroundResource", R.drawable.rund);
     float px = x.getResources().getDisplayMetrics().density;
@@ -66,12 +69,16 @@ public final class Widget extends AppWidgetProvider {
     v.setViewPadding(R.id.ortzeile, Math.round(z.ortX * px), Math.round(z.ortY * px), Math.round((z.schmal ? 8 : 46) * px), 0);
     // untere Leiste
     List<Bitmap> seiten = z.unten() > 0 ? z.seiten() : new java.util.ArrayList<>();
-    PendingIntent weiter = PendingIntent.getBroadcast(x, 100 + id, new Intent(x, Widget.class).setAction(WEITER).putExtra("id", id).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-    for (int k = 0; k < 3; k++) {
-      boolean an = seiten.size() == k + 3;
-      v.setViewVisibility(WECHSLER[k], an ? View.VISIBLE : View.GONE);
-      if (an) { for (int i = 0; i < seiten.size(); i++) v.setImageViewBitmap(SEITEN[k][i], seiten.get(i)); v.setOnClickPendingIntent(WECHSLER[k], weiter); }
+    v.removeAllViews(R.id.seiten);   // setzt den Wechsler auf Anfang, danach kommen die Seiten ab der gewählten der Reihe nach hinein
+    int n = seiten.size(), erste = n == 0 ? 0 : Math.floorMod(d.p.getInt("seite" + id, 0), n);
+    for (int k = 0; k < n; k++) {
+      int nr = (erste + k) % n;
+      RemoteViews s = new RemoteViews(x.getPackageName(), R.layout.seite);
+      s.setImageViewBitmap(R.id.seitenbild, seiten.get(nr));
+      s.setOnClickPendingIntent(R.id.seitenbild, PendingIntent.getBroadcast(x, 1000 + id * 10 + nr, new Intent(x, Widget.class).setAction(WEITER).putExtra("id", id).putExtra("seite", nr).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+      v.addView(R.id.seiten, s);
     }
+    v.setViewVisibility(R.id.seiten, n > 0 ? View.VISIBLE : View.GONE);
     v.setOnClickPendingIntent(R.id.tipp_temp, PendingIntent.getActivity(x, 3, new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.wetteronline.de/regenradar" + (w.ort.bayern ? "/bayern" : ""))), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
     // Regen und Schnee: zwei Ebenen in Endlosschleife
     v.setViewPadding(R.id.zone, 0, Math.round((z.oben() - 4) * px), 0, Math.round(Math.max(0, z.unten() - 4) * px));
@@ -80,6 +87,7 @@ public final class Widget extends AppWidgetProvider {
     ebene(v, regen && d.bewegung(), R.id.regen_nah, R.id.regen_nah_a, R.id.regen_nah_b, regen ? z.regenEbene(true) : null);
     ebene(v, schnee, R.id.schnee_fern, R.id.schnee_fern_a, R.id.schnee_fern_b, schnee ? z.schneeEbene(false) : null);
     ebene(v, schnee && d.bewegung(), R.id.schnee_nah, R.id.schnee_nah_a, R.id.schnee_nah_b, schnee ? z.schneeEbene(true) : null);
+    ebene(v, platz && w.hitze() > 0 && d.bewegung(), R.id.hitze, R.id.hitze_a, R.id.hitze_b, platz && w.hitze() > 0 ? z.hitzeEbene() : null);
     for (int f : new int[] {R.id.regen_fern, R.id.schnee_fern}) v.setInt(f, "setFlipInterval", !d.bewegung() ? 86400000 : f == R.id.regen_fern ? 1100 : 14000);
     return v;
   }

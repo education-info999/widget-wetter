@@ -78,19 +78,17 @@ final class Zeichner {
     verlauf(c, W, 0, W - 34, 0, alles, s(0.38), s(0.1), s(0)); verlauf(c, 0, H, 0, H - 30, alles, s(0.42), s(0.12), s(0));
     if (w.c > 3 && w.c <= 48) verlauf(c, 0, 0, 0, H, alles, nebel(0.08), nebel(0.42), nebel(0.3), nebel(0.12));
     stimmung(c);
-    platte(c, new RectF(6, 6, W - 6, oben() - 2));
-    if (unten() > 0) platte(c, new RectF(6, H - unten() + 4, W - 6, H - 6));
-    eisadern(c);
+    leiste(c, 0, oben() - 6, true);
+    if (unten() > 0) leiste(c, H - unten() + 6, H, false);
+    wetterRand(c, b);
     bogen(c);
     kopf(c);
     if (gross) { c.save(); c.translate(0, H - unten() + 10); tage(c); c.restore(); }
     // Glaskante: Licht von oben links
-    // gewölbter Rand: außen eine helle Fase oben links, dunkel unten rechts, dahinter eine feine Gegenlinie
-    double hl = 0.45 + 0.35 * licht;
-    Paint k = strich(-1, 2.4f); k.setShader(new LinearGradient(0, 0, W, H, new int[] {h(hl), h(0.16), s(0.25), s(0.6)}, new float[] {0, 0.35f, 0.6f, 1}, Shader.TileMode.CLAMP));
-    c.drawRoundRect(new RectF(1.2f, 1.2f, W - 1.2f, H - 1.2f), radius - 1, radius - 1, k);
-    k = strich(-1, 1); k.setShader(new LinearGradient(0, 0, W, H, new int[] {s(0.4), s(0.1), h(0.1), h(0.32)}, new float[] {0, 0.4f, 0.65f, 1}, Shader.TileMode.CLAMP));
-    c.drawRoundRect(new RectF(2.9f, 2.9f, W - 2.9f, H - 2.9f), radius - 3, radius - 3, k);
+    // gewölbter Rand ohne Linien: innen weich auslaufendes Licht oben links, Schatten unten rechts
+    Paint k = strich(-1, 5); k.setMaskFilter(new BlurMaskFilter(3.2f, BlurMaskFilter.Blur.NORMAL)); double hl = 0.22 + 0.28 * licht;
+    k.setShader(new LinearGradient(0, 0, W, H, new int[] {h(hl), h(0.05), s(0.2), s(0.6)}, new float[] {0, 0.4f, 0.6f, 1}, Shader.TileMode.CLAMP));
+    c.drawRoundRect(new RectF(0, 0, W, H), radius, radius, k);
     return b;
   }
 
@@ -119,42 +117,116 @@ final class Zeichner {
     c.save(); Path a = new Path(); a.addRoundRect(r, ecke, ecke, Path.Direction.CW); c.clipOutPath(a);   // nur außerhalb, das Glas selbst bleibt klar
     Paint p = voll(0xC0000000); p.setMaskFilter(new BlurMaskFilter(weich, BlurMaskFilter.Blur.NORMAL)); RectF q = new RectF(r); q.offset(tief * 0.5f, tief); c.drawRoundRect(q, ecke, ecke, p); c.restore();
   }
-  /** Schwebende Glasplatte: Schlagschatten auf dem Foto, Glanz oben, helle Kante oben links, dunkle unten rechts. */
-  private void platte(Canvas c, RectF r) {
-    float e = Math.min(18, Math.max(10, radius - 6));
-    schatten(c, r, e, 7, 5);
-    c.drawRoundRect(r, e, e, voll(mitAlpha(0x0A1018, Math.min(0.9, leiste + (1 - deck) * 0.5 + Math.max(0, hell - 1)))));
-    Paint g = voll(-1); g.setShader(new LinearGradient(0, r.top, 0, r.bottom, new int[] {h(0.2), h(0.07), h(0.0), s(0.12)}, new float[] {0, 0.3f, 0.55f, 1}, Shader.TileMode.CLAMP)); c.drawRoundRect(r, e, e, g);
-    RectF q = new RectF(r); q.inset(0.6f, 0.6f);
-    Paint k = strich(-1, 1.2f); k.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, new int[] {h(0.75), h(0.22), h(0.06), s(0.35)}, new float[] {0, 0.3f, 0.65f, 1}, Shader.TileMode.CLAMP)); c.drawRoundRect(q, e, e, k);
+  /** Glasleiste über die ganze Breite, ohne Rahmen: sie wirft einen weichen Schatten auf das Foto und ist oben etwas heller. */
+  private void leiste(Canvas c, float y0, float y1, boolean oben) {
+    float t = 13;
+    if (oben) verlauf(c, 0, y1, 0, y1 + t, new RectF(0, y1, W, y1 + t), s(0.5), s(0.16), s(0)); else verlauf(c, 0, y0, 0, y0 - t * 0.6f, new RectF(0, y0 - t * 0.6f, W, y0), s(0.3), s(0.08), s(0));
+    c.drawRect(0, y0, W, y1, voll(mitAlpha(0x0A1018, Math.min(0.9, leiste + (1 - deck) * 0.5 + Math.max(0, hell - 1)))));
+    verlauf(c, 0, y0, 0, y1, new RectF(0, y0, W, y1), h(oben ? 0.05 : 0.13), h(0.03), s(0.1));
   }
 
-  /** Eisadern wie Sprünge in Glas: wachsen vom Rand ins Bild, verzweigen sich und sind untereinander vernetzt; an den Platten bleiben sie kurz, damit die Schrift lesbar ist. */
-  private void eisadern(Canvas c) {
-    double st = w.eis(); if (st <= 0) return;
-    Random r = new Random(4711);   // immer dasselbe Muster, das mit der Kälte wächst
-    float saum = (float) (8 + 16 * st); int an = mitAlpha(0xE6F4FF, 0.22 + 0.3 * st), aus = mitAlpha(0xE6F4FF, 0); RectF a = new RectF(0, 0, W, H);
-    verlauf(c, 0, 0, saum, 0, a, an, aus); verlauf(c, W, 0, W - saum, 0, a, an, aus); verlauf(c, 0, 0, 0, saum * 0.7f, a, an, aus); verlauf(c, 0, H, 0, H - saum * 0.7f, a, an, aus);
-    float y0 = oben(), y1 = H - unten(), lang = (float) (20 + 46 * st), umfang = 2 * (W + H), schritt = 13;
-    float[] vor = null;
-    for (float u = 4; u < umfang; u += schritt * (0.7f + 0.6f * r.nextFloat())) {
-      float x, y; double w0;
-      if (u < W) { x = u; y = 0; w0 = Math.PI / 2; } else if (u < W + H) { x = W; y = u - W; w0 = Math.PI; } else if (u < 2 * W + H) { x = 2 * W + H - u; y = H; w0 = -Math.PI / 2; } else { x = 0; y = umfang - u; w0 = 0; }
-      boolean seite = x == 0 || x == W, frei = seite && y > y0 - 2 && y < y1 + 4;
-      float ecke = Math.min(Math.min(x, W - x), 60) + Math.min(Math.min(y, H - y), 60), l = frei ? lang * (0.55f + 0.75f * r.nextFloat()) : (ecke < 34 ? 17 : 8.5f) * (0.7f + 0.5f * r.nextFloat());
-      if (r.nextFloat() > 0.55 + 0.45 * st && !frei) continue;
-      float[] mitte = ader(c, r, x, y, w0 + (r.nextFloat() - 0.5) * 0.9, l, l, 0, st);
-      if (vor != null && frei && Math.hypot(mitte[0] - vor[0], mitte[1] - vor[1]) < 34) linie(c, vor[0], vor[1], mitte[0], mitte[1], 0.5f, 0.32 + 0.25 * st);
-      vor = frei ? mitte : null;
+  // ---------- Rand passend zum Wetter ----------
+  private static float wuerfel(int x, int y) { int n = x * 374761393 + y * 668265263; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) & 0xFFFF) / 65535f; }
+  private static float rausch(float x, float y) {
+    int i = (int) Math.floor(x), j = (int) Math.floor(y); float f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g);
+    float a = wuerfel(i, j), b = wuerfel(i + 1, j), k = wuerfel(i, j + 1), l = wuerfel(i + 1, j + 1); return a + (b - a) * f + (k - a) * g + (a - b - k + l) * f * g;
+  }
+  private static float wolkig(float x, float y) { return 0.55f * rausch(x, y) + 0.28f * rausch(x * 2.1f + 7, y * 2.1f) + 0.17f * rausch(x * 4.3f, y * 4.3f + 3); }
+  /** Abstand zur runden Kante in dp. */
+  private float randAbstand(float x, float y) {
+    float dx = Math.min(x, W - x), dy = Math.min(y, H - y);
+    return dx < radius && dy < radius ? radius - (float) Math.hypot(radius - dx, radius - dy) : Math.min(dx, dy);
+  }
+
+  private void wetterRand(Canvas c, Bitmap b) {
+    double eis = w.eis(), hz = w.hitze(), tag = w.tageslicht();
+    if (hz > 0) { flirren(b, hz); glimmen(c, 0xFF9A3C, 0.34 * hz, 26); }
+    else if (eis == 0) {
+      if (w.c >= 95) glimmen(c, 0x7A5CE0, 0.24, 22);
+      else if (Wetter.nass(w.c)) glimmen(c, 0x4C8FC4, 0.2, 20);
+      else if (w.c > 3 && w.c <= 48) glimmen(c, 0xE3EAF0, 0.3 * (0.4 + 0.6 * tag), 30);
+      else if (w.c <= 1 && tag > 0.5) glimmen(c, 0xFFD68A, 0.2, 20);
+    }
+    if (Wetter.nass(w.c) && eis < 0.5) perlen(c);
+    if (eis > 0) { reif(b, eis); if (w.adern() > 0) eisadern(c, w.adern()); }
+  }
+  private void glimmen(Canvas c, int f, double a, float breit) {
+    Paint p = strich(mitAlpha(f, a), breit); p.setMaskFilter(new BlurMaskFilter(breit * 0.6f, BlurMaskFilter.Blur.NORMAL)); c.drawRoundRect(new RectF(0, 0, W, H), radius, radius, p);
+  }
+  /** Feiner Reif: körnig wie auf einer kalten Scheibe, mit unregelmäßiger Grenze, zur Mitte hin auslaufend. */
+  private void reif(Bitmap b, double st) {
+    int bw = b.getWidth(), bh = b.getHeight(); float dp = W / bw, breit = (float) (9 + 17 * st), y0 = oben() - 6, y1 = H - unten() + 6, dicht = (float) (0.5 + 0.42 * st), licht = (float) (0.42 + 0.58 * w.tageslicht());
+    int[] z = new int[bw];
+    for (int j = 0; j < bh; j++) {
+      float y = j * dp; boolean kante = y < breit * 1.5f || y > H - breit * 1.5f; b.getPixels(z, 0, bw, 0, j, bw, 1);
+      // neben der Schrift schmaler, im freien Bild darf der Reif weiter hinein
+      float frei = Math.max(0, Math.min(1, Math.min(y - y0, y1 - y) / 14)), grenze = breit * (0.62f + 0.38f * frei); int rand = Math.round(breit * 1.6f / dp);
+      for (int i = 0; i < bw; i++) {
+        if (!kante && i == rand && bw - rand > i) i = bw - rand;
+        float x = i * dp, d = randAbstand(x, y); if (d < 0) d = 0;
+        float weit = grenze * (0.45f + 1.05f * wolkig(x * 0.11f, y * 0.11f)); if (d >= weit) continue;
+        float n = 1 - d / weit; n = n * n * (3 - 2 * n);
+        // Kristallkörnung: feine, leicht gerichtete Nadeln plus einzelne Glitzerpunkte
+        float nadel = 1 - Math.abs(2 * rausch(x * 1.9f + 2.2f * wolkig(x * 0.35f, y * 0.35f), y * 1.9f + 4 * wolkig(x * 0.3f + 9, y * 0.3f)) - 1), korn = wuerfel(i / 2, j / 2);
+        float a = n * dicht * (0.28f + 0.5f * nadel * nadel + 0.34f * korn); if (korn > 0.985f) a += 0.35f * n; a = Math.min(0.92f, a);
+        int p = z[i], r = p >> 16 & 255, g = p >> 8 & 255, l = p & 255;
+        r += (int) ((232 * licht - r) * a); g += (int) ((243 * licht - g) * a); l += (int) ((255 * Math.min(1, licht * 1.12f) - l) * a);
+        z[i] = p & 0xFF000000 | clamp(r) << 16 | clamp(g) << 8 | clamp(l);
+      }
+      b.setPixels(z, 0, bw, 0, j, bw, 1);
     }
   }
-  private void linie(Canvas c, float x, float y, float x2, float y2, float b, double a) { c.drawLine(x + 0.5f, y + 0.8f, x2 + 0.5f, y2 + 0.8f, strich(s(a * 0.55), b + 0.3f)); c.drawLine(x, y, x2, y2, strich(mitAlpha(0xF2FAFF, a), b)); }
+  private static int clamp(int v) { return v < 0 ? 0 : Math.min(v, 255); }
+  /** Heiße Luft: das Bild verschwimmt zum Rand hin in Wellen. */
+  private void flirren(Bitmap b, double st) {
+    int bw = b.getWidth(), bh = b.getHeight(); float dp = W / bw, breit = 34, hub = (float) (1.2 + 2.6 * st) / dp; int[] q = new int[bw], z = new int[bw];
+    int j0 = Math.max(0, Math.round((oben() + 6) / dp)), j1 = Math.min(bh, Math.round((H - unten() - 2) / dp));
+    for (int j = j0; j < j1; j++) {
+      b.getPixels(q, 0, bw, 0, j, bw, 1); float y = j * dp, welle = (float) (Math.sin(y * 0.9) + 0.6 * Math.sin(y * 2.1 + 1.3));
+      for (int i = 0; i < bw; i++) {
+        float x = i * dp, d = Math.min(x, W - x), n = d >= breit ? 0 : 1 - d / breit;
+        float ort = i + hub * n * (welle + 0.8f * (rausch(x * 0.25f, y * 0.8f) * 2 - 1)); int k = Math.max(0, Math.min(bw - 2, (int) ort)); float f = Math.max(0, Math.min(1, ort - k)); int u = q[k], v = q[k + 1];
+        z[i] = u & 0xFF000000 | (int) ((u >> 16 & 255) * (1 - f) + (v >> 16 & 255) * f) << 16 | (int) ((u >> 8 & 255) * (1 - f) + (v >> 8 & 255) * f) << 8 | (int) ((u & 255) * (1 - f) + (v & 255) * f);
+      }
+      b.setPixels(z, 0, bw, 0, j, bw, 1);
+    }
+  }
+  /** Bei Regen: feine Wasserperlen entlang der Kante. */
+  private void perlen(Canvas c) {
+    Random r = new Random(77);
+    for (int i = 0; i < 150; i++) {
+      float d = (float) Math.abs(r.nextGaussian()) * 5 + 1.5f, u = r.nextFloat() * 2 * (W + H), x, y;
+      if (u < W) { x = u; y = d; } else if (u < W + H) { x = W - d; y = u - W; } else if (u < 2 * W + H) { x = 2 * W + H - u; y = H - d; } else { x = d; y = 2 * (W + H) - u; }
+      float g = 0.35f + r.nextFloat() * 0.9f; if (randAbstand(x, y) < 1) continue;
+      c.drawCircle(x + 0.2f, y + 0.4f, g, voll(s(0.35))); c.drawCircle(x, y, g, voll(mitAlpha(0xD7E8FA, 0.3))); c.drawCircle(x - g * 0.3f, y - g * 0.35f, g * 0.35f, voll(h(0.8)));
+    }
+  }
+  /** Ganz feine Eisadern, nur bei strengem Frost und nur im freien Bild. */
+  private void eisadern(Canvas c, double st) {
+    Random r = new Random(4711); float y0 = oben() + 2, y1 = H - unten() - 2;
+    for (float y = y0; y < y1; y += 9 + 7 * r.nextFloat()) for (int k = 0; k < 2; k++) {
+      if (r.nextFloat() > 0.35 + 0.5 * st) continue;
+      float l = (float) (12 + 30 * st) * (0.5f + 0.7f * r.nextFloat()); ader(c, r, k == 0 ? 0 : W, y + r.nextFloat() * 6, (k == 0 ? 0 : Math.PI) + (r.nextFloat() - 0.5) * 0.8, l, l, 0, st);
+    }
+  }
+  /** Aufsteigende heiße Luft, nahtlos kachelbar: weiche, wellige Lichtschlieren, am Rand am stärksten. */
+  Bitmap hitzeEbene() {
+    float ho = H - oben() - unten() + 6; Bitmap b = leer(W, ho, 0.5f); Canvas c = new Canvas(b); c.scale(b.getWidth() / W, b.getHeight() / ho); double st = w.hitze(); Random r = new Random(21);
+    for (int i = 0; i < 26; i++) {
+      boolean aussen = i < 18; float x = aussen ? (i % 2 == 0 ? r.nextFloat() * 46 : W - r.nextFloat() * 46) : r.nextFloat() * W, ph = r.nextFloat() * 6.28f, hub = 2 + r.nextFloat() * 3; int wellen = 1 + r.nextInt(2);
+      Path p = new Path(); for (int k = -4; k <= 44; k++) { float y = ho * k / 40, px = x + hub * (float) Math.sin(2 * Math.PI * wellen * k / 40.0 + ph) + hub * 0.4f * (float) Math.sin(2 * Math.PI * 3 * k / 40.0 + ph); if (k == -4) p.moveTo(px, y); else p.lineTo(px, y); }
+      Paint q = strich(mitAlpha(0xFFF3DC, (aussen ? 0.2 : 0.08) * (0.5 + 0.5 * st)), 1.5f + r.nextFloat() * 3); q.setMaskFilter(new BlurMaskFilter(2.2f, BlurMaskFilter.Blur.NORMAL)); c.drawPath(p, q);
+    }
+    return b;
+  }
+
+  private void linie(Canvas c, float x, float y, float x2, float y2, float b, double a) { c.drawLine(x, y, x2, y2, strich(mitAlpha(0xF2FAFF, a), b)); }
   private float[] ader(Canvas c, Random r, float x, float y, double w0, float rest, float ganz, int tiefe, double st) {
     float[] mitte = {x, y};
     while (rest > 1.5f) {
       float l = Math.min(rest, 3 + r.nextFloat() * 6); w0 += (r.nextFloat() - 0.5) * 0.7;
       float x2 = (float) (x + Math.cos(w0) * l), y2 = (float) (y + Math.sin(w0) * l), an = rest / ganz;
-      linie(c, x, y, x2, y2, (tiefe == 0 ? 1.15f : tiefe == 1 ? 0.75f : 0.5f) * (0.5f + 0.5f * an), (0.45 + 0.4 * st) * (0.35 + 0.65 * an));
+      linie(c, x, y, x2, y2, (tiefe == 0 ? 0.55f : 0.35f) * (0.6f + 0.4f * an), (0.22 + 0.3 * st) * (0.25 + 0.75 * an) * (0.5 + 0.5 * w.tageslicht()));
       if (tiefe < 3 && r.nextFloat() < 0.75f) ader(c, r, x2, y2, w0 + (r.nextBoolean() ? 1 : -1) * (0.5 + 0.5 * r.nextFloat()), rest * (0.3f + 0.3f * r.nextFloat()), ganz, tiefe + 1, st);
       x = x2; y = y2; rest -= l;
       if (rest > ganz * 0.4f) { mitte[0] = x; mitte[1] = y; }

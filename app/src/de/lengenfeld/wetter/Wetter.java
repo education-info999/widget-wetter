@@ -331,12 +331,16 @@ final class Wetter {
     if (td.rise == 0 || td.set <= td.rise) return curTag ? 1 : 0;
     return Math.min(weich((now - td.rise + 40 * MIN) / (60.0 * MIN)), weich((td.set + 40 * MIN - now) / (60.0 * MIN)));
   }
-  /** Eis am Rand, 0 bis 1: beginnt ab 4 Grad schwach und wächst mit der Kälte; Warnungen vor Frost oder Glätte in den nächsten 12 Stunden zählen mit. */
+  /** Reif am Rand, 0 bis 1: ab 4 Grad ein Hauch, mit der Kälte mehr; Warnungen vor Frost oder Glätte zählen mit. */
   double eis() {
-    double e = t <= 4.4 ? 0.2 + Math.max(0, (4.4 - t) / 12.4) * 0.8 : 0;
-    for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 12 * HR && t < 7 && p("frost|glätte|glatteis").matcher(a.text).find()) e = Math.max(e, a.ab <= now ? 0.4 : 0.3);
+    double e = t <= 4.4 ? 0.22 + Math.max(0, (4.4 - t) / 14.4) * 0.78 : 0;
+    for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 12 * HR && t < 7 && p("frost|glätte|glatteis").matcher(a.text).find()) e = Math.max(e, 0.25);
     return Math.min(1, e);
   }
+  /** Feine Eisadern erst bei strengem Frost: ab minus 4 Grad angedeutet, voll ab minus 14. */
+  double adern() { return Math.max(0, Math.min(1, (-4 - t) / 10)); }
+  /** Hitzeflirren am Rand: ab 25 Grad, voll ab 35; nur bei Tageslicht. */
+  double hitze() { return Math.max(0, Math.min(1, (t - 24) / 11)) * tageslicht(); }
   /** Mond: Anteil beleuchtet (0 bis 1), positiv zunehmend, negativ abnehmend; mittlere Bahn, auf rund einen halben Tag genau. */
   double mond() { double ph = ((now / 86400000.0 - 10962.76) / 29.530588861) % 1; if (ph < 0) ph++; double lit = (1 - Math.cos(ph * 2 * Math.PI)) / 2; return ph < 0.5 ? lit : -lit; }
 }
