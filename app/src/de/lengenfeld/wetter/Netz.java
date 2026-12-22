@@ -24,6 +24,7 @@ final class Netz {
     HttpURLConnection c = (HttpURLConnection) u.openConnection();
     try {
       c.setInstanceFollowRedirects(false);
+      c.setUseCaches(false);
       c.setConnectTimeout(12000);
       c.setReadTimeout(20000);
       c.setRequestProperty("User-Agent", KENNUNG);
@@ -44,7 +45,8 @@ final class Netz {
   }
 
   static JSONObject json(String adresse) throws Exception {
-    return new JSONObject(new String(hole(adresse, 3_000_000), StandardCharsets.UTF_8));
+    try { return new JSONObject(new String(hole(adresse, 3_000_000), StandardCharsets.UTF_8)); }
+    catch (StackOverflowError e) { throw new IOException("Antwort zu tief verschachtelt"); }   // sonst könnte eine präparierte Antwort die App abstürzen lassen
   }
 
   static String enc(String s) {

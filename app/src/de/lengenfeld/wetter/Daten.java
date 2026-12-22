@@ -27,10 +27,7 @@ final class Daten {
   final SharedPreferences p;
   Daten(Context x) { this.x = x.getApplicationContext(); p = this.x.getSharedPreferences("w", Context.MODE_PRIVATE); }
 
-  float hell() { return p.getFloat("hell", 1f); }
-  float deck() { return p.getFloat("deck", 1f); }
-  float leiste() { return p.getFloat("leiste", 0.55f); }
-  boolean bewegung() { return p.getBoolean("bewegung", true); }
+  Optik optik() { return new Optik(p); }
   boolean folgen() { return p.getBoolean("folgen", true); }
 
   boolean darf(String r) { return x.checkSelfPermission(r) == PackageManager.PERMISSION_GRANTED; }
@@ -88,7 +85,7 @@ final class Daten {
       try {
         Ort alt = ort(), o = bestimme(alt);
         boolean neu = !o.key().equals(alt.key()) || !p.contains("wetter");
-        if (jetzt || neu || System.currentTimeMillis() - p.getLong("geladen", 0) > 25 * Wetter.MIN) {
+        if (jetzt || neu || System.currentTimeMillis() - p.getLong("geladen", 0) > Math.max(15, Math.min(180, p.getInt("neualle", 25))) * Wetter.MIN) {
           JSONObject w;
           try { w = Netz.json(Wetter.adresseWetter(o)); } catch (java.io.IOException e) { Thread.sleep(1500); w = Netz.json(Wetter.adresseWetter(o)); }   // ein kurzer Aussetzer kostet nicht gleich den ganzen Durchgang
           JSONObject poll = still(Wetter.adressePollen(o)), dwd = still(Wetter.adresseDwd(o));
@@ -99,8 +96,9 @@ final class Daten {
           if (dwd != null) e.putString("dwd", dwd.toString()); else if (neu) e.remove("dwd");
           e.commit();
         } else if (!o.daheim) p.edit().putString("ort", o.speichern().toString()).commit();
-      } catch (Exception e) { gut = false; android.util.Log.w("Wetter", "Laden: " + e); }
+      } catch (Exception e) { gut = false; android.util.Log.w("Wetter", "Laden: " + e.getClass().getSimpleName());   // ohne Meldungstext, der könnte Ortsdaten enthalten }
       Widget.alle(x);
+      Meldung.pruefe(this);
       Ort o = ort();
       android.util.Log.i("Wetter", "Stand " + (o.daheim ? "daheim" : "unterwegs") + ", Standort " + p.getString("lage", "") + ", gut " + gut + ", " + (System.currentTimeMillis() - start) + " ms");
       if (!o.daheim && !o.offen && !fotoKey(o).equals(p.getString("fotokey", ""))) {
@@ -130,7 +128,7 @@ final class Daten {
       byte[] b = Netz.hole(u, 8_000_000);
       BitmapFactory.Options m = new BitmapFactory.Options(); m.inJustDecodeBounds = true;
       BitmapFactory.decodeByteArray(b, 0, b.length, m);
-      if (m.outWidth < 600 || m.outWidth > 8000 || m.outHeight > 8000) return false;
+      if (m.outWidth < 600 || m.outWidth > 8000 || m.outHeight > 8000 || m.outHeight < 200) return false;
       File neu = new File(x.getFilesDir(), "ort.tmp");
       try (FileOutputStream a = new FileOutputStream(neu)) { a.write(b); }
       if (!neu.renameTo(fotoDatei())) return false;
@@ -142,9 +140,16 @@ final class Daten {
   Bitmap foto(Wetter w) {
     try {
       BitmapFactory.Options o = new BitmapFactory.Options(); o.inPreferredConfig = Bitmap.Config.ARGB_8888;
-      if (w.ort.daheim) try (InputStream i = x.getAssets().open(w.dorffoto() + ".jpg")) { return BitmapFactory.decodeStream(i, null, o); }
-      return fotoKey(w.ort).equals(p.getString("fotokey", "")) && fotoDatei().exists() ? BitmapFactory.decodeFile(fotoDatei().getPath(), o) : null;
+      if (w.ort.daheim) try (InputStream i = x.getAssets().open((optik().foto > 0 ? Optik.FOTOS[optik().foto] : w.dorffoto()) + ".jpg")) { return BitmapFactory.decodeStream(i, null, o); }
+      return fotoKey(w.ort).equals(p.getString("fotokey", "")) && fotoDatei().exists() ? klein(fotoDatei().getPath(), o) : null;
     } catch (Exception e) { return null; }
+  }
+
+  /** Große Bilder werden schon beim Öffnen verkleinert, damit ein Riesenfoto nicht den Speicher füllt. */
+  private static Bitmap klein(String pfad, BitmapFactory.Options o) {
+    o.inJustDecodeBounds = true; BitmapFactory.decodeFile(pfad, o); o.inSampleSize = 1;
+    while ((long) o.outWidth * o.outHeight / ((long) o.inSampleSize * o.inSampleSize) > 5_000_000L) o.inSampleSize *= 2;
+    o.inJustDecodeBounds = false; return BitmapFactory.decodeFile(pfad, o);
   }
 
   String status() {

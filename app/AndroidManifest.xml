@@ -5,10 +5,12 @@
   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-  <application android:label="@string/app_name" android:icon="@mipmap/icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@style/App" android:supportsRtl="false">
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <application android:label="@string/app_name" android:icon="@mipmap/icon" android:allowBackup="false" android:dataExtractionRules="@xml/keine_kopie" android:networkSecurityConfig="@xml/netz" android:taskAffinity="" android:usesCleartextTraffic="false" android:theme="@style/App" android:supportsRtl="false">
     <activity android:name=".App" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
+    <activity android:name=".Tipp" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true"/>
     <receiver android:name=".Widget" android:exported="false" android:label="@string/app_name">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>

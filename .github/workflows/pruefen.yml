@@ -7,12 +7,12 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
       - run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/3[5-9]* | sort -V | tail -1)
           mkdir /tmp/a; ($BT/apksigner verify --verbose --print-certs --min-sdk-version 31 app.apk; $BT/zipalign -c -v 4 app.apk | tail -1; $BT/aapt2 dump badging app.apk | grep -E "package|permission|Sdk") > /tmp/a/p.txt 2>&1 || true
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-k.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d   # v2
         continue-on-error: true
         with:
           api-level: 35

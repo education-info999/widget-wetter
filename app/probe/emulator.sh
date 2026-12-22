@@ -23,7 +23,7 @@ for m in re.finditer(r'<node [^>]*>',s):
         a=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1))));print((a[0]+a[2])//2,(a[1]+a[3])//2);break
 PY
 }
-adb shell input tap 540 1365; sleep 5; adb exec-out screencap -p > $A/anheften.png
+tipp "startbildschirm hinzuf"; sleep 5; adb exec-out screencap -p > $A/anheften.png
 tipp "add to home|add automatically|^add$"; sleep 5; adb exec-out screencap -p > $A/anheften2.png
 adb shell input keyevent HOME; sleep 6; adb exec-out screencap -p > $A/start1.png; sleep 11; adb exec-out screencap -p > $A/start2.png
 # Ortswechsel nur im Hintergrund: App beendet, nur der regelmäßige Auftrag läuft
@@ -33,6 +33,10 @@ adb logcat -c
 for i in 0 1 2 3 4 5 6; do adb exec-out screencap -p > $A/tipp$i.png; adb shell input tap 540 760; sleep 2; done
 # dasselbe, wenn die App beendet ist
 adb shell am kill $P; sleep 1; adb exec-out screencap -p > $A/tot0.png; adb shell input tap 540 760; sleep 4; adb exec-out screencap -p > $A/tot1.png
+for i in 0 1 2; do adb shell run-as $P true; adb shell input tap 540 760; sleep 1; adb exec-out screencap -p > $A/schnell$i.png; done
+adb shell am start -n $P/.App; sleep 5; tipp "Vorlagen"; sleep 2; tipp "^Plastisch"; sleep 3; tipp "Strenger Frost"; sleep 4; adb exec-out screencap -p > $A/einst1.png; tipp "Form und Tiefe"; sleep 3; adb exec-out screencap -p > $A/einst2.png; adb shell input swipe 540 2000 540 900; sleep 2; tipp "Schrift$"; sleep 3; adb exec-out screencap -p > $A/einst3.png
+adb shell input swipe 540 2000 540 700; sleep 1; tipp "Untere Leiste"; sleep 2; adb shell input swipe 540 2000 540 1100; sleep 1; tipp "Anderen Weg"; sleep 3; adb exec-out screencap -p > $A/einst4.png; adb shell input keyevent HOME; sleep 3
+for i in 0 1 2 3; do adb exec-out screencap -p > $A/weg$i.png; adb shell input tap 540 760; sleep 3; done
 adb logcat -d | grep -i -E "WEITER|BroadcastQueue|AppWidget|lengenfeld" | tail -80 > $A/tipplog.txt
 adb shell dumpsys jobscheduler $P | grep -E "JOB #|Period|READY|satisfied" | head -20 > $A/jobs.txt
 adb shell dumpsys appwidget | grep -A6 -i lengenfeld | head -40 > $A/appwidget.txt

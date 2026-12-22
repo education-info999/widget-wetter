@@ -2,11 +2,16 @@ package de.lengenfeld.wetter;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -14,38 +19,149 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.RemoteViews;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/** Einrichten, Vorschau und Einstellungen. */
+/** Einrichten, Vorschau und Einstellungen. Die Vorschau bleibt oben stehen und zeigt jede Änderung sofort. */
 public final class App extends Activity {
+  private static final Typeface FETT = Typeface.create(Typeface.DEFAULT, 600, false);
+  private static final String[] ZAHLEN = "hell deck farbe nacht ausschnitt leiste tiefe ecken schrift temp rand breite adern frostab hitzeab effekte nebel".split(" "), WAHL = "foto akzent art staerke textfarbe wechsel".split(" "),
+      AN = "fenster licht sterne bewegung bogen uhr countdown dwdan frostan pollenan uvan hinweise tage bericht sonne stunden tipps blende".split(" ");
   private Daten d;
   private float px;
   private TextView status;
   private FrameLayout vorschau;
+  private LinearLayout regler;
+  private ScrollView rolle;
   private Button ortKnopf, fotoKnopf, neuKnopf;
+  private int beispiel, offen = -1;
+  private final AtomicInteger stand = new AtomicInteger();
+  private final ExecutorService maler = Executors.newSingleThreadExecutor();
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
-    d = new Daten(this); px = getResources().getDisplayMetrics().density;
-    LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(i(16), i(16), i(16), i(32));
-    ScrollView s = new ScrollView(this); s.setFitsSystemWindows(true); s.addView(l); setContentView(s);
-    l.addView(text("Wetter Lengenfeld", 24, Color.WHITE, true));
-    status = text("", 14, 0xDBFFFFFF, false); status.setPadding(0, i(6), 0, i(12)); l.addView(status);
-    vorschau = new FrameLayout(this); l.addView(vorschau, new LinearLayout.LayoutParams(-1, i(200)));
+    d = new Daten(this); px = getResources().getDisplayMetrics().density; if (b != null) offen = b.getInt("offen", -1);
+    LinearLayout ganz = new LinearLayout(this); ganz.setOrientation(LinearLayout.VERTICAL); ganz.setFitsSystemWindows(true); ganz.setFilterTouchesWhenObscured(true); setContentView(ganz);
+    vorschau = new FrameLayout(this); LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(-1, i(200)); vp.setMargins(i(16), i(12), i(16), i(8)); ganz.addView(vorschau, vp);
+    beispiele(ganz);
+    LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(i(16), i(4), i(16), i(32));
+    rolle = new ScrollView(this); rolle.addView(l); ganz.addView(rolle, new LinearLayout.LayoutParams(-1, 0, 1));
+    status = text("", 14, 0xDBFFFFFF, false); status.setPadding(0, i(6), 0, i(4)); l.addView(status);
     ortKnopf = knopf(l, "", true, v -> erlaube());
     neuKnopf = knopf(l, "Jetzt aktualisieren", false, v -> lade(true));
     fotoKnopf = knopf(l, "Anderes Ortsfoto", false, v -> naechstesFoto());
-    knopf(l, "Widget zum Startbildschirm hinzufügen", false, v -> AppWidgetManager.getInstance(this).requestPinAppWidget(new ComponentName(this, Widget.class), null, null));
-    TextView t = text("Aussehen", 16, Color.WHITE, true); t.setPadding(0, i(20), 0, i(4)); l.addView(t);
-    regler(l, "Helligkeit", "hell", 0.6f, 1.4f, d.hell()); regler(l, "Deckkraft", "deck", 0.3f, 1f, d.deck()); regler(l, "Leisten", "leiste", 0f, 0.9f, d.leiste());
-    schalter(l, "Regen und Schnee bewegt", "bewegung", d.bewegung()); schalter(l, "Standort folgen (außerhalb des Landkreises)", "folgen", d.folgen());
+    if (AppWidgetManager.getInstance(this).getAppWidgetIds(new ComponentName(this, Widget.class)).length == 0) knopf(l, "Widget zum Startbildschirm hinzufügen", false, v -> AppWidgetManager.getInstance(this).requestPinAppWidget(new ComponentName(this, Widget.class), null, null));
+    regler = new LinearLayout(this); regler.setOrientation(LinearLayout.VERTICAL); l.addView(regler); einstellungen();
     TextView h = text("Im Landkreis Weißenburg-Gunzenhausen wird dein Standort nur hier auf dem Handy geprüft. Außerhalb gehen die auf rund 100 m gerundeten Koordinaten an Open-Meteo, Bright Sky, BigDataCloud und Wikipedia. Kommen Updates zu selten: App-Info > Akku > „Nicht eingeschränkt“.", 12, 0xB3FFFFFF, false); h.setPadding(0, i(16), 0, 0); l.addView(h);
   }
+  @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("offen", offen); }
+  @Override protected void onDestroy() { super.onDestroy(); maler.shutdown(); }
+
+  // ---------- Einstellungen ----------
+  private void einstellungen() {
+    regler.removeAllViews();
+    LinearLayout a = gruppe(0, "Vorlagen", "Ein Tipp stellt das ganze Aussehen um, danach kannst du alles einzeln ändern.");
+    knopf(a, "Standard", false, v -> nimm(0)); knopf(a, "Dezent", false, v -> nimm(1)); knopf(a, "Plastisch", false, v -> nimm(2)); knopf(a, "Schlicht, ohne Effekte", false, v -> nimm(3));
+    a = gruppe(1, "Bild und Licht", null);
+    prozent(a, "Helligkeit", "hell", 0.5f, 1.5f, 1); prozent(a, "Farbkraft", "farbe", 0, 1.6f, 1); prozent(a, "Deckkraft des Fotos", "deck", 0.2f, 1, 1); prozent(a, "Dunkelheit bei Nacht", "nacht", 0, 1.2f, 1);
+    zahl(a, "Bildausschnitt oben/unten", "ausschnitt", 0, 1, 0.05f, 0.5f, x -> Math.round(x * 100) + " %");
+    wahl(a, "Dorffoto", "foto", 0, "Automatisch", "Grau", "Frühling", "Sommer", "Herbst", "Winter");
+    schalter(a, "Goldene und blaue Stunde", "licht", true); schalter(a, "Beleuchtete Fenster am Abend", "fenster", true); schalter(a, "Sterne und Mond", "sterne", true);
+    a = gruppe(2, "Form und Tiefe", "Kleinere Ecken als vom Startbildschirm vorgegeben lässt nicht jeder Startbildschirm zu.");
+    prozent(a, "3D-Tiefe und Schatten", "tiefe", 0, 2, 1); zahl(a, "Eckenradius", "ecken", -2, 44, 2, -2, x -> x < 0 ? "automatisch" : Math.round(x) + ""); prozent(a, "Dunkelheit der Leisten", "leiste", 0, 0.95f, 0.55f); farben(a, "Akzentfarbe", "akzent", Optik.AKZENTE);
+    a = gruppe(3, "Schrift", null);
+    wahl(a, "Schriftart", "art", 0, "Standard", "Schmal", "Serifen", "Technisch", "Handschrift"); wahl(a, "Stärke", "staerke", 1, "Dünn", "Normal", "Kräftig"); prozent(a, "Schriftgröße", "schrift", 0.8f, 1.25f, 1); prozent(a, "Größe der Temperatur", "temp", 0.7f, 1.3f, 1); wahl(a, "Schriftfarbe", "textfarbe", 0, "Weiß", "Warmweiß", "Eisblau", "Gold");
+    a = gruppe(4, "Rand passend zum Wetter", "Reif bei Kälte, Flirren bei Hitze, Tropfen bei Regen, sonst ein leichter Schimmer. Oben bei „Vorschau“ kannst du das Wetter durchprobieren.");
+    prozent(a, "Stärke", "rand", 0, 2, 1); prozent(a, "Breite", "breite", 0.4f, 2.2f, 1); prozent(a, "Feine Eislinien bei strengem Frost", "adern", 0, 2, 1); zahl(a, "Reif ab", "frostab", -5, 8, 0.5f, 4.5f, App::grad); zahl(a, "Flirren ab", "hitzeab", 18, 35, 1, 25, App::grad);
+    a = gruppe(5, "Wetter auf dem Foto", null);
+    prozent(a, "Regen, Schnee, Blüten, Laub", "effekte", 0, 2, 1); prozent(a, "Nebel", "nebel", 0, 2, 1); schalter(a, "Bewegung", "bewegung", true);
+    a = gruppe(6, "Obere Leiste und Hinweise", null);
+    schalter(a, "Sonnenbogen", "bogen", true); schalter(a, "Uhrzeit neben dem Ort", "uhr", true); schalter(a, "Amtliche Warnungen (DWD)", "dwdan", true); schalter(a, "Countdown für Regen und Schnee", "countdown", true); schalter(a, "Frost und Glätte", "frostan", true); schalter(a, "Schnee, Sturm, Gewitter, Hitze", "hinweise", true); schalter(a, "UV-Index", "uvan", true); schalter(a, "Gräserpollen", "pollenan", true);
+    a = gruppe(7, "Untere Leiste", null);
+    wahl(a, "Wechselt von selbst", "wechsel", 2, "Nie", "5 s", "10 s", "20 s", "30 s", "60 s"); schalter(a, "Tage", "tage", true); schalter(a, "Wetterbericht", "bericht", true); schalter(a, "Sonne, UV, Wind, Regen", "sonne", true); schalter(a, "Stunden", "stunden", true); schalter(a, "Garten-Tipps", "tipps", true); schalter(a, "Überblenden statt schieben", "blende", false); schalter(a, "Tippen reagiert nicht? Anderen Weg nutzen", "tippweg", false);
+    a = gruppe(8, "Ort, Aktualisierung, Erinnerung", null);
+    schalter(a, "Standort folgen (außerhalb des Landkreises)", "folgen", true); wahlWert(a, "Wetter neu laden alle", "neualle", 25, new int[] {15, 25, 55, 115}, "15 min", "30 min", "1 h", "2 h"); schalter(a, "Am Abend an Frost erinnern", "frostmeldung", false);
+    knopf(regler, "Aussehen zurücksetzen", false, v -> new AlertDialog.Builder(this).setMessage("Alle Einstellungen zum Aussehen auf Standard setzen?").setPositiveButton("Zurücksetzen", (q, w) -> nimm(0)).setNegativeButton("Abbrechen", null).show());
+  }
+  private static String grad(float x) { return (x == Math.round(x) ? String.valueOf(Math.round(x)) : String.valueOf(x).replace('.', ',')).replace("-", "\u2212") + "°"; }
+
+  /** 0 Standard, 1 dezent, 2 plastisch, 3 schlicht. */
+  static void vorlage(SharedPreferences.Editor e, int nr) {
+    for (String[] l : new String[][] {ZAHLEN, WAHL, AN}) for (String k : l) e.remove(k);
+    if (nr == 1) e.putFloat("tiefe", 0.5f).putFloat("rand", 0.6f).putFloat("breite", 0.7f).putFloat("adern", 0.3f).putFloat("effekte", 0.6f).putFloat("leiste", 0.4f);
+    if (nr == 2) e.putFloat("tiefe", 1.8f).putFloat("rand", 1.3f).putFloat("breite", 1.3f).putFloat("farbe", 1.15f).putFloat("temp", 1.1f).putInt("staerke", 2);
+    if (nr == 3) e.putFloat("tiefe", 0).putFloat("rand", 0).putFloat("effekte", 0).putFloat("nebel", 0).putBoolean("bewegung", false).putBoolean("bogen", false).putBoolean("fenster", false).putBoolean("sterne", false);
+  }
+  private void nimm(int nr) { SharedPreferences.Editor e = d.p.edit(); vorlage(e, nr); e.commit(); einstellungen(); geaendert(true); }
+
+  private void beispiele(LinearLayout l) {
+    HorizontalScrollView s = new HorizontalScrollView(this); s.setHorizontalScrollBarEnabled(false); LinearLayout z = new LinearLayout(this); z.setPadding(i(16), 0, i(16), i(4)); s.addView(z); l.addView(s);
+    String[] t = {"Jetzt", "3 Grad", "Strenger Frost", "Schnee", "Regen", "Nebel", "Hitze", "Gewitter", "Nacht"}; chips(z, t, 0, k -> { beispiel = k; male(); });
+  }
+  interface Nimm { void wert(int k); }
+  private void chips(LinearLayout z, String[] t, int an, Nimm f) {
+    TextView[] v = new TextView[t.length];
+    for (int k = 0; k < t.length; k++) {
+      int nr = k; v[k] = text(t[k], 13, Color.WHITE, true); v[k].setGravity(Gravity.CENTER); v[k].setPadding(i(14), 0, i(14), 0); v[k].setFocusable(true); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, i(40)); p.rightMargin = i(8); z.addView(v[k], p);
+      v[k].setOnClickListener(q -> { for (int j = 0; j < v.length; j++) farbe(v[j], j == nr); f.wert(nr); });
+    }
+    for (int j = 0; j < v.length; j++) farbe(v[j], j == an);
+  }
+  private void farbe(TextView v, boolean an) { v.setBackground(flaeche(an ? 0xFF5CC8FF : 0xFF1E2A36, 20)); v.setTextColor(an ? 0xFF061018 : Color.WHITE); v.setSelected(an); }
+  private RippleDrawable flaeche(int f, int ecke) { GradientDrawable g = new GradientDrawable(); g.setCornerRadius(i(ecke)); g.setColor(f); return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), g, null); }
+
+  /** Aufklappbare Gruppe; es ist immer höchstens eine offen. */
+  private LinearLayout gruppe(int nr, String t, String info) {
+    TextView k = text((offen == nr ? "▾  " : "▸  ") + t, 16, Color.WHITE, true); k.setGravity(Gravity.CENTER_VERTICAL); k.setPadding(i(14), 0, i(14), 0); k.setBackground(flaeche(0xFF17212C, 14)); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, i(52)); p.topMargin = i(10); regler.addView(k, p);
+    LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(i(6), i(4), i(6), i(8)); l.setVisibility(offen == nr ? View.VISIBLE : View.GONE); regler.addView(l);
+    if (info != null) { TextView h = text(info, 12, 0xB3FFFFFF, false); h.setPadding(0, i(6), 0, i(2)); l.addView(h); }
+    k.setOnClickListener(v -> { offen = offen == nr ? -1 : nr; int y = rolle.getScrollY(); einstellungen(); rolle.post(() -> rolle.scrollTo(0, y)); });
+    return l;
+  }
+  interface Zeige { String text(float x); }
+  private void prozent(LinearLayout l, String t, String k, float a, float e, float sonst) { zahl(l, t, k, a, e, 0.05f, sonst, x -> Math.round(x * 100) + " %"); }
+  private void zahl(LinearLayout l, String t, String k, float a, float e, float schritt, float sonst, Zeige z) {
+    float w = Math.max(a, Math.min(e, d.p.getFloat(k, sonst)));
+    TextView v = text(t + "  " + z.text(w), 14, 0xDBFFFFFF, false); v.setPadding(0, i(10), 0, 0); l.addView(v);
+    SeekBar s = new SeekBar(this); s.setMax(Math.round((e - a) / schritt)); s.setProgress(Math.round((w - a) / schritt)); s.setContentDescription(t); l.addView(s, new LinearLayout.LayoutParams(-1, i(40)));
+    s.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+      public void onProgressChanged(SeekBar b, int n, boolean u) { if (!u) return; float x = Math.round((a + n * schritt) * 100) / 100f; d.p.edit().putFloat(k, x).apply(); v.setText(t + "  " + z.text(x)); male(); }
+      public void onStartTrackingTouch(SeekBar b) {}
+      public void onStopTrackingTouch(SeekBar b) { geaendert(false); }
+    });
+  }
+  private void wahl(LinearLayout l, String t, String k, int sonst, String... n) { int[] w = new int[n.length]; for (int j = 0; j < w.length; j++) w[j] = j; wahlWert(l, t, k, sonst, w, n); }
+  private void wahlWert(LinearLayout l, String t, String k, int sonst, int[] w, String... n) {
+    TextView v = text(t, 14, 0xDBFFFFFF, false); v.setPadding(0, i(10), 0, i(6)); l.addView(v);
+    HorizontalScrollView s = new HorizontalScrollView(this); s.setHorizontalScrollBarEnabled(false); LinearLayout z = new LinearLayout(this); s.addView(z); l.addView(s);
+    int an = 0, jetzt = d.p.getInt(k, sonst); for (int j = 0; j < w.length; j++) if (w[j] == jetzt) an = j;
+    chips(z, n, an, j -> { d.p.edit().putInt(k, w[j]).apply(); geaendert(true); });
+  }
+  private void farben(LinearLayout l, String t, String k, int[] f) {
+    TextView v = text(t, 14, 0xDBFFFFFF, false); v.setPadding(0, i(10), 0, i(6)); l.addView(v); LinearLayout z = new LinearLayout(this); l.addView(z);
+    String[] name = {"Passend zum Wetter", "Blau", "Grün", "Gelb", "Orange", "Rot", "Violett", "Weiß"};
+    for (int j = 0; j < f.length; j++) {
+      int nr = j; TextView c = text(j == 0 ? "A" : "", 13, Color.WHITE, true); c.setGravity(Gravity.CENTER); c.setContentDescription(name[j]); GradientDrawable g = new GradientDrawable(); g.setShape(GradientDrawable.OVAL); g.setColor(j == 0 ? 0xFF1E2A36 : f[j]); g.setStroke(i(3), d.p.getInt(k, 0) == j ? Color.WHITE : 0x00FFFFFF); c.setBackground(g);
+      LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, i(36), 1); p.rightMargin = i(6); z.addView(c, p); c.setOnClickListener(q -> { d.p.edit().putInt(k, nr).apply(); int y = rolle.getScrollY(); einstellungen(); rolle.post(() -> rolle.scrollTo(0, y)); geaendert(true); });
+    }
+  }
+  private void schalter(LinearLayout l, String t, String k, boolean sonst) {
+    Switch s = new Switch(this); s.setText(t); s.setTextSize(14); s.setTextColor(0xDBFFFFFF); s.setChecked(d.p.getBoolean(k, sonst)); l.addView(s, new LinearLayout.LayoutParams(-1, i(48)));
+    s.setOnCheckedChangeListener((b, an) -> {
+      d.p.edit().putBoolean(k, an).apply();
+      if (k.equals("folgen")) lade(true); else if (k.equals("frostmeldung")) { if (an && android.os.Build.VERSION.SDK_INT >= 33 && !d.darf(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 3); } else geaendert(true);
+    });
+  }
+  private void geaendert(boolean vorschauAuch) { if (isDestroyed()) return; if (vorschauAuch) male(); maler.execute(() -> Widget.alle(this)); }
+
   @Override protected void onResume() {
     super.onResume();
     zeige();
@@ -76,33 +192,27 @@ public final class App extends Activity {
     status.setText(d.status());
     ortKnopf.setVisibility(d.darfImmer() || !d.folgen() ? View.GONE : View.VISIBLE); ortKnopf.setText(d.darfOrt() ? "Standort auf „Immer zulassen“ stellen" : "Standort erlauben");
     fotoKnopf.setEnabled(true); fotoKnopf.setVisibility(!d.ort().daheim && d.fotoAnzahl() > 1 ? View.VISIBLE : View.GONE);
-    new Thread(() -> {
-      Wetter w = d.wetter(); if (w == null) return;
+    male();
+  }
+  /** Zeichnet die Vorschau neu; beim Ziehen eines Reglers zählt nur der jeweils letzte Stand. */
+  private void male() {
+    if (isDestroyed()) return;
+    int nr = stand.incrementAndGet();
+    maler.execute(() -> {
+      if (nr != stand.get()) return;
+      Wetter w = d.wetter(); if (w == null) return; w.beispiel(beispiel);
       float b = getResources().getDisplayMetrics().widthPixels / px - 32;
       RemoteViews v = Widget.baue(this, d, w, d.foto(w), b, 200, 0);
       runOnUiThread(() -> { if (isDestroyed()) return; vorschau.removeAllViews(); View a = v.apply(this, vorschau); vorschau.addView(a);
-        android.widget.ViewFlipper f = a.findViewById(R.id.seiten); for (int k = 0; k < f.getChildCount(); k++) f.getChildAt(k).setOnClickListener(q -> f.showNext()); });
-    }).start();
+        android.widget.ViewFlipper f = a.findViewById(R.id.seiten); if (f != null) for (int k = 0; k < f.getChildCount(); k++) f.getChildAt(k).setOnClickListener(q -> f.showNext()); });
+    });
   }
 
   private int i(float dp) { return Math.round(dp * px); }
-  private TextView text(String t, float g, int f, boolean fett) { TextView v = new TextView(this); v.setText(t); v.setTextSize(g); v.setTextColor(f); if (fett) v.setTypeface(Zeichner.FETT); return v; }
+  private TextView text(String t, float g, int f, boolean fett) { TextView v = new TextView(this); v.setText(t); v.setTextSize(g); v.setTextColor(f); if (fett) v.setTypeface(FETT); return v; }
   private Button knopf(LinearLayout l, String t, boolean haupt, View.OnClickListener k) {
-    Button b = new Button(this, null, 0); b.setText(t); b.setTextSize(15); b.setGravity(Gravity.CENTER); b.setTypeface(Zeichner.FETT); b.setTextColor(haupt ? 0xFF061018 : Color.WHITE); b.setClickable(true); b.setFocusable(true);
-    GradientDrawable g = new GradientDrawable(); g.setCornerRadius(i(14)); g.setColor(haupt ? 0xFF5CC8FF : 0xFF1E2A36); b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33FFFFFF), g, null)); b.setOnClickListener(k);
+    Button b = new Button(this, null, 0); b.setText(t); b.setTextSize(15); b.setGravity(Gravity.CENTER); b.setTypeface(FETT); b.setTextColor(haupt ? 0xFF061018 : Color.WHITE); b.setClickable(true); b.setFocusable(true);
+    b.setBackground(flaeche(haupt ? 0xFF5CC8FF : 0xFF1E2A36, 14)); b.setOnClickListener(k);
     LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, i(48)); p.topMargin = i(10); l.addView(b, p); return b;
-  }
-  private void regler(LinearLayout l, String t, String k, float a, float e, float w) {
-    TextView v = text(t + "  " + Math.round(w * 100) + " %", 14, 0xDBFFFFFF, false); v.setPadding(0, i(10), 0, 0); l.addView(v);
-    SeekBar s = new SeekBar(this); s.setMax(Math.round((e - a) * 20)); s.setProgress(Math.round((w - a) * 20)); s.setContentDescription(t); l.addView(s, new LinearLayout.LayoutParams(-1, i(40)));
-    s.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-      public void onProgressChanged(SeekBar b, int n, boolean u) { if (!u) return; float x = a + n / 20f; d.p.edit().putFloat(k, x).apply(); v.setText(t + "  " + Math.round(x * 100) + " %"); }
-      public void onStartTrackingTouch(SeekBar b) {}
-      public void onStopTrackingTouch(SeekBar b) { zeige(); new Thread(() -> Widget.alle(App.this)).start(); }
-    });
-  }
-  private void schalter(LinearLayout l, String t, String k, boolean w) {
-    Switch s = new Switch(this); s.setText(t); s.setTextSize(14); s.setTextColor(0xDBFFFFFF); s.setChecked(w); l.addView(s, new LinearLayout.LayoutParams(-1, i(48)));
-    s.setOnCheckedChangeListener((b, an) -> { d.p.edit().putBoolean(k, an).apply(); if (k.equals("folgen")) lade(true); else { zeige(); new Thread(() -> Widget.alle(this)).start(); } });
   }
 }

@@ -43,6 +43,7 @@ final class Wetter {
   int ti, c;
   double t, ta, sd = Double.NaN, frost, hitze, pollenHeute;
   boolean nacht;
+  double lichtFest = Double.NaN;   // nur für die Vorschau in den Einstellungen
   Tag td;
   int akzent;
 
@@ -217,12 +218,12 @@ final class Wetter {
     return b.toString();
   }
 
-  List<Hinweis> hinweise() {
+  List<Hinweis> hinweise(Optik o) {
     List<Hinweis> out = new ArrayList<>();
     Set<String> themen = new HashSet<>(), schon = new HashSet<>();
     int[] stufen = {0xFFFFD34D, 0xFFFF9F43, 0xFFFF6B63, 0xFFE08CFF};
     List<Warnung> w = new ArrayList<>();
-    for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 24 * HR) w.add(a);
+    if (o.dwd) for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 24 * HR) w.add(a);
     w.sort((x, y) -> y.stufe != x.stufe ? y.stufe - x.stufe : Long.compare(x.ab, y.ab));
     for (Warnung a : w) {
       for (int i = 0; i < THEMA.length; i++) if (MUSTER[i].matcher(a.text).find()) themen.add(THEMA[i]);
@@ -233,7 +234,7 @@ final class Wetter {
     int std = stunde(now);
     List<long[]> ms = new ArrayList<>();
     for (long[] s : min15) if (s[0] >= now) ms.add(s);
-    if (!ms.isEmpty()) {
+    if (o.countdown && !ms.isEmpty()) {
       boolean faellt = ms.get(0)[1] > 10;
       for (long[] s : ms) if (faellt ? s[1] < 5 : s[1] > 10) {
         long beginn = s[0] - 15 * MIN, m = Math.max(5, Math.round((beginn - now) / 300000.0) * 5);
@@ -242,7 +243,7 @@ final class Wetter {
         break;
       }
     }
-    if (!themen.contains("frost")) {
+    if (o.frost && !themen.contains("frost")) {
       double kalt = 9;
       for (Stunde h : hs) if (tagVon(h.at) == heute + 1 && stunde(h.at) >= 5 && stunde(h.at) <= 8) kalt = Math.min(kalt, h.t);
       if (t <= 0) {
@@ -253,25 +254,25 @@ final class Wetter {
       } else if (kalt <= 0 && std >= 14) out.add(new Hinweis("Morgen früh " + grad(kalt) + ", kratzen", A_FROST));
       else for (Stunde h : hs) if (h.t <= 0) { out.add(new Hinweis("Frost ab " + wann(h.at, false), A_FROST)); break; }
     }
-    if (!themen.contains("glaette")) {
+    if (o.frost && !themen.contains("glaette")) {
       boolean feucht = regen(6) >= 0.2 || nass(c) || schnee(c), g = t <= 1 && (nass(c) || schnee(c));
       for (Stunde h : h24) if (h.t <= 1 && (h.p > 0.1 || h.pp >= 50)) g = true;
       if (feucht) for (Stunde h : hs) if (h.at < now + 12 * HR && h.t <= 0) g = true;
       if (g) out.add(new Hinweis("Glätte möglich", A_FROST));
     }
     boolean hatSchnee = false; for (Hinweis x : out) if (x.t.startsWith("Schnee")) hatSchnee = true;
-    if (!themen.contains("schnee") && !schnee(c) && !hatSchnee) for (Stunde h : hs) if (schnee(h.c)) { out.add(new Hinweis("Schnee ab " + wann(h.at, false), A_SCHNEE)); break; }
-    if (!themen.contains("wind")) {
+    if (o.wetterhinweise && !themen.contains("schnee") && !schnee(c) && !hatSchnee) for (Stunde h : hs) if (schnee(h.c)) { out.add(new Hinweis("Schnee ab " + wann(h.at, false), A_SCHNEE)); break; }
+    if (o.wetterhinweise && !themen.contains("wind")) {
       Stunde s = null; boolean gibt = false;
       for (Stunde h : hs) if (!Double.isNaN(h.g)) { gibt = true; if (s == null && h.g >= 65) s = h; }
       if ((boe >= 65 && now - geladen < HR) || (s != null && s.at - HR <= now + 15 * MIN)) out.add(new Hinweis("Sturmböen", akzent));
       else if (s != null) out.add(new Hinweis("Sturmböen ab " + wann(s.at - HR, false), akzent));
       else if (!gibt && (td.gust >= 65 || (tag(1) != null && tag(1).gust >= 65))) out.add(new Hinweis("Sturmböen", akzent));
     }
-    if (!themen.contains("gewitter") && c < 95) for (Stunde h : hs) if (h.c >= 95) { out.add(new Hinweis("Gewitter ab " + wann(h.at, false), akzent)); break; }
-    if (!themen.contains("hitze")) { Tag x = std >= 17 ? tag(1) : td; if (x != null && x.hi >= 30) out.add(new Hinweis(std >= 17 ? "Morgen Hitze" : "Hitze", akzent)); }
-    if (!themen.contains("uv") && td.uv >= 6 && !nacht && std < 17) out.add(new Hinweis("UV-Index " + Math.round(td.uv), akzent));
-    if (pollenHeute >= 10) out.add(new Hinweis(pollenHeute >= 50 ? "Gräserpollen stark" : "Gräserpollen", pollenHeute >= 50 ? 0xFFFF6B6B : 0xFFFFD166));
+    if (o.wetterhinweise && !themen.contains("gewitter") && c < 95) for (Stunde h : hs) if (h.c >= 95) { out.add(new Hinweis("Gewitter ab " + wann(h.at, false), akzent)); break; }
+    if (o.wetterhinweise && !themen.contains("hitze")) { Tag x = std >= 17 ? tag(1) : td; if (x != null && x.hi >= 30) out.add(new Hinweis(std >= 17 ? "Morgen Hitze" : "Hitze", akzent)); }
+    if (o.uv && !themen.contains("uv") && td.uv >= 6 && !nacht && std < 17) out.add(new Hinweis("UV-Index " + Math.round(td.uv), akzent));
+    if (o.pollen && pollenHeute >= 10) out.add(new Hinweis(pollenHeute >= 50 ? "Gräserpollen stark" : "Gräserpollen", pollenHeute >= 50 ? 0xFFFF6B6B : 0xFFFFD166));
     return out;
   }
   private boolean schneeUm(long at) { Stunde h = naechste(at); return h != null ? schnee(h.c) || (!nass(h.c) && h.t <= 0.5) : schnee(c); }
@@ -328,19 +329,29 @@ final class Wetter {
   private static double weich(double x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   /** Tageslicht nach dem echten Sonnenauf- und -untergang am Ort: 1 Tag, 0 Nacht; die Dämmerung läuft von 40 Minuten vor Aufgang bis 20 danach und abends umgekehrt. */
   double tageslicht() {
+    if (!Double.isNaN(lichtFest)) return lichtFest;
     if (td.rise == 0 || td.set <= td.rise) return curTag ? 1 : 0;
     return Math.min(weich((now - td.rise + 40 * MIN) / (60.0 * MIN)), weich((td.set + 40 * MIN - now) / (60.0 * MIN)));
   }
-  /** Reif am Rand, 0 bis 1: ab 4 Grad ein Hauch, mit der Kälte mehr; Warnungen vor Frost oder Glätte zählen mit. */
-  double eis() {
-    double e = t <= 4.4 ? 0.22 + Math.max(0, (4.4 - t) / 14.4) * 0.78 : 0;
-    for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 12 * HR && t < 7 && p("frost|glätte|glatteis").matcher(a.text).find()) e = Math.max(e, 0.25);
+  /** Reif am Rand, 0 bis 1: ab der eingestellten Temperatur (sonst gut 4 Grad) ein Hauch, mit der Kälte mehr; Warnungen vor Frost oder Glätte zählen mit. */
+  double eis(double ab) {
+    double e = t <= ab ? 0.18 + Math.max(0, (ab - t) / (ab + 11)) * 0.82 : 0;
+    for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 12 * HR && t < 7 && p("frost|glätte|glatteis").matcher(a.text).find()) e = Math.max(e, 0.22);
     return Math.min(1, e);
   }
   /** Feine Eisadern erst bei strengem Frost: ab minus 4 Grad angedeutet, voll ab minus 14. */
   double adern() { return Math.max(0, Math.min(1, (-4 - t) / 10)); }
-  /** Hitzeflirren am Rand: ab 25 Grad, voll ab 35; nur bei Tageslicht. */
-  double hitze() { return Math.max(0, Math.min(1, (t - 24) / 11)) * tageslicht(); }
+  /** Hitzeflirren am Rand: ab der eingestellten Temperatur (sonst 25 Grad), voll 10 Grad darüber; nur bei Tageslicht. */
+  double hitze(double ab) { return t < ab ? 0 : Math.min(1, (t - ab + 1) / 11) * tageslicht(); }
+
+  /** Beispielwetter für die Vorschau in den Einstellungen; ändert nur Lage, Temperatur und Licht. */
+  Wetter beispiel(int nr) {
+    double[][] l = {{3, 3, 1}, {-12, 1, 1}, {-2, 73, 1}, {11, 63, 1}, {8, 45, 1}, {33, 1, 1}, {24, 95, 1}, {9, 1, 0}};
+    if (nr < 1 || nr > l.length) return this;
+    double[] b = l[nr - 1]; double alt = t; t = b[0]; ta += t - alt; c = (int) b[1]; lichtFest = b[2]; nacht = b[2] == 0;
+    frost = Math.min(1, Math.max(0, (2 - t) / 12)); hitze = Math.min(1, Math.max(0, (t - 25) / 12)); prec = nass(c) || schnee(c) ? 1.2 : 0;
+    akzent = frost >= 0.4 ? A_FROST : hitze >= 0.4 ? A_HITZE : nacht && c <= 2 ? A_NACHT : artFarbe(c); return this;
+  }
   /** Mond: Anteil beleuchtet (0 bis 1), positiv zunehmend, negativ abnehmend; mittlere Bahn, auf rund einen halben Tag genau. */
   double mond() { double ph = ((now / 86400000.0 - 10962.76) / 29.530588861) % 1; if (ph < 0) ph++; double lit = (1 - Math.cos(ph * 2 * Math.PI)) / 2; return ph < 0.5 ? lit : -lit; }
 }

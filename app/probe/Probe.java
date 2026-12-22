@@ -30,7 +30,7 @@ public final class Probe extends Activity {
       {"04_nacht", "2027-07-16T21:30:00Z", 0, 17.0, 0.0, 374f, 204f, true}, {"05_ort", "2027-07-16T10:00:00Z", 1, 27.0, 0.0, 374f, 204f, false}, {"06_gewitter", "2027-07-16T15:00:00Z", 95, 31.0, 4.0, 374f, 204f, false},
       {"07_gross", "2027-05-04T17:40:00Z", 2, 14.0, 0.0, 374f, 419f, true}, {"08_klein", "2027-05-04T09:00:00Z", 45, 9.0, 0.0, 179f, 204f, true}, {"09_flach", "2026-12-22T14:00:00Z", 3, 1.0, 0.0, 374f, 100f, false}, {"10_schmal", "2027-04-04T14:00:00Z", 61, 0.5, 1.0, 270f, 180f, true},
       {"11_drei_grad", "2026-12-22T14:00:00Z", 3, 3.0, 0.0, 374f, 204f, true}, {"12_heute_abend", "2026-12-22T18:00:00Z", 3, 3.0, 0.0, 374f, 204f, true}, {"13_daemmerung", "2026-12-22T15:35:00Z", 2, 3.0, 0.0, 374f, 204f, true}, {"14_minus8", "2027-01-15T19:00:00Z", 0, -8.0, 0.0, 374f, 204f, true}, {"15_mittag", "2027-07-10T11:00:00Z", 1, 32.0, 0.0, 374f, 204f, true}, {"17_minus12_tag", "2027-01-15T11:00:00Z", 1, -12.0, 0.0, 374f, 204f, true}, {"16_ort_nacht", "2027-07-10T21:30:00Z", 2, 18.0, 0.0, 374f, 204f, false}};
-    Daten d = new Daten(this);
+    Daten d = new Daten(this); d.p.edit().clear().commit();
     try {
       for (Object[] x : l) {
         long now = java.time.Instant.parse((String) x[1]).toEpochMilli(); Ort o = new Ort(); boolean heim = (Boolean) x[7];
@@ -43,8 +43,29 @@ public final class Probe extends Activity {
         v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(bw * px), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Math.round(h * px), View.MeasureSpec.EXACTLY)); v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
         Bitmap aus = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888); v.draw(new Canvas(aus));
         v.setClipToOutline(true); try (OutputStream s = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + ".png"))) { aus.compress(Bitmap.CompressFormat.PNG, 100, s); }
-        int k = 0; for (Bitmap s : new Zeichner(w, bw, h, px, 1, 1, .5).seiten()) try (OutputStream a = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + "_seite" + k++ + ".png"))) { Bitmap g = Bitmap.createBitmap(s.getWidth(), s.getHeight(), Bitmap.Config.ARGB_8888); Canvas c = new Canvas(g); c.drawColor(0xFF16202B); c.drawBitmap(s, 0, 0, null); g.compress(Bitmap.CompressFormat.PNG, 100, a); }
+        int k = 0; for (Bitmap s : new Zeichner(w, bw, h, px, d.optik()).seiten()) try (OutputStream a = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + "_seite" + k++ + ".png"))) { Bitmap g = Bitmap.createBitmap(s.getWidth(), s.getHeight(), Bitmap.Config.ARGB_8888); Canvas c = new Canvas(g); c.drawColor(0xFF16202B); c.drawBitmap(s, 0, 0, null); g.compress(Bitmap.CompressFormat.PNG, 100, a); }
       }
+      // Einstellungen an den Anschlägen: darf nie abstürzen, Text darf nicht überlaufen
+      long now = java.time.Instant.parse("2027-01-15T11:00:00Z").toEpochMilli(); int nr = 0;
+      for (int k = 0; k < 9; k++) {
+        android.content.SharedPreferences.Editor e = d.p.edit().clear(); boolean hoch = k % 2 == 0;
+        if (k < 2) for (String s : "hell deck farbe nacht ausschnitt leiste tiefe ecken schrift temp rand breite adern frostab hitzeab effekte nebel".split(" ")) e.putFloat(s, hoch ? 1000 : -1000);
+        if (k == 0) e.putInt("art", 3).putInt("staerke", 2).putInt("textfarbe", 3).putInt("akzent", 4).putInt("foto", 99);
+        if (k == 1) for (String s : "fenster licht sterne bogen uhr countdown dwdan frostan pollenan uvan hinweise tage bericht sonne stunden tipps bewegung".split(" ")) e.putBoolean(s, false);
+        if (k >= 2 && k < 5) App.vorlage(e, k - 1);
+        if (k >= 5) e.putInt("art", k - 4).putFloat("schrift", 1.25f).putFloat("tiefe", 1.6f).putInt("akzent", k - 3);
+        e.commit(); Wetter w = new Wetter(new Ort(), wetter(now, 3, -12, 0.0, 3, 18), null, null, now).um(now); if (k == 4 || k == 6) w.beispiel(1); if (k == 7) w.beispiel(6); if (k == 8) w.beispiel(7);
+        float px = getResources().getDisplayMetrics().density; View v = Widget.baue(this, d, w, d.foto(w), 374, 204, 0).apply(this, f);
+        v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(374 * px), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Math.round(204 * px), View.MeasureSpec.EXACTLY)); v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
+        Bitmap aus = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888); v.draw(new Canvas(aus)); try (OutputStream s = new FileOutputStream(new File(getExternalFilesDir(null), "e" + k + ".png"))) { aus.compress(Bitmap.CompressFormat.PNG, 100, s); }
+        nr = 0; for (Bitmap s : new Zeichner(w, 374, 204, px, d.optik()).seiten()) try (OutputStream a = new FileOutputStream(new File(getExternalFilesDir(null), "e" + k + "_seite" + nr++ + ".png"))) { Bitmap g = Bitmap.createBitmap(s.getWidth(), s.getHeight(), Bitmap.Config.ARGB_8888); Canvas c = new Canvas(g); c.drawColor(0xFF16202B); c.drawBitmap(s, 0, 0, null); g.compress(Bitmap.CompressFormat.PNG, 100, a); }
+      }
+      d.p.edit().clear().commit();
+      // Prüfungen zur Sicherheit: kaputte und präparierte Eingaben
+      StringBuilder tief = new StringBuilder(); for (int i = 0; i < 200000; i++) tief.append("[");
+      for (String s : new String[] {"", "{}", "null", tief.toString()}) try { d.p.edit().putString("wetter", s).putString("ort", s).putString("fotos", s).commit(); d.wetter(); d.ort(); d.fotoAnzahl(); d.status(); } catch (Throwable t) { Log.e("Probe", "FEHLER Eingabe " + s.length(), t); }
+      d.p.edit().clear().commit();
+      for (String u : new String[] {"http://api.open-meteo.com/", "https://api.open-meteo.com.evil.example/", "https://evil.example/", "https://x@api.open-meteo.com/", "https://api.open-meteo.com:444/", "file:///data/data/de.lengenfeld.wetter/shared_prefs/w.xml"}) try { Netz.hole(u, 10); Log.e("Probe", "FEHLER Adresse durchgelassen: " + u); } catch (IOException t) { Log.i("Probe", "gesperrt: " + t.getMessage()); }
       Log.i("Probe", "FERTIG");
     } catch (Throwable e) { Log.e("Probe", "FEHLER", e); }
   }
