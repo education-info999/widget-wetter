@@ -1,0 +1,2 @@
+/usr/local/lib/android/sdk/build-tools/37.0.0 /usr/local/lib/android/sdk/platforms/android-36/android.jar
+-rw-r--r-- 1 runner runner 543347 Dec 22 22:38 /tmp/t0.apk
