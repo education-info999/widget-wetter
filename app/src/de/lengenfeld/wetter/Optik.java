@@ -15,6 +15,7 @@ final class Optik {
   final float schrift, temp; final int art, staerke, textfarbe;
   // Wetter am Rand und auf dem Foto
   final float rand, breite, adern, frostAb, hitzeAb, effekte, nebel;
+  final float eRegen, eTropfen, eBeschlag, eSchnee, eHagel, eGewitter, eWind, eSonne, eBogen, eEis, eHitze, eNatur, eLeben, eRauch;   // je Erscheinung 0 bis 2
   final boolean bewegung;
   // Inhalt
   final boolean bogen, uhr, countdown, dwd, frost, pollen, uv, wetterhinweise, tage, bericht, sonne, stunden, tipps, blende;
@@ -33,12 +34,14 @@ final class Optik {
     leiste = f("leiste", 0.55f, 0, 0.95f); tiefe = f("tiefe", 1, 0, 2); ecken = f("ecken", -1, -1, 44); akzent = AKZENTE[n("akzent", 0, AKZENTE.length)];
     schrift = f("schrift", 1, 0.8f, 1.25f); temp = f("temp", 1, 0.7f, 1.3f); art = n("art", 0, ARTEN.length); staerke = n("staerke", 1, 3); textfarbe = TEXTE[n("textfarbe", 0, TEXTE.length)];
     rand = f("rand", 1, 0, 2); breite = f("breite", 1, 0.4f, 2.2f); adern = f("adern", 1, 0, 2); frostAb = f("frostab", 4.5f, -5, 8); hitzeAb = f("hitzeab", 25, 18, 35); effekte = f("effekte", 1, 0, 2); nebel = f("nebel", 1, 0, 2);
+    eRegen = e("e_regen"); eTropfen = e("e_tropfen"); eBeschlag = e("e_beschlag"); eSchnee = e("e_schnee"); eHagel = e("e_hagel"); eGewitter = e("e_gewitter"); eWind = e("e_wind"); eSonne = e("e_sonne"); eBogen = e("e_bogen"); eEis = e("e_eis"); eHitze = e("e_hitze"); eNatur = e("e_natur"); eLeben = e("e_leben"); eRauch = e("e_rauch");
     bewegung = b("bewegung");
     bogen = b("bogen"); uhr = b("uhr"); countdown = b("countdown"); dwd = b("dwdan"); frost = b("frostan"); pollen = b("pollenan"); uv = b("uvan"); wetterhinweise = b("hinweise");
     tage = b("tage"); bericht = b("bericht"); sonne = b("sonne"); stunden = b("stunden"); tipps = b("tipps"); blende = p.getBoolean("blende", false);
     wechsel = WECHSEL[n("wechsel", 2, WECHSEL.length)];
   }
   private float f(String k, float sonst, float a, float e) { float v = p.getFloat(k, sonst); return Float.isNaN(v) ? sonst : Math.max(a, Math.min(e, v)); }
+  private float e(String k) { return f(k, 1, 0, 2); }
   private int n(String k, int sonst, int anzahl) { int v = p.getInt(k, sonst); return v < 0 || v >= anzahl ? sonst : v; }
   private boolean b(String k) { return p.getBoolean(k, true); }
 
@@ -48,5 +51,5 @@ final class Optik {
     return Typeface.create(Typeface.create(ARTEN[art], Typeface.NORMAL), g, false);
   }
   /** Ändert sich, sobald irgendeine Einstellung anders ist; für den Bildzwischenspeicher. */
-  String key() { return "" + hell + deck + farbe + nacht + ausschnitt + foto + fenster + licht + sterne + "/" + leiste + tiefe + ecken + akzent + "/" + schrift + temp + art + staerke + textfarbe + "/" + rand + breite + adern + frostAb + hitzeAb + effekte + nebel + "/" + bogen + uhr + countdown + dwd + frost + pollen + uv + wetterhinweise; }
+  String key() { return "" + hell + deck + farbe + nacht + ausschnitt + foto + fenster + licht + sterne + "/" + leiste + tiefe + ecken + akzent + "/" + schrift + temp + art + staerke + textfarbe + "/" + rand + breite + adern + frostAb + hitzeAb + effekte + nebel + ";" + eRegen + eTropfen + eBeschlag + eSchnee + eHagel + eGewitter + eWind + eSonne + eBogen + eEis + eHitze + eNatur + eLeben + eRauch + "/" + bogen + uhr + countdown + dwd + frost + pollen + uv + wetterhinweise; }
 }

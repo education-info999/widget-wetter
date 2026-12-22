@@ -154,7 +154,7 @@ final class Wetter {
   static String mm(double v) { return (v < 10 ? String.valueOf(Math.round(v * 10) / 10.0).replaceFirst("\\.0$", "").replace('.', ',') : String.valueOf(Math.round(v))) + "\u00a0mm"; }
 
   static final int A_FROST = 0xFFA6E8FF, A_HITZE = 0xFFFFAE6B, A_NACHT = 0xFFB3B2FF, A_SCHNEE = 0xFFD2E8FF;
-  static int artFarbe(int c) { return c <= 1 ? 0xFFFFCF6B : c == 2 ? 0xFF8FD3FF : c == 3 ? 0xFFB4C6DA : c <= 48 ? 0xFFC8D1DB : schnee(c) ? A_SCHNEE : c >= 95 ? 0xFFC2A8FF : 0xFF5CC8FF; }
+  static int artFarbe(int c) { return c <= 1 ? 0xFFFFCF6B : c == 2 ? 0xFF8FD3FF : c == 3 ? 0xFFB4C6DA : c <= 48 ? 0xFFC8D1DB : schnee(c) ? A_SCHNEE : c >= 95 ? 0xFF9DBBE0 : 0xFF5CC8FF; }
 
   // ---------- Auswertung ----------
   private double tAt(long at) {
@@ -185,13 +185,13 @@ final class Wetter {
   }
   Tag tag(int k) { return ti + k >= 0 && ti + k < tage.size() ? tage.get(ti + k) : null; }
   boolean nachtUm(long at) { long d = tagVon(at); for (Tag g : tage) if (g.day == d && g.rise > 0) return !(at >= g.rise && at < g.set); return false; }
-  double regen(int std) { double s = 0; for (Stunde h : stunden) if (h.at <= now && h.at > now - std * HR) s += h.p; return s; }
+  double regen(double std) { double s = 0; for (Stunde h : stunden) if (h.at <= now && h.at > now - (long) (std * HR)) s += h.p; return s; }
   boolean schneeLiegt() { return !Double.isNaN(sd) && sd >= 0.01; }
-  int monat() { return datum(heute).getMonthValue(); }
+  int monat() { return vor != null ? vor.monat : datum(heute).getMonthValue(); }
 
   /** Dorffoto nach Jahreszeit; Winterfoto, solange es schneit oder Schnee liegt. */
   String dorffoto() {
-    int m = monat(), n = datum(heute).getDayOfMonth();
+    int m = monat(), n = vor != null ? 15 : datum(heute).getDayOfMonth();
     boolean liegt = !Double.isNaN(sd) ? schneeLiegt() : schnee(td.c) || td.sn > 0;
     if (schnee(c) || liegt) return "winter";
     if (m == 12 || m <= 3 || (m == 11 && (n > 15 || c >= 3))) return "grau";
@@ -219,7 +219,7 @@ final class Wetter {
   }
 
   List<Hinweis> hinweise(Optik o) {
-    List<Hinweis> out = new ArrayList<>();
+    List<Hinweis> out = new ArrayList<>(); if (vor != null) return out;   // Beispielwetter ohne echte Hinweise
     Set<String> themen = new HashSet<>(), schon = new HashSet<>();
     int[] stufen = {0xFFFFD34D, 0xFFFF9F43, 0xFFFF6B63, 0xFFE08CFF};
     List<Warnung> w = new ArrayList<>();
@@ -324,8 +324,8 @@ final class Wetter {
 
   // ---------- Licht ----------
   private static double rampe(double d, double dauer) { return d >= 0 && d < dauer ? 1 - d / dauer : 0; }
-  double gold() { return td.rise == 0 || td.set <= td.rise ? 0 : Math.max(rampe(now - td.rise, 60 * MIN), rampe(td.set - now, 60 * MIN)) * (c <= 1 ? 1 : c == 2 ? 0.7 : c == 3 ? 0.35 : 0.2); }
-  double blau() { return td.rise == 0 || td.set <= td.rise ? 0 : Math.max(rampe(td.rise - now, 40 * MIN), rampe(now - td.set, 40 * MIN)) * (c <= 2 ? 1 : 0.6); }
+  double gold() { return vor != null ? vor.gold : td.rise == 0 || td.set <= td.rise ? 0 : Math.max(rampe(now - td.rise, 60 * MIN), rampe(td.set - now, 60 * MIN)) * (c <= 1 ? 1 : c == 2 ? 0.7 : c == 3 ? 0.35 : 0.2); }
+  double blau() { return vor != null ? 0 : td.rise == 0 || td.set <= td.rise ? 0 : Math.max(rampe(td.rise - now, 40 * MIN), rampe(now - td.set, 40 * MIN)) * (c <= 2 ? 1 : 0.6); }
   private static double weich(double x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
   /** Tageslicht nach dem echten Sonnenauf- und -untergang am Ort: 1 Tag, 0 Nacht; die Dämmerung läuft von 40 Minuten vor Aufgang bis 20 danach und abends umgekehrt. */
   double tageslicht() {
@@ -336,22 +336,30 @@ final class Wetter {
   /** Reif am Rand, 0 bis 1: ab der eingestellten Temperatur (sonst gut 4 Grad) ein Hauch, mit der Kälte mehr; Warnungen vor Frost oder Glätte zählen mit. */
   double eis(double ab) {
     double e = t <= ab ? 0.18 + Math.max(0, (ab - t) / (ab + 11)) * 0.82 : 0;
-    for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 12 * HR && t < 7 && p("frost|glätte|glatteis").matcher(a.text).find()) e = Math.max(e, 0.22);
+    if (vor == null) for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 12 * HR && t < 7 && p("frost|glätte|glatteis").matcher(a.text).find()) e = Math.max(e, 0.22);
     return Math.min(1, e);
   }
   /** Feine Eisadern erst bei strengem Frost: ab minus 4 Grad angedeutet, voll ab minus 14. */
   double adern() { return Math.max(0, Math.min(1, (-4 - t) / 10)); }
-  /** Hitzeflirren am Rand: ab der eingestellten Temperatur (sonst 25 Grad), voll 10 Grad darüber; nur bei Tageslicht. */
-  double hitze(double ab) { return t < ab ? 0 : Math.min(1, (t - ab + 1) / 11) * tageslicht(); }
 
-  /** Beispielwetter für die Vorschau in den Einstellungen; ändert nur Lage, Temperatur und Licht. */
-  Wetter beispiel(int nr) {
-    double[][] l = {{3, 3, 1}, {-12, 1, 1}, {-2, 73, 1}, {11, 63, 1}, {8, 45, 1}, {33, 1, 1}, {24, 95, 1}, {9, 1, 0}};
-    if (nr < 1 || nr > l.length) return this;
-    double[] b = l[nr - 1]; double alt = t; t = b[0]; ta += t - alt; c = (int) b[1]; lichtFest = b[2]; nacht = b[2] == 0;
-    frost = Math.min(1, Math.max(0, (2 - t) / 12)); hitze = Math.min(1, Math.max(0, (t - 25) / 12)); prec = nass(c) || schnee(c) ? 1.2 : 0;
-    akzent = frost >= 0.4 ? A_FROST : hitze >= 0.4 ? A_HITZE : nacht && c <= 2 ? A_NACHT : artFarbe(c); return this;
+  /** Beispielwetter zum Durchklicken, dieselben wie am Desktop; ändert nur die Anzeige, nie die gespeicherten Daten. */
+  static final class Beispiel {
+    final String name; final double t, wind, prec; final int c, monat; double tag = 1, feucht, beschlag, gold; int std = 13; boolean liegt, bogen;
+    Beispiel(String name, double t, int c, double wind, double prec, int monat) { this.name = name; this.t = t; this.c = c; this.wind = wind; this.prec = prec; this.monat = monat; }
+    Beispiel nacht(int s) { tag = 0; std = s; return this; } Beispiel liegt() { liegt = true; return this; } Beispiel mit(double f, double b, boolean r) { feucht = f; beschlag = b; bogen = r; return this; } Beispiel abend() { tag = 0.75; gold = 1; std = 20; return this; }
   }
+  static final Beispiel[] BEISPIELE = {null, new Beispiel("Sonnig", 21, 0, 8, 0, 6), new Beispiel("Wolken", 18, 2, 18, 0, 6), new Beispiel("Nieselregen", 9, 53, 8, 0, 10), new Beispiel("Regen", 12, 63, 16, 2, 10), new Beispiel("Wolkenbruch", 17, 82, 38, 9, 7), new Beispiel("Regenbogen", 16, 80, 12, 1, 5).mit(0, 0, true), new Beispiel("Gewitter", 22, 95, 34, 5, 7), new Beispiel("Hagel", 15, 99, 30, 6, 7), new Beispiel("Sturm", 11, 3, 68, 0, 10),
+      new Beispiel("Nebel", 5, 45, 3, 0, 11), new Beispiel("Beschlagen", 3, 61, 5, 0.6, 11).mit(0, 1, false), new Beispiel("Reif", 3, 1, 4, 0, 12), new Beispiel("Nachtfrost", -6, 0, 3, 0, 1).nacht(20), new Beispiel("Strenger Frost", -14, 1, 6, 0, 1).liegt(), new Beispiel("Glatteis", -1, 66, 8, 0.8, 1).mit(2, 0, false), new Beispiel("Schnee", -2, 73, 10, 0, 1).liegt(), new Beispiel("Schneesturm", -5, 75, 62, 0, 1).liegt(),
+      new Beispiel("Hitze", 35, 0, 6, 0, 7), new Beispiel("Sommernacht", 19, 0, 4, 0, 6).nacht(22), new Beispiel("Abendrot", 17, 1, 7, 0, 8).abend(), new Beispiel("Blüte", 16, 1, 14, 0, 4), new Beispiel("Laub", 12, 2, 34, 0, 10)};
+  Beispiel vor;
+  Wetter beispiel(int nr) {
+    if (nr < 1 || nr >= BEISPIELE.length) return this;
+    vor = BEISPIELE[nr]; t = vor.t; ta = t - 2; c = vor.c; wind = vor.wind; boe = wind * 1.5; prec = vor.prec; lichtFest = vor.tag; nacht = vor.tag == 0; sd = vor.liegt ? 0.12 : 0; pollenHeute = 0;
+    frost = Math.min(1, Math.max(0, (2 - t) / 12)); hitze = Math.min(1, Math.max(0, (t - 25) / 12)); akzent = frost >= 0.4 ? A_FROST : hitze >= 0.4 ? A_HITZE : nacht && c <= 2 ? A_NACHT : artFarbe(c); return this;
+  }
+  int uhrStunde() { return vor != null ? vor.std : stunde(now); }
+  /** Seit wie vielen der letzten zwölf Stunden Schnee fällt. */
+  int schneeStunden() { int n = 0; for (Stunde h : stunden) if (h.at <= now && h.at > now - 12 * HR && schnee(h.c)) n++; return n; }
   /** Mond: Anteil beleuchtet (0 bis 1), positiv zunehmend, negativ abnehmend; mittlere Bahn, auf rund einen halben Tag genau. */
   double mond() { double ph = ((now / 86400000.0 - 10962.76) / 29.530588861) % 1; if (ph < 0) ph++; double lit = (1 - Math.cos(ph * 2 * Math.PI)) / 2; return ph < 0.5 ? lit : -lit; }
 }

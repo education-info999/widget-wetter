@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** Einrichten, Vorschau und Einstellungen. Die Vorschau bleibt oben stehen und zeigt jede Änderung sofort. */
 public final class App extends Activity {
   private static final Typeface FETT = Typeface.create(Typeface.DEFAULT, 600, false);
-  private static final String[] ZAHLEN = "hell deck farbe nacht ausschnitt leiste tiefe ecken schrift temp rand breite adern frostab hitzeab effekte nebel".split(" "), WAHL = "foto akzent art staerke textfarbe wechsel".split(" "),
+  private static final String[] ZAHLEN = "hell deck farbe nacht ausschnitt leiste tiefe ecken schrift temp rand breite adern frostab hitzeab effekte nebel e_regen e_tropfen e_beschlag e_schnee e_hagel e_gewitter e_wind e_sonne e_bogen e_eis e_hitze e_natur e_leben e_rauch".split(" "), WAHL = "foto akzent art staerke textfarbe wechsel".split(" "),
       AN = "fenster licht sterne bewegung bogen uhr countdown dwdan frostan pollenan uvan hinweise tage bericht sonne stunden tipps blende".split(" ");
   private Daten d;
   private float px;
@@ -69,20 +69,21 @@ public final class App extends Activity {
   private void einstellungen() {
     regler.removeAllViews();
     LinearLayout a = gruppe(0, "Vorlagen", "Ein Tipp stellt das ganze Aussehen um, danach kannst du alles einzeln ändern.");
-    knopf(a, "Standard", false, v -> nimm(0)); knopf(a, "Dezent", false, v -> nimm(1)); knopf(a, "Plastisch", false, v -> nimm(2)); knopf(a, "Schlicht, ohne Effekte", false, v -> nimm(3));
+    knopf(a, "Standard", false, v -> nimm(0)); knopf(a, "Dezent", false, v -> nimm(1)); knopf(a, "Plastisch", false, v -> nimm(2)); knopf(a, "Volle Wucht", false, v -> nimm(4)); knopf(a, "Schlicht, ohne Effekte", false, v -> nimm(3));
     a = gruppe(1, "Bild und Licht", null);
     prozent(a, "Helligkeit", "hell", 0.5f, 1.5f, 1); prozent(a, "Farbkraft", "farbe", 0, 1.6f, 1); prozent(a, "Deckkraft des Fotos", "deck", 0.2f, 1, 1); prozent(a, "Dunkelheit bei Nacht", "nacht", 0, 1.2f, 1);
     zahl(a, "Bildausschnitt oben/unten", "ausschnitt", 0, 1, 0.05f, 0.5f, x -> Math.round(x * 100) + " %");
     wahl(a, "Dorffoto", "foto", 0, "Automatisch", "Grau", "Frühling", "Sommer", "Herbst", "Winter");
     schalter(a, "Goldene und blaue Stunde", "licht", true); schalter(a, "Beleuchtete Fenster am Abend", "fenster", true); schalter(a, "Sterne und Mond", "sterne", true);
     a = gruppe(2, "Form und Tiefe", "Kleinere Ecken als vom Startbildschirm vorgegeben lässt nicht jeder Startbildschirm zu.");
-    prozent(a, "3D-Tiefe und Schatten", "tiefe", 0, 2, 1); zahl(a, "Eckenradius", "ecken", -2, 44, 2, -2, x -> x < 0 ? "automatisch" : Math.round(x) + ""); prozent(a, "Dunkelheit der Leisten", "leiste", 0, 0.95f, 0.55f); farben(a, "Akzentfarbe", "akzent", Optik.AKZENTE);
+    prozent(a, "3D-Tiefe und Schatten", "tiefe", 0, 2, 1); zahl(a, "Eckenradius", "ecken", -2, 44, 2, -2, x -> x < 0 ? "automatisch" : Math.round(x) + ""); prozent(a, "Abdunkelung hinter der Schrift", "leiste", 0, 0.95f, 0.55f); farben(a, "Akzentfarbe", "akzent", Optik.AKZENTE);
     a = gruppe(3, "Schrift", null);
     wahl(a, "Schriftart", "art", 0, "Standard", "Schmal", "Serifen", "Technisch", "Handschrift"); wahl(a, "Stärke", "staerke", 1, "Dünn", "Normal", "Kräftig"); prozent(a, "Schriftgröße", "schrift", 0.8f, 1.25f, 1); prozent(a, "Größe der Temperatur", "temp", 0.7f, 1.3f, 1); wahl(a, "Schriftfarbe", "textfarbe", 0, "Weiß", "Warmweiß", "Eisblau", "Gold");
-    a = gruppe(4, "Rand passend zum Wetter", "Reif bei Kälte, Flirren bei Hitze, Tropfen bei Regen, sonst ein leichter Schimmer. Mit den Knöpfen unter der Vorschau kannst du jedes Wetter ausprobieren.");
+    a = gruppe(4, "Rand passend zum Wetter", "Reif bei Kälte, Flirren bei Hitze, sonst ein leichter Schimmer. Mit den Knöpfen unter der Vorschau kannst du jedes Wetter ausprobieren.");
     prozent(a, "Stärke", "rand", 0, 2, 1); prozent(a, "Breite", "breite", 0.4f, 2.2f, 1); prozent(a, "Feine Eislinien bei strengem Frost", "adern", 0, 2, 1); zahl(a, "Reif ab", "frostab", -5, 8, 0.5f, 4.5f, App::grad); zahl(a, "Flirren ab", "hitzeab", 18, 35, 1, 25, App::grad);
-    a = gruppe(5, "Wetter auf dem Foto", null);
-    prozent(a, "Regen, Schnee, Blüten, Laub", "effekte", 0, 2, 1); prozent(a, "Nebel", "nebel", 0, 2, 1); schalter(a, "Bewegung", "bewegung", true);
+    a = gruppe(5, "Wetter im Bild", "Jede Erscheinung einzeln, 0 % schaltet sie aus. Beschlägt die Scheibe, wischt ein Tipp aufs Bild die Stelle für rund 5 Minuten frei.");
+    schalter(a, "Bewegung", "bewegung", true); prozent(a, "Alle Effekte zusammen", "effekte", 0, 2, 1);
+    for (String[] e : new String[][] {{"Regen", "e_regen"}, {"Tropfen am Glas", "e_tropfen"}, {"Beschlag am Glas", "e_beschlag"}, {"Schnee", "e_schnee"}, {"Hagel", "e_hagel"}, {"Blitze", "e_gewitter"}, {"Nebel", "nebel"}, {"Wind und Böen", "e_wind"}, {"Sonne und Wolken", "e_sonne"}, {"Regenbogen", "e_bogen"}, {"Eis und Raureif", "e_eis"}, {"Hitzeflirren", "e_hitze"}, {"Laub, Blüten, Tiere", "e_natur"}, {"Fluss und Bäume", "e_leben"}, {"Kaminrauch", "e_rauch"}}) prozent(a, e[0], e[1], 0, 2, 1);
     a = gruppe(6, "Obere Leiste und Hinweise", null);
     schalter(a, "Sonnenbogen", "bogen", true); schalter(a, "Uhrzeit neben dem Ort", "uhr", true); schalter(a, "Amtliche Warnungen (DWD)", "dwdan", true); schalter(a, "Countdown für Regen und Schnee", "countdown", true); schalter(a, "Frost und Glätte", "frostan", true); schalter(a, "Schnee, Sturm, Gewitter, Hitze", "hinweise", true); schalter(a, "UV-Index", "uvan", true); schalter(a, "Gräserpollen", "pollenan", true);
     a = gruppe(7, "Untere Leiste", null);
@@ -93,18 +94,19 @@ public final class App extends Activity {
   }
   private static String grad(float x) { return (x == Math.round(x) ? String.valueOf(Math.round(x)) : String.valueOf(x).replace('.', ',')).replace("-", "\u2212") + "°"; }
 
-  /** 0 Standard, 1 dezent, 2 plastisch, 3 schlicht. */
+  /** 0 Standard, 1 dezent, 2 plastisch, 3 schlicht, 4 voll. */
   static void vorlage(SharedPreferences.Editor e, int nr) {
     for (String[] l : new String[][] {ZAHLEN, WAHL, AN}) for (String k : l) e.remove(k);
-    if (nr == 1) e.putFloat("tiefe", 0.5f).putFloat("rand", 0.6f).putFloat("breite", 0.7f).putFloat("adern", 0.3f).putFloat("effekte", 0.6f).putFloat("leiste", 0.4f);
+    if (nr == 1) e.putFloat("tiefe", 0.5f).putFloat("rand", 0.6f).putFloat("breite", 0.7f).putFloat("adern", 0.3f).putFloat("leiste", 0.45f).putFloat("e_regen", 0.6f).putFloat("e_tropfen", 0.4f).putFloat("e_beschlag", 0.4f).putFloat("e_schnee", 0.6f).putFloat("e_wind", 0.6f).putFloat("e_natur", 0.5f).putFloat("nebel", 0.7f);
     if (nr == 2) e.putFloat("tiefe", 1.8f).putFloat("rand", 1.3f).putFloat("breite", 1.3f).putFloat("farbe", 1.15f).putFloat("temp", 1.1f).putInt("staerke", 2);
-    if (nr == 3) e.putFloat("tiefe", 0).putFloat("rand", 0).putFloat("effekte", 0).putFloat("nebel", 0).putBoolean("bewegung", false).putBoolean("bogen", false).putBoolean("fenster", false).putBoolean("sterne", false);
+    if (nr == 3) e.putFloat("tiefe", 0).putFloat("rand", 0).putFloat("effekte", 0).putBoolean("bewegung", false).putBoolean("bogen", false).putBoolean("fenster", false).putBoolean("sterne", false);
+    if (nr == 4) { e.putFloat("tiefe", 1.3f).putFloat("rand", 1.4f).putFloat("breite", 1.5f); for (String k : ZAHLEN) if (k.startsWith("e_") || k.equals("nebel")) e.putFloat(k, 1.5f); }
   }
   private void nimm(int nr) { SharedPreferences.Editor e = d.p.edit(); vorlage(e, nr); e.commit(); einstellungen(); geaendert(true); }
 
   private void beispiele(LinearLayout l) {
     HorizontalScrollView s = new HorizontalScrollView(this); s.setHorizontalScrollBarEnabled(false); LinearLayout z = new LinearLayout(this); z.setPadding(i(16), 0, i(16), i(4)); s.addView(z); l.addView(s);
-    String[] t = {"Jetzt", "3 Grad", "Strenger Frost", "Schnee", "Regen", "Nebel", "Hitze", "Gewitter", "Nacht"}; chips(z, t, 0, k -> { beispiel = k; male(); });
+String[] t = new String[Wetter.BEISPIELE.length]; for (int k = 0; k < t.length; k++) t[k] = k == 0 ? "Jetzt" : Wetter.BEISPIELE[k].name; chips(z, t, 0, k -> { beispiel = k; male(); });
   }
   interface Nimm { void wert(int k); }
   private void chips(LinearLayout z, String[] t, int an, Nimm f) {
@@ -203,9 +205,10 @@ public final class App extends Activity {
       if (nr != stand.get()) return;
       Wetter w = d.wetter(); if (w == null) return; w.beispiel(beispiel);
       float b = getResources().getDisplayMetrics().widthPixels / px - 32;
-      RemoteViews v = Widget.baue(this, d, w, d.foto(w), b, 200, 0);
+      RemoteViews v = Widget.baue(this, d, w, d.foto(w), b, 200, 0, true); Zeichner z = new Zeichner(w, b, 200, 1, d.optik());
       runOnUiThread(() -> { if (isDestroyed()) return; vorschau.removeAllViews(); View a = v.apply(this, vorschau); vorschau.addView(a);
-        android.widget.ViewFlipper f = a.findViewById(R.id.seiten); if (f != null) for (int k = 0; k < f.getChildCount(); k++) f.getChildAt(k).setOnClickListener(q -> f.showNext()); });
+        android.widget.ViewFlipper f = a.findViewById(R.id.seiten); if (f != null) for (int k = 0; k < f.getChildCount(); k++) f.getChildAt(k).setOnClickListener(q -> f.showNext());
+        for (int k = 0; k < Widget.FELDER.length; k++) { View t = a.findViewById(Widget.FELDER[k]); float[] m = Widget.feld(k, z, 200); if (t != null) t.setOnClickListener(q -> { d.wische(0, m[0], m[1]); male(); }); } });
     });
   }
 

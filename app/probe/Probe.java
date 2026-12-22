@@ -11,6 +11,14 @@ import org.json.*;
 
 /** Nur im Testbau: malt erfundene Wetterlagen in verschiedenen Größen als Bilder. */
 public final class Probe extends Activity {
+  /** Setzt ein Beispielwetter in das echte Widget auf dem Startbildschirm. */
+  private void aufs(int nr) {
+    new Thread(() -> { try {
+      Daten d = new Daten(this); long now = java.time.Instant.parse("2026-12-22T12:00:00Z").toEpochMilli(); Wetter w = new Wetter(new Ort(), wetter(now, 2, 4, 0.2, 3, 12), null, null, now).um(now).beispiel(nr);
+      android.appwidget.AppWidgetManager m = android.appwidget.AppWidgetManager.getInstance(this);
+      for (int id : m.getAppWidgetIds(new android.content.ComponentName(this, Widget.class))) { Bundle o = m.getAppWidgetOptions(id); long t = System.currentTimeMillis(); m.updateAppWidget(id, Widget.baue(this, d, w, d.foto(w), o.getInt("appWidgetMinWidth"), o.getInt("appWidgetMaxHeight"), id, true)); Log.i("Probe", "AUF " + nr + " " + o.getInt("appWidgetMinWidth") + "x" + o.getInt("appWidgetMaxHeight") + " " + (System.currentTimeMillis() - t) + " ms"); }
+      } catch (Throwable e) { Log.e("Probe", "FEHLER " + nr, e); } runOnUiThread(this::finish); }).start();
+  }
   static JSONObject wetter(long now, int code, double temp, double prec, int tagcode, double wind) throws Exception {
     long s = now / 1000, H = 3600, D = 86400; java.time.ZoneId z = java.time.ZoneId.of("Europe/Berlin");
     long d0 = java.time.Instant.ofEpochSecond(s).atZone(z).toLocalDate().atStartOfDay(z).toEpochSecond();
@@ -25,6 +33,7 @@ public final class Probe extends Activity {
   }
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b); FrameLayout f = new FrameLayout(this); setContentView(f);
+    if (getIntent().hasExtra("nr")) { aufs(getIntent().getIntExtra("nr", 0)); return; }
     Object[][] l = {
       {"01_daheim_heute", "2026-12-22T14:00:00Z", 2, 4.0, 0.0, 374f, 204f, true}, {"02_schnee", "2027-01-15T11:00:00Z", 73, -4.0, 0.8, 374f, 204f, true}, {"03_regen", "2027-10-10T11:00:00Z", 63, 11.0, 2.0, 374f, 204f, true},
       {"04_nacht", "2027-07-16T21:30:00Z", 0, 17.0, 0.0, 374f, 204f, true}, {"05_ort", "2027-07-16T10:00:00Z", 1, 27.0, 0.0, 374f, 204f, false}, {"06_gewitter", "2027-07-16T15:00:00Z", 95, 31.0, 4.0, 374f, 204f, false},
@@ -39,7 +48,7 @@ public final class Probe extends Activity {
         Wetter w = new Wetter(o, wetter(now, (Integer) x[2], (Double) x[3], (Double) x[4], (Integer) x[2], 18), null, dwd, now).um(now);
         Bitmap foto = heim ? BitmapFactory.decodeStream(getAssets().open(w.dorffoto() + ".jpg")) : x[0].equals("09_flach") ? null : BitmapFactory.decodeStream(getAssets().open("muenchen.jpg"));
         float px = getResources().getDisplayMetrics().density, bw = (Float) x[5], h = (Float) x[6];
-        View v = Widget.baue(this, d, w, foto, bw, h, 0).apply(this, f);
+        View v = Widget.baue(this, d, w, foto, bw, h, 0, true).apply(this, f);
         v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(bw * px), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Math.round(h * px), View.MeasureSpec.EXACTLY)); v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
         Bitmap aus = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888); v.draw(new Canvas(aus));
         v.setClipToOutline(true); try (OutputStream s = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + ".png"))) { aus.compress(Bitmap.CompressFormat.PNG, 100, s); }
@@ -55,7 +64,7 @@ public final class Probe extends Activity {
         if (k >= 2 && k < 5) App.vorlage(e, k - 1);
         if (k >= 5) e.putInt("art", k - 4).putFloat("schrift", 1.25f).putFloat("tiefe", 1.6f).putInt("akzent", k - 3);
         e.commit(); Wetter w = new Wetter(new Ort(), wetter(now, 3, -12, 0.0, 3, 18), null, null, now).um(now); if (k == 4 || k == 6) w.beispiel(1); if (k == 7) w.beispiel(6); if (k == 8) w.beispiel(7);
-        float px = getResources().getDisplayMetrics().density; View v = Widget.baue(this, d, w, d.foto(w), 374, 204, 0).apply(this, f);
+        float px = getResources().getDisplayMetrics().density; View v = Widget.baue(this, d, w, d.foto(w), 374, 204, 0, true).apply(this, f);
         v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(374 * px), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Math.round(204 * px), View.MeasureSpec.EXACTLY)); v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
         Bitmap aus = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888); v.draw(new Canvas(aus)); try (OutputStream s = new FileOutputStream(new File(getExternalFilesDir(null), "e" + k + ".png"))) { aus.compress(Bitmap.CompressFormat.PNG, 100, s); }
         nr = 0; for (Bitmap s : new Zeichner(w, 374, 204, px, d.optik()).seiten()) try (OutputStream a = new FileOutputStream(new File(getExternalFilesDir(null), "e" + k + "_seite" + nr++ + ".png"))) { Bitmap g = Bitmap.createBitmap(s.getWidth(), s.getHeight(), Bitmap.Config.ARGB_8888); Canvas c = new Canvas(g); c.drawColor(0xFF16202B); c.drawBitmap(s, 0, 0, null); g.compress(Bitmap.CompressFormat.PNG, 100, a); }

@@ -28,6 +28,10 @@ final class Daten {
   final SharedPreferences p;
   Daten(Context x) { this.x = x.getApplicationContext(); p = this.x.getSharedPreferences("w", Context.MODE_PRIVATE); }
 
+  /** Freigewischte Stellen auf der beschlagenen Scheibe, je Widget; Abgelaufenes fällt weg. */
+  String wischen(int id) { long t = System.currentTimeMillis(); StringBuilder b = new StringBuilder(); for (String s : p.getString("wisch" + id, "").split("\\|")) if (!Glas.punkte(s, t).isEmpty()) b.append(b.length() > 0 ? "|" : "").append(s); return b.toString(); }
+  void wische(int id, float a, float b) { String s = wischen(id); p.edit().putString("wisch" + id, (s.isEmpty() ? "" : s + "|") + a + ";" + b + ";" + System.currentTimeMillis()).commit(); }
+
   Optik optik() { return new Optik(p); }
   boolean folgen() { return p.getBoolean("folgen", true); }
 
@@ -174,6 +178,7 @@ final class Daten {
     String l = p.getString("lage", "");
     if (folgen()) b.append("\n").append(!darfOrt() ? "Standort ist noch nicht erlaubt" : !darfImmer() ? "Standort nur bei geöffneter App erlaubt, fürs Widget bitte „Immer zulassen“" : l.equals("aus") ? "Der Standort ist am Handy ausgeschaltet" : l.equals("leer") ? "Gerade kein genauer Standort" : "Standort läuft automatisch");
     if ((!o.daheim || !o.fest.isEmpty()) && !p.getString("fotovon", "").isEmpty()) b.append("\n").append(p.getString("fotovon", ""));
+    if (Widget.sparsam(x)) b.append("\nEnergiesparmodus: Die Bewegung im Widget pausiert");
     long t = p.getLong("tipp", 0);
     if (w != null && System.currentTimeMillis() - t < 10 * Wetter.MIN) b.append("\nLetzter Tipp auf die untere Leiste: ").append(w.hm(t));
     return b.toString();
