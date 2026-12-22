@@ -79,7 +79,7 @@ public final class App extends Activity {
     prozent(a, "3D-Tiefe und Schatten", "tiefe", 0, 2, 1); zahl(a, "Eckenradius", "ecken", -2, 44, 2, -2, x -> x < 0 ? "automatisch" : Math.round(x) + ""); prozent(a, "Dunkelheit der Leisten", "leiste", 0, 0.95f, 0.55f); farben(a, "Akzentfarbe", "akzent", Optik.AKZENTE);
     a = gruppe(3, "Schrift", null);
     wahl(a, "Schriftart", "art", 0, "Standard", "Schmal", "Serifen", "Technisch", "Handschrift"); wahl(a, "Stärke", "staerke", 1, "Dünn", "Normal", "Kräftig"); prozent(a, "Schriftgröße", "schrift", 0.8f, 1.25f, 1); prozent(a, "Größe der Temperatur", "temp", 0.7f, 1.3f, 1); wahl(a, "Schriftfarbe", "textfarbe", 0, "Weiß", "Warmweiß", "Eisblau", "Gold");
-    a = gruppe(4, "Rand passend zum Wetter", "Reif bei Kälte, Flirren bei Hitze, Tropfen bei Regen, sonst ein leichter Schimmer. Oben bei „Vorschau“ kannst du das Wetter durchprobieren.");
+    a = gruppe(4, "Rand passend zum Wetter", "Reif bei Kälte, Flirren bei Hitze, Tropfen bei Regen, sonst ein leichter Schimmer. Mit den Knöpfen unter der Vorschau kannst du jedes Wetter ausprobieren.");
     prozent(a, "Stärke", "rand", 0, 2, 1); prozent(a, "Breite", "breite", 0.4f, 2.2f, 1); prozent(a, "Feine Eislinien bei strengem Frost", "adern", 0, 2, 1); zahl(a, "Reif ab", "frostab", -5, 8, 0.5f, 4.5f, App::grad); zahl(a, "Flirren ab", "hitzeab", 18, 35, 1, 25, App::grad);
     a = gruppe(5, "Wetter auf dem Foto", null);
     prozent(a, "Regen, Schnee, Blüten, Laub", "effekte", 0, 2, 1); prozent(a, "Nebel", "nebel", 0, 2, 1); schalter(a, "Bewegung", "bewegung", true);

@@ -63,7 +63,8 @@ public final class Probe extends Activity {
       d.p.edit().clear().commit();
       // Prüfungen zur Sicherheit: kaputte und präparierte Eingaben
       StringBuilder tief = new StringBuilder(); for (int i = 0; i < 200000; i++) tief.append("[");
-      for (String s : new String[] {"", "{}", "null", tief.toString()}) try { d.p.edit().putString("wetter", s).putString("ort", s).putString("fotos", s).commit(); d.wetter(); d.ort(); d.fotoAnzahl(); d.status(); } catch (Throwable t) { Log.e("Probe", "FEHLER Eingabe " + s.length(), t); }
+      for (String s : new String[] {"", "{}", "null", tief.toString()}) try { d.p.edit().putString("wetter", s).putString("ort", s).putString("fotos", s).commit(); d.wetter(); d.ort(); d.fotoAnzahl(); d.status(); } catch (Throwable t) { Log.e("Probe", "FEHLER Eingabe " + s.length() + " " + t.getClass()); }
+      try { Netz.objekt(tief.toString()); } catch (Throwable t) { Log.i("Probe", "Netzantwort: " + t.getMessage()); }
       d.p.edit().clear().commit();
       for (String u : new String[] {"http://api.open-meteo.com/", "https://api.open-meteo.com.evil.example/", "https://evil.example/", "https://x@api.open-meteo.com/", "https://api.open-meteo.com:444/", "file:///data/data/de.lengenfeld.wetter/shared_prefs/w.xml"}) try { Netz.hole(u, 10); Log.e("Probe", "FEHLER Adresse durchgelassen: " + u); } catch (IOException t) { Log.i("Probe", "gesperrt: " + t.getMessage()); }
       Log.i("Probe", "FERTIG");

@@ -86,7 +86,7 @@ final class Ort {
 
   static Ort laden(String s) {
     try {
-      JSONObject j = new JSONObject(s);
+      JSONObject j = Netz.objekt(s);
       if (j.optBoolean("daheim", true)) return heim();
       Ort o = new Ort();
       o.daheim = false; o.lat = j.getDouble("lat"); o.lon = j.getDouble("lon"); o.name = Netz.text(j.optString("name"), 28); o.stadt = Netz.text(j.optString("stadt"), 60);

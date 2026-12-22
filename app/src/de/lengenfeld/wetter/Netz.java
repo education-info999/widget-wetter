@@ -45,8 +45,14 @@ final class Netz {
   }
 
   static JSONObject json(String adresse) throws Exception {
-    try { return new JSONObject(new String(hole(adresse, 3_000_000), StandardCharsets.UTF_8)); }
-    catch (StackOverflowError e) { throw new IOException("Antwort zu tief verschachtelt"); }   // sonst könnte eine präparierte Antwort die App abstürzen lassen
+    return objekt(new String(hole(adresse, 3_000_000), StandardCharsets.UTF_8));
+  }
+  /** Einziger Weg, Text einzulesen: Zu tief verschachtelte Daten ergeben einen normalen Fehler statt eines Absturzes. */
+  static JSONObject objekt(String s) throws Exception {
+    try { return new JSONObject(s); } catch (StackOverflowError e) { throw new IOException("zu tief verschachtelt"); }
+  }
+  static org.json.JSONArray liste(String s) throws Exception {
+    try { return new org.json.JSONArray(s); } catch (StackOverflowError e) { throw new IOException("zu tief verschachtelt"); }
   }
 
   static String enc(String s) {

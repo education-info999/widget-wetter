@@ -18,6 +18,7 @@ nicht "keine Standortdaten im Protokoll" 'Log\.[a-z]\(.*(getLatitude|getLongitud
 nicht "keine Fehlertexte im Protokoll" 'Log\.[a-z]\([^;]*" \+ e\)' src
 nicht "keine weltlesbaren Dateien" 'MODE_WORLD|getExternal|Environment\.' src
 if grep -rn 'openConnection' src | grep -v Netz.java; then schlecht "Netzzugriff an Netz.java vorbei"; else gut "Netzzugriff nur über die geprüfte Stelle"; fi
+if grep -rnE 'new (org.json.)?JSON(Object|Array)\([a-z]' src | grep -v Netz.java | grep -vE 'JSONArray\(ids\)'; then schlecht "Daten an der geprüften Einlesestelle vorbei"; else gut "Daten werden nur an der geprüften Stelle eingelesen"; fi
 H=$(grep -rhoE 'https?://[a-zA-Z0-9.-]+' src | sort -u | tr '\n' ' '); echo "      Adressen im Code: $H"
 echo "$H" | grep -q 'http://' && schlecht "unverschlüsselte Adresse"
 cd ..; if git ls-files | grep -iE '\.(pem|jks|keystore|p12|key|apk)$'; then schlecht "Schlüssel oder APK im Repo"; else gut "kein Schlüssel im Repo"; fi

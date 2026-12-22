@@ -39,7 +39,7 @@ final class Daten {
   Wetter wetter() {
     try {
       String poll = p.getString("pollen", null), dwd = p.getString("dwd", null);
-      return new Wetter(ort(), new JSONObject(p.getString("wetter", "")), poll == null ? null : new JSONObject(poll), dwd == null ? null : new JSONObject(dwd), p.getLong("geladen", 0)).um(System.currentTimeMillis());
+      return new Wetter(ort(), Netz.objekt(p.getString("wetter", "")), poll == null ? null : Netz.objekt(poll), dwd == null ? null : Netz.objekt(dwd), p.getLong("geladen", 0)).um(System.currentTimeMillis());
     } catch (Exception e) { return null; }
   }
 
@@ -119,10 +119,10 @@ final class Daten {
   /** Innerhalb derselben Gemeinde bleibt das Foto. */
   static String fotoKey(Ort o) { return o.daheim ? "heim" : o.name + (o.ids.isEmpty() ? o.key() : o.ids.get(0)); }
 
-  int fotoAnzahl() { try { return new JSONArray(p.getString("fotos", "[]")).length(); } catch (Exception e) { return 0; } }
+  int fotoAnzahl() { try { return Netz.liste(p.getString("fotos", "[]")).length(); } catch (Exception e) { return 0; } }
   boolean nimmFoto(Ort o, int i) {
     try {
-      JSONObject f = new JSONArray(p.getString("fotos", "[]")).getJSONObject(i);
+      JSONObject f = Netz.liste(p.getString("fotos", "[]")).getJSONObject(i);
       String u = Foto.adresse(f.getString("url"));
       if (u == null) return false;
       byte[] b = Netz.hole(u, 8_000_000);
