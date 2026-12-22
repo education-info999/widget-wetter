@@ -28,6 +28,7 @@ final class Zeichner {
   final float W, H, dichte;
   final double hell, deck, leiste;
   final boolean schmal, gross, flach;
+  float radius = 22;           // runde Ecke des Widgets, gibt Android vor
   float ortX, ortY;            // Lage der Ortszeile
   boolean ortSichtbar = true;
 
@@ -42,7 +43,7 @@ final class Zeichner {
   private static int mitAlpha(int f, double a) { return (f & 0xFFFFFF) | ((int) Math.round(Math.max(0, Math.min(1, a)) * 255) << 24); }
   private static int s(double a) { return mitAlpha(0, a); }
   private static int h(double a) { return mitAlpha(0xFFFFFF, a); }
-  private static TextPaint schrift(float gr, Typeface f, int farbe) { TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG); p.setTextSize(gr); p.setTypeface(f); p.setColor(farbe); p.setFontFeatureSettings("tnum"); return p; }
+  private static TextPaint schrift(float gr, Typeface f, int farbe) { TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG); p.setTextSize(gr); p.setTypeface(f); p.setColor(farbe); p.setFontFeatureSettings("tnum"); p.setShadowLayer(1.6f, 0, 1.1f, 0xB0000000); return p; }
   private static Paint voll(int farbe) { Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); p.setColor(farbe); return p; }
   private static Paint strich(int farbe, float b) { Paint p = voll(farbe); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(b); p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeJoin(Paint.Join.ROUND); return p; }
   private void verlauf(Canvas c, float x0, float y0, float x1, float y1, RectF r, int... f) { Paint p = new Paint(); p.setShader(new LinearGradient(x0, y0, x1, y1, f, null, Shader.TileMode.CLAMP)); c.drawRect(r, p); }
@@ -56,39 +57,109 @@ final class Zeichner {
     RectF alles = new RectF(0, 0, W, H);
     Paint fp = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
     fp.setAlpha((int) Math.round(255 * deck));
+    double licht = w.tageslicht();
+    fp.setColorFilter(new android.graphics.ColorMatrixColorFilter(nachtFilter(licht)));
     if (foto != null) {
       float v = Math.max(W / foto.getWidth(), H / foto.getHeight()), bw = W / v, bh = H / v, x = (foto.getWidth() - bw) / 2, y = (foto.getHeight() - bh) * 0.5f;
       c.drawBitmap(foto, new Rect(Math.round(x), Math.round(y), Math.round(x + bw), Math.round(y + bh)), alles, fp);
+      if (w.ort.daheim && licht < 0.75) fenster(c, 1 - licht / 0.75, v, x, y, foto.getWidth() / 1672f);
     } else {
-      int[] f = w.nacht ? new int[] {0xFF0B1430, 0xFF24365C, 0xFF0C1322} : w.c <= 1 ? new int[] {0xFF3F86C9, 0xFFA9D2EE, 0xFF5D7F8E} : w.c == 2 ? new int[] {0xFF5789B5, 0xFFB7CFE0, 0xFF5F7885} : new int[] {0xFF5D6B79, 0xFF9DABB7, 0xFF4D5A64};
+      int[] f = licht < 0.3 ? new int[] {0xFF2A4478, 0xFF24365C, 0xFF0C1322} : w.c <= 1 ? new int[] {0xFF3F86C9, 0xFFA9D2EE, 0xFF5D7F8E} : w.c == 2 ? new int[] {0xFF5789B5, 0xFFB7CFE0, 0xFF5F7885} : new int[] {0xFF5D6B79, 0xFF9DABB7, 0xFF4D5A64};
       fp.setShader(new LinearGradient(0, 0, 0, H, f, new float[] {0, 0.65f, 1}, Shader.TileMode.CLAMP));
       c.drawRect(alles, fp);
     }
     if (hell < 1) c.drawColor(s(1 - hell)); else if (hell > 1) c.drawColor(h((hell - 1) * 0.45));
     double gold = w.gold(), blau = w.blau();
-    if (w.nacht) c.drawColor(mitAlpha(0x000814, 0.42 - 0.24 * blau)); else if (w.frost > 0) c.drawColor(mitAlpha(0xAFD7FF, 0.06 + w.frost * 0.1)); else if (w.hitze > 0) c.drawColor(mitAlpha(0xFFA046, 0.05 + w.hitze * 0.1));
+    if (w.frost > 0) c.drawColor(mitAlpha(0xAFD7FF, (0.06 + w.frost * 0.1) * licht)); else if (w.hitze > 0 && !w.nacht) c.drawColor(mitAlpha(0xFFA046, 0.05 + w.hitze * 0.1));
     if (gold > 0.02) { verlauf(c, 0, 0, 0, H, alles, mitAlpha(0xFFA94D, 0.26 * gold), mitAlpha(0xFFA94D, 0.12 * gold), mitAlpha(0xFFA94D, 0.05 * gold)); verlauf(c, 0, 0, W * 0.6f, 0, alles, mitAlpha(0xFF8A3D, 0.16 * gold), mitAlpha(0xFF8A3D, 0)); }
     if (blau > 0.02) verlauf(c, 0, 0, 0, H, alles, mitAlpha(0x2E4C9A, 0.3 * blau), mitAlpha(0x2E4C9A, 0.16 * blau));
-    verlauf(c, 0, 0, W * 0.16f, 0, alles, s(0.14), s(0));
-    verlauf(c, W * 0.8f, 0, W, 0, alles, s(0), s(0.26));
-    if (w.c > 3 && w.c <= 48) verlauf(c, 0, 0, 0, H, alles, mitAlpha(0xDCE3EA, 0.08), mitAlpha(0xDCE3EA, 0.42), mitAlpha(0xDCE3EA, 0.3), mitAlpha(0xDCE3EA, 0.12));
+    // Das Foto liegt vertieft im Rahmen: Schatten ringsum, oben links am kräftigsten, weil das Licht von dort kommt
+    verlauf(c, 0, 0, 26, 0, alles, s(0.42), s(0.12), s(0)); verlauf(c, 0, 0, 0, 26, alles, s(0.42), s(0.12), s(0));
+    verlauf(c, W, 0, W - 34, 0, alles, s(0.38), s(0.1), s(0)); verlauf(c, 0, H, 0, H - 30, alles, s(0.42), s(0.12), s(0));
+    if (w.c > 3 && w.c <= 48) verlauf(c, 0, 0, 0, H, alles, nebel(0.08), nebel(0.42), nebel(0.3), nebel(0.12));
     stimmung(c);
-    band(c, 0, oben(), true);
-    if (unten() > 0) band(c, H - unten(), H, false);
+    platte(c, new RectF(6, 6, W - 6, oben() - 2));
+    if (unten() > 0) platte(c, new RectF(6, H - unten() + 4, W - 6, H - 6));
+    eisadern(c);
     bogen(c);
     kopf(c);
     if (gross) { c.save(); c.translate(0, H - unten() + 10); tage(c); c.restore(); }
     // Glaskante: Licht von oben links
-    float r = 0.5f;
-    Paint k = strich(0, 1); k.setShader(new LinearGradient(0, 0, W, 0, h(0.5), h(0.05), Shader.TileMode.CLAMP)); c.drawLine(0, r, W, r, k);
-    k = strich(0, 1); k.setShader(new LinearGradient(0, 0, 0, H, h(0.5), h(0.04), Shader.TileMode.CLAMP)); c.drawLine(r, 0, r, H, k);
+    // gewölbter Rand: außen eine helle Fase oben links, dunkel unten rechts, dahinter eine feine Gegenlinie
+    double hl = 0.45 + 0.35 * licht;
+    Paint k = strich(-1, 2.4f); k.setShader(new LinearGradient(0, 0, W, H, new int[] {h(hl), h(0.16), s(0.25), s(0.6)}, new float[] {0, 0.35f, 0.6f, 1}, Shader.TileMode.CLAMP));
+    c.drawRoundRect(new RectF(1.2f, 1.2f, W - 1.2f, H - 1.2f), radius - 1, radius - 1, k);
+    k = strich(-1, 1); k.setShader(new LinearGradient(0, 0, W, H, new int[] {s(0.4), s(0.1), h(0.1), h(0.32)}, new float[] {0, 0.4f, 0.65f, 1}, Shader.TileMode.CLAMP));
+    c.drawRoundRect(new RectF(2.9f, 2.9f, W - 2.9f, H - 2.9f), radius - 3, radius - 3, k);
     return b;
   }
 
-  private void band(Canvas c, float y0, float y1, boolean oben) {
-    int voll = mitAlpha(0x070B11, Math.min(0.9, leiste + (1 - deck) * 0.6 + Math.max(0, hell - 1))), null0 = mitAlpha(0x070B11, 0);
-    if (oben) { c.drawRect(0, y0, W, y1 - 8, voll(voll)); verlauf(c, 0, y1 - 8, 0, y1, new RectF(0, y1 - 8, W, y1), voll, null0); }
-    else { c.drawRect(0, y0 + 8, W, y1, voll(voll)); verlauf(c, 0, y0, 0, y0 + 8, new RectF(0, y0, W, y0 + 8), null0, voll); }
+  /** Nachts deutlich dunkler, bläulich und blasser, damit auch im Dorf Nacht ist. */
+  private static android.graphics.ColorMatrix nachtFilter(double licht) {
+    float n = (float) (1 - licht);
+    android.graphics.ColorMatrix m = new android.graphics.ColorMatrix(), f = new android.graphics.ColorMatrix();
+    m.setSaturation(1 - 0.5f * n); f.setScale(1 - 0.8f * n, 1 - 0.75f * n, 1 - 0.6f * n, 1); m.postConcat(f); return m;
+  }
+  private int nebel(double a) { double l = 0.35 + 0.65 * w.tageslicht(); return mitAlpha(0xDCE3EA & 0xFFFFFF, a * l); }
+
+  /** Fenster der Häuser auf den Dorffotos (alle fünf Fotos haben denselben Blickwinkel, 1672 x 940), abends erleuchtet. */
+  private static final int[] FENSTER = {928, 378, 950, 385, 980, 395, 1005, 402, 1040, 395, 1063, 390, 935, 396, 995, 415, 1045, 415, 1092, 348, 1110, 353, 1130, 357, 1180, 367, 1215, 350, 1252, 388, 1270, 393, 1292, 399, 1255, 405, 1295, 415, 958, 515, 977, 521, 1015, 530, 1040, 535, 1070, 530, 967, 484, 1010, 498, 1035, 507, 1320, 522, 1350, 513, 1390, 492, 1415, 485, 1465, 468, 1598, 458, 1620, 465, 1648, 468, 715, 462, 750, 455};
+  private void fenster(Canvas c, double st, float v, float x, float y, float f) {
+    long uhr = w.stunde(w.now); boolean spaet = uhr >= 23 || uhr < 5;   // tief in der Nacht brennt nur noch in wenigen Häusern Licht
+    for (int i = 0; i < FENSTER.length; i += 2) {
+      int z = (i * 37 + 11) % 10; if (z >= (spaet ? 2 : 7)) continue;
+      float px = (FENSTER[i] * f - x) * v, py = (FENSTER[i + 1] * f - y) * v, g = Math.max(0.55f, 2.6f * f * v);
+      if (px < 0 || px > W || py < 0 || py > H) continue;
+      Paint s = new Paint(Paint.ANTI_ALIAS_FLAG); s.setShader(new RadialGradient(px, py, g * 7, mitAlpha(0xFFB24A, 0.42 * st), mitAlpha(0xFFB24A, 0), Shader.TileMode.CLAMP)); c.drawCircle(px, py, g * 7, s);
+      c.drawRect(px - g, py - g * 1.2f, px + g, py + g * 1.2f, voll(mitAlpha(z % 3 == 0 ? 0xFFE9B0 : 0xFFD27A, 0.95 * st)));
+    }
+  }
+
+  private static void schatten(Canvas c, RectF r, float ecke, float weich, float tief) {
+    c.save(); Path a = new Path(); a.addRoundRect(r, ecke, ecke, Path.Direction.CW); c.clipOutPath(a);   // nur außerhalb, das Glas selbst bleibt klar
+    Paint p = voll(0xC0000000); p.setMaskFilter(new BlurMaskFilter(weich, BlurMaskFilter.Blur.NORMAL)); RectF q = new RectF(r); q.offset(tief * 0.5f, tief); c.drawRoundRect(q, ecke, ecke, p); c.restore();
+  }
+  /** Schwebende Glasplatte: Schlagschatten auf dem Foto, Glanz oben, helle Kante oben links, dunkle unten rechts. */
+  private void platte(Canvas c, RectF r) {
+    float e = Math.max(10, radius - 6);
+    schatten(c, r, e, 7, 5);
+    c.drawRoundRect(r, e, e, voll(mitAlpha(0x0A1018, Math.min(0.9, leiste + (1 - deck) * 0.5 + Math.max(0, hell - 1)))));
+    Paint g = voll(-1); g.setShader(new LinearGradient(0, r.top, 0, r.bottom, new int[] {h(0.2), h(0.07), h(0.0), s(0.12)}, new float[] {0, 0.3f, 0.55f, 1}, Shader.TileMode.CLAMP)); c.drawRoundRect(r, e, e, g);
+    RectF q = new RectF(r); q.inset(0.6f, 0.6f);
+    Paint k = strich(-1, 1.2f); k.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, new int[] {h(0.75), h(0.22), h(0.06), s(0.35)}, new float[] {0, 0.3f, 0.65f, 1}, Shader.TileMode.CLAMP)); c.drawRoundRect(q, e, e, k);
+  }
+
+  /** Eisadern wie Sprünge in Glas: wachsen vom Rand ins Bild, verzweigen sich und sind untereinander vernetzt; an den Platten bleiben sie kurz, damit die Schrift lesbar ist. */
+  private void eisadern(Canvas c) {
+    double st = w.eis(); if (st <= 0) return;
+    Random r = new Random(4711);   // immer dasselbe Muster, das mit der Kälte wächst
+    float saum = (float) (8 + 16 * st); int an = mitAlpha(0xE6F4FF, 0.22 + 0.3 * st), aus = mitAlpha(0xE6F4FF, 0); RectF a = new RectF(0, 0, W, H);
+    verlauf(c, 0, 0, saum, 0, a, an, aus); verlauf(c, W, 0, W - saum, 0, a, an, aus); verlauf(c, 0, 0, 0, saum * 0.7f, a, an, aus); verlauf(c, 0, H, 0, H - saum * 0.7f, a, an, aus);
+    float y0 = oben(), y1 = H - unten(), lang = (float) (20 + 46 * st), umfang = 2 * (W + H), schritt = 13;
+    float[] vor = null;
+    for (float u = 4; u < umfang; u += schritt * (0.7f + 0.6f * r.nextFloat())) {
+      float x, y; double w0;
+      if (u < W) { x = u; y = 0; w0 = Math.PI / 2; } else if (u < W + H) { x = W; y = u - W; w0 = Math.PI; } else if (u < 2 * W + H) { x = 2 * W + H - u; y = H; w0 = -Math.PI / 2; } else { x = 0; y = umfang - u; w0 = 0; }
+      boolean seite = x == 0 || x == W, frei = seite && y > y0 - 2 && y < y1 + 4;
+      float ecke = Math.min(Math.min(x, W - x), 60) + Math.min(Math.min(y, H - y), 60), l = frei ? lang * (0.55f + 0.75f * r.nextFloat()) : (ecke < 34 ? 17 : 8.5f) * (0.7f + 0.5f * r.nextFloat());
+      if (r.nextFloat() > 0.55 + 0.45 * st && !frei) continue;
+      float[] mitte = ader(c, r, x, y, w0 + (r.nextFloat() - 0.5) * 0.9, l, l, 0, st);
+      if (vor != null && frei && Math.hypot(mitte[0] - vor[0], mitte[1] - vor[1]) < 34) linie(c, vor[0], vor[1], mitte[0], mitte[1], 0.5f, 0.32 + 0.25 * st);
+      vor = frei ? mitte : null;
+    }
+  }
+  private void linie(Canvas c, float x, float y, float x2, float y2, float b, double a) { c.drawLine(x + 0.5f, y + 0.8f, x2 + 0.5f, y2 + 0.8f, strich(s(a * 0.55), b + 0.3f)); c.drawLine(x, y, x2, y2, strich(mitAlpha(0xF2FAFF, a), b)); }
+  private float[] ader(Canvas c, Random r, float x, float y, double w0, float rest, float ganz, int tiefe, double st) {
+    float[] mitte = {x, y};
+    while (rest > 1.5f) {
+      float l = Math.min(rest, 3 + r.nextFloat() * 6); w0 += (r.nextFloat() - 0.5) * 0.7;
+      float x2 = (float) (x + Math.cos(w0) * l), y2 = (float) (y + Math.sin(w0) * l), an = rest / ganz;
+      linie(c, x, y, x2, y2, (tiefe == 0 ? 1.15f : tiefe == 1 ? 0.75f : 0.5f) * (0.5f + 0.5f * an), (0.45 + 0.4 * st) * (0.35 + 0.65 * an));
+      if (tiefe < 3 && r.nextFloat() < 0.75f) ader(c, r, x2, y2, w0 + (r.nextBoolean() ? 1 : -1) * (0.5 + 0.5 * r.nextFloat()), rest * (0.3f + 0.3f * r.nextFloat()), ganz, tiefe + 1, st);
+      x = x2; y = y2; rest -= l;
+      if (rest > ganz * 0.4f) { mitte[0] = x; mitte[1] = y; }
+    }
+    return mitte;
   }
 
   private void bogen(Canvas c) {
@@ -107,7 +178,7 @@ final class Zeichner {
 
   private void kopf(Canvas c) {
     float e = schmal ? 12 : 14, gr = W < 160 ? 28 : W < 300 ? 30 : 34;
-    TextPaint tp = schrift(gr, LEICHT, INK); tp.setShadowLayer(5, 0, 1.5f, s(0.5));
+    TextPaint tp = schrift(gr, LEICHT, INK); tp.setShadowLayer(4, 0.8f, 2.4f, s(0.75));
     String te = Wetter.grad(w.t);
     float tb = tp.measureText(te);
     List<Wetter.Hinweis> hs = w.hinweise();
@@ -136,7 +207,7 @@ final class Zeichner {
   private float chipBreite(Wetter.Hinweis i) { return schrift(12, FETT, INK).measureText(i.t) + 27; }
   private void chip(Canvas c, Wetter.Hinweis i, float x, float y, float max) {
     TextPaint p = schrift(12, FETT, INK); float b = Math.min(max, chipBreite(i)); RectF r = new RectF(x, y, x + b, y + 18);
-    Paint f = voll(-1); f.setShader(new LinearGradient(0, y, 0, y + 18, h(0.24), h(0.06), Shader.TileMode.CLAMP));
+    Paint f = voll(-1); schatten(c, r, 9, 3, 1.6f); f.setShader(new LinearGradient(0, y, 0, y + 18, h(0.34), h(0.08), Shader.TileMode.CLAMP));
     c.drawRoundRect(r, 9, 9, f); r.inset(0.5f, 0.5f); c.drawRoundRect(r, 9, 9, strich(h(0.26), 1));
     c.drawCircle(x + 11, y + 9, 3, voll(i.farbe)); c.drawText(kuerze(i.t, p, b - 27), x + 19, y + 13.3f, p);
   }
@@ -168,7 +239,7 @@ final class Zeichner {
       Wetter.Tag d = w.tag(k - 1); if (d == null) continue;
       float x = e + b * k, m = x + b / 2; boolean heute = k == 1;
       if (heute) {
-        RectF r = new RectF(x + 1, 0, x + b - 1, STREIFEN); Paint f = voll(-1); f.setShader(new LinearGradient(0, 0, 0, STREIFEN, mitAlpha(w.akzent, 0.32), mitAlpha(w.akzent, 0.12), Shader.TileMode.CLAMP));
+        RectF r = new RectF(x + 1, 0, x + b - 1, STREIFEN); Paint f = voll(-1); schatten(c, r, 8, 3.5f, 2); f.setShader(new LinearGradient(0, 0, 0, STREIFEN, mitAlpha(w.akzent, 0.46), mitAlpha(w.akzent, 0.14), Shader.TileMode.CLAMP));
         c.drawRoundRect(r, 8, 8, f); r.inset(0.5f, 0.5f); c.drawRoundRect(r, 8, 8, strich(mitAlpha(w.akzent, 0.6), 1));
       }
       TextPaint kp = schrift(11, heute ? FETT : NORMAL, heute ? INK : SOFT); String t = Wetter.wtag(d.day); float tb = kp.measureText(t);
@@ -212,8 +283,8 @@ final class Zeichner {
   private void tippsSeite(Canvas c) { List<String> t = w.tipps(); TextPaint p = schrift(12, FETT, INK); if (t.size() == 1) c.drawText(kuerze(t.get(0), p, W - 28), 14, 20, p); else for (int i = 0; i < 2; i++) c.drawText(kuerze(t.get(i), p, W - 28), 14, 13 + 15 * i, p); }
 
   // ---------- Wettersymbole ----------
-  static void wolke(Canvas c, float x, float y, float g, int f) { Paint p = voll(f); Path a = new Path(); a.addCircle(x + g * 0.3f, y + g * 0.62f, g * 0.2f, Path.Direction.CW); a.addCircle(x + g * 0.52f, y + g * 0.46f, g * 0.27f, Path.Direction.CW); a.addCircle(x + g * 0.74f, y + g * 0.64f, g * 0.18f, Path.Direction.CW); a.addRoundRect(new RectF(x + g * 0.12f, y + g * 0.56f, x + g * 0.92f, y + g * 0.82f), g * 0.13f, g * 0.13f, Path.Direction.CW); c.drawPath(a, p); }
-  static void sonne(Canvas c, float x, float y, float r) { c.drawCircle(x, y, r, voll(0xFFFFD36B)); Paint p = strich(0xFFFFD36B, r * 0.32f); for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4; c.drawLine((float) (x + Math.cos(a) * r * 1.5), (float) (y + Math.sin(a) * r * 1.5), (float) (x + Math.cos(a) * r * 1.95), (float) (y + Math.sin(a) * r * 1.95), p); } }
+  static void wolke(Canvas c, float x, float y, float g, int f) { Paint p = voll(f); p.setShader(new LinearGradient(0, y + g * 0.2f, 0, y + g * 0.85f, 0xFFFFFFFF, 0xFFC3D0DE, Shader.TileMode.CLAMP)); p.setShadowLayer(1.6f, 0, 1.1f, 0x90000000); Path a = new Path(); a.addCircle(x + g * 0.3f, y + g * 0.62f, g * 0.2f, Path.Direction.CW); a.addCircle(x + g * 0.52f, y + g * 0.46f, g * 0.27f, Path.Direction.CW); a.addCircle(x + g * 0.74f, y + g * 0.64f, g * 0.18f, Path.Direction.CW); a.addRoundRect(new RectF(x + g * 0.12f, y + g * 0.56f, x + g * 0.92f, y + g * 0.82f), g * 0.13f, g * 0.13f, Path.Direction.CW); c.drawPath(a, p); }
+  static void sonne(Canvas c, float x, float y, float r) { Paint k = voll(0xFFFFD36B); k.setShader(new RadialGradient(x - r * 0.35f, y - r * 0.4f, r * 1.5f, 0xFFFFF0B8, 0xFFFFB93E, Shader.TileMode.CLAMP)); k.setShadowLayer(1.6f, 0, 1, 0x80000000); c.drawCircle(x, y, r, k); Paint p = strich(0xFFFFD36B, r * 0.32f); for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4; c.drawLine((float) (x + Math.cos(a) * r * 1.5), (float) (y + Math.sin(a) * r * 1.5), (float) (x + Math.cos(a) * r * 1.95), (float) (y + Math.sin(a) * r * 1.95), p); } }
   static void mondSichel(Canvas c, float x, float y, float r) { Path a = new Path(), b = new Path(); a.addCircle(x, y, r, Path.Direction.CW); b.addCircle(x + r * 0.55f, y - r * 0.4f, r * 0.85f, Path.Direction.CW); a.op(b, Path.Op.DIFFERENCE); c.drawPath(a, voll(0xFFFFD36B)); }
   static void symbol(Canvas c, int code, boolean nacht, float x, float y, float g) {
     if (code <= 1) { if (nacht) mondSichel(c, x + g / 2, y + g / 2, g * 0.42f); else sonne(c, x + g / 2, y + g / 2, g * 0.24f); return; }
@@ -229,7 +300,7 @@ final class Zeichner {
   // ---------- stehende Effekte ----------
   private void stimmung(Canvas c) {
     Random r = new Random(w.now / (15 * Wetter.MIN)); float y0 = oben(), y1 = Math.max(y0 + 10, H - unten()); int m = w.monat(); boolean trocken = !Wetter.nass(w.c) && !Wetter.schnee(w.c), klima = w.ort.daheim || (w.ort.lat > 42 && w.ort.lat < 58);
-    if (w.nacht && w.c <= 2) {
+    if (w.tageslicht() < 0.35 && w.c <= 2) {
       double blass = 1 - 0.7 * w.blau();
       for (int i = 0; i < 34; i++) c.drawCircle(6 + r.nextFloat() * (W - 12), y0 + 2 + r.nextFloat() * (y1 - y0) * 0.5f, 0.4f + r.nextFloat() * 0.6f, voll(h((0.35 + 0.5 * r.nextDouble()) * blass)));
       mond(c, W * 0.84f, y0 + 16, 8);
@@ -240,15 +311,8 @@ final class Zeichner {
     if (klima && trocken && !w.nacht && (m == 4 || m == 5)) for (int i = 0; i < 18; i++) oval(c, r, y0, y1, i % 2 == 0 ? 0xD9FFFFFF : 0xD9FFD6E4, 4, 2.4f);
     if (klima && trocken && (m == 10 || m == 11) && w.wind >= 12) for (int i = 0; i < 12; i++) oval(c, r, y0, y1, new int[] {0xD9E88C28, 0xD9C85A1E, 0xD9F0BE3C}[i % 3], 5, 3);
     if (trocken && !w.nacht && w.pollenHeute >= 10) for (int i = 0; i < (w.pollenHeute >= 50 ? 48 : 28); i++) c.drawCircle(6 + r.nextFloat() * (W - 12), y0 + r.nextFloat() * (y1 - y0), 0.7f + r.nextFloat() * 0.6f, voll(0xCCFFEC8C));
-    if (w.frost > 0) {
-      float ft = (float) (Math.min(W, H) * (0.035 + 0.06 * w.frost)); int i1 = mitAlpha(0xEBF6FF, 0.18 + 0.32 * w.frost), i0 = mitAlpha(0xEBF6FF, 0);
-      verlauf(c, 0, 0, ft, 0, new RectF(0, 0, ft, H), i1, i0); verlauf(c, W, 0, W - ft, 0, new RectF(W - ft, 0, W, H), i1, i0);
-      Paint p = strich(h(0.3 + 0.35 * w.frost), 0.7f); float t = Math.min(14, ft);
-      for (int i = 0; i < 10 + 10 * w.frost; i++) { float l = Math.min(8, t * (0.45f + r.nextFloat() * 0.25f)), y = y0 + 4 + r.nextFloat() * (y1 - y0 - 8); if (i % 2 == 0) ast(c, r, 0, y, 0, l, 0, p); else ast(c, r, W, y, Math.PI, l, 0, p); }
-    }
   }
   private void oval(Canvas c, Random r, float y0, float y1, int f, float b, float ho) { float x = 8 + r.nextFloat() * (W - 16), y = y0 + 3 + r.nextFloat() * (y1 - y0 - 6); c.save(); c.rotate(r.nextInt(180), x, y); c.drawOval(new RectF(x, y, x + b, y + ho), voll(f)); c.restore(); }
-  private static void ast(Canvas c, Random r, float x, float y, double an, float l, int n, Paint p) { if (n > 3 || l < 2) return; float x2 = (float) (x + Math.cos(an) * l), y2 = (float) (y + Math.sin(an) * l); c.drawLine(x, y, x2, y2, p); ast(c, r, x2, y2, an - 0.4 - 0.4 * r.nextDouble(), l * 0.6f, n + 1, p); ast(c, r, x2, y2, an + 0.4 + 0.4 * r.nextDouble(), l * 0.6f, n + 1, p); }
   private void mond(Canvas c, float x, float y, float r) {
     double m = w.mond(), lit = Math.abs(m); if (lit < 0.03) return;
     c.drawCircle(x, y, r, voll(0x8C0B1222));

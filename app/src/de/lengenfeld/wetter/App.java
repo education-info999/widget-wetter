@@ -80,7 +80,8 @@ public final class App extends Activity {
       Wetter w = d.wetter(); if (w == null) return;
       float b = getResources().getDisplayMetrics().widthPixels / px - 32;
       RemoteViews v = Widget.baue(this, d, w, d.foto(w), b, 200, 0);
-      runOnUiThread(() -> { if (isDestroyed()) return; vorschau.removeAllViews(); vorschau.addView(v.apply(this, vorschau)); });
+      runOnUiThread(() -> { if (isDestroyed()) return; vorschau.removeAllViews(); View a = v.apply(this, vorschau); vorschau.addView(a);
+        for (int f : Widget.WECHSLER) a.findViewById(f).setOnClickListener(k -> ((android.widget.ViewFlipper) k).showNext()); });
     }).start();
   }
 

@@ -28,7 +28,8 @@ public final class Probe extends Activity {
     Object[][] l = {
       {"01_daheim_heute", "2026-12-22T14:00:00Z", 2, 4.0, 0.0, 374f, 204f, true}, {"02_schnee", "2027-01-15T11:00:00Z", 73, -4.0, 0.8, 374f, 204f, true}, {"03_regen", "2027-10-10T11:00:00Z", 63, 11.0, 2.0, 374f, 204f, true},
       {"04_nacht", "2027-07-16T21:30:00Z", 0, 17.0, 0.0, 374f, 204f, true}, {"05_ort", "2027-07-16T10:00:00Z", 1, 27.0, 0.0, 374f, 204f, false}, {"06_gewitter", "2027-07-16T15:00:00Z", 95, 31.0, 4.0, 374f, 204f, false},
-      {"07_gross", "2027-05-04T17:40:00Z", 2, 14.0, 0.0, 374f, 419f, true}, {"08_klein", "2027-05-04T09:00:00Z", 45, 9.0, 0.0, 179f, 204f, true}, {"09_flach", "2026-12-22T14:00:00Z", 3, 1.0, 0.0, 374f, 100f, false}, {"10_schmal", "2027-04-04T14:00:00Z", 61, 0.5, 1.0, 270f, 180f, true}};
+      {"07_gross", "2027-05-04T17:40:00Z", 2, 14.0, 0.0, 374f, 419f, true}, {"08_klein", "2027-05-04T09:00:00Z", 45, 9.0, 0.0, 179f, 204f, true}, {"09_flach", "2026-12-22T14:00:00Z", 3, 1.0, 0.0, 374f, 100f, false}, {"10_schmal", "2027-04-04T14:00:00Z", 61, 0.5, 1.0, 270f, 180f, true},
+      {"11_drei_grad", "2026-12-22T14:00:00Z", 3, 3.0, 0.0, 374f, 204f, true}, {"12_heute_abend", "2026-12-22T18:00:00Z", 3, 3.0, 0.0, 374f, 204f, true}, {"13_daemmerung", "2026-12-22T15:35:00Z", 2, 3.0, 0.0, 374f, 204f, true}, {"14_minus8", "2027-01-15T19:00:00Z", 0, -8.0, 0.0, 374f, 204f, true}, {"15_mittag", "2027-07-10T11:00:00Z", 1, 24.0, 0.0, 374f, 204f, true}, {"16_ort_nacht", "2027-07-10T21:30:00Z", 2, 18.0, 0.0, 374f, 204f, false}};
     Daten d = new Daten(this);
     try {
       for (Object[] x : l) {
@@ -41,7 +42,7 @@ public final class Probe extends Activity {
         View v = Widget.baue(this, d, w, foto, bw, h, 0).apply(this, f);
         v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(bw * px), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Math.round(h * px), View.MeasureSpec.EXACTLY)); v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
         Bitmap aus = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888); v.draw(new Canvas(aus));
-        try (OutputStream s = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + ".png"))) { aus.compress(Bitmap.CompressFormat.PNG, 100, s); }
+        v.setClipToOutline(true); try (OutputStream s = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + ".png"))) { aus.compress(Bitmap.CompressFormat.PNG, 100, s); }
         int k = 0; for (Bitmap s : new Zeichner(w, bw, h, px, 1, 1, .5).seiten()) try (OutputStream a = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + "_seite" + k++ + ".png"))) { Bitmap g = Bitmap.createBitmap(s.getWidth(), s.getHeight(), Bitmap.Config.ARGB_8888); Canvas c = new Canvas(g); c.drawColor(0xFF16202B); c.drawBitmap(s, 0, 0, null); g.compress(Bitmap.CompressFormat.PNG, 100, a); }
       }
       Log.i("Probe", "FERTIG");

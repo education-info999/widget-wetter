@@ -325,6 +325,18 @@ final class Wetter {
   private static double rampe(double d, double dauer) { return d >= 0 && d < dauer ? 1 - d / dauer : 0; }
   double gold() { return td.rise == 0 || td.set <= td.rise ? 0 : Math.max(rampe(now - td.rise, 60 * MIN), rampe(td.set - now, 60 * MIN)) * (c <= 1 ? 1 : c == 2 ? 0.7 : c == 3 ? 0.35 : 0.2); }
   double blau() { return td.rise == 0 || td.set <= td.rise ? 0 : Math.max(rampe(td.rise - now, 40 * MIN), rampe(now - td.set, 40 * MIN)) * (c <= 2 ? 1 : 0.6); }
+  private static double weich(double x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  /** Tageslicht nach dem echten Sonnenauf- und -untergang am Ort: 1 Tag, 0 Nacht; die Dämmerung läuft von 40 Minuten vor Aufgang bis 20 danach und abends umgekehrt. */
+  double tageslicht() {
+    if (td.rise == 0 || td.set <= td.rise) return curTag ? 1 : 0;
+    return Math.min(weich((now - td.rise + 40 * MIN) / (60.0 * MIN)), weich((td.set + 40 * MIN - now) / (60.0 * MIN)));
+  }
+  /** Eis am Rand, 0 bis 1: beginnt ab 4 Grad schwach und wächst mit der Kälte; Warnungen vor Frost oder Glätte in den nächsten 12 Stunden zählen mit. */
+  double eis() {
+    double e = t <= 4.4 ? 0.2 + Math.max(0, (4.4 - t) / 12.4) * 0.8 : 0;
+    for (Warnung a : warnungen) if (a.bis > now && a.ab < now + 12 * HR && t < 7 && p("frost|glätte|glatteis").matcher(a.text).find()) e = Math.max(e, a.ab <= now ? 0.4 : 0.3);
+    return Math.min(1, e);
+  }
   /** Mond: Anteil beleuchtet (0 bis 1), positiv zunehmend, negativ abnehmend; mittlere Bahn, auf rund einen halben Tag genau. */
   double mond() { double ph = ((now / 86400000.0 - 10962.76) / 29.530588861) % 1; if (ph < 0) ph++; double lit = (1 - Math.cos(ph * 2 * Math.PI)) / 2; return ph < 0.5 ? lit : -lit; }
 }

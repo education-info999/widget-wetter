@@ -15,7 +15,9 @@ import java.util.List;
 
 public final class Widget extends AppWidgetProvider {
   static final String NEU = "de.lengenfeld.wetter.NEU", WEITER = "de.lengenfeld.wetter.WEITER";
-  private static final int[] SEITEN = {R.id.seite0, R.id.seite1, R.id.seite2, R.id.seite3, R.id.seite4};
+  /** Je Seitenzahl ein eigener Wechsler: so gibt es keine doppelten Seiten, und beim Neuzeichnen bleibt die gewählte Seite stehen. */
+  static final int[] WECHSLER = {R.id.seiten3, R.id.seiten4, R.id.seiten5};
+  private static final int[][] SEITEN = {{R.id.seite3_0, R.id.seite3_1, R.id.seite3_2}, {R.id.seite4_0, R.id.seite4_1, R.id.seite4_2, R.id.seite4_3}, {R.id.seite5_0, R.id.seite5_1, R.id.seite5_2, R.id.seite5_3, R.id.seite5_4}};
 
   @Override public void onEnabled(Context x) { Auftrag.plane(x); Auftrag.sofort(x); }
   @Override public void onDisabled(Context x) { Auftrag.ende(x); }
@@ -24,7 +26,7 @@ public final class Widget extends AppWidgetProvider {
   @Override public void onReceive(Context x, Intent i) {
     if (NEU.equals(i.getAction())) { Auftrag.plane(x); Auftrag.sofort(x); }
     else if (WEITER.equals(i.getAction())) {
-      RemoteViews v = new RemoteViews(x.getPackageName(), R.layout.widget); v.showNext(R.id.seiten);
+      RemoteViews v = new RemoteViews(x.getPackageName(), R.layout.widget); for (int f : WECHSLER) v.showNext(f);
       AppWidgetManager.getInstance(x).partiallyUpdateAppWidget(i.getIntExtra("id", 0), v);
     } else super.onReceive(x, i);
   }
@@ -46,10 +48,11 @@ public final class Widget extends AppWidgetProvider {
   static RemoteViews baue(Context x, Daten d, Wetter w, Bitmap foto, float b, float h, int id) {
     RemoteViews v = new RemoteViews(x.getPackageName(), R.layout.widget);
     v.setOnClickPendingIntent(R.id.tipp_app, PendingIntent.getActivity(x, 1, new Intent(x, App.class), PendingIntent.FLAG_IMMUTABLE));
-    v.setOnClickPendingIntent(R.id.tipp_neu, PendingIntent.getBroadcast(x, 2, new Intent(x, Widget.class).setAction(NEU), PendingIntent.FLAG_IMMUTABLE));
+    v.setOnClickPendingIntent(R.id.tipp_neu, PendingIntent.getBroadcast(x, 2, new Intent(x, Widget.class).setAction(NEU).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE));
     if (w == null) { v.setTextViewText(R.id.ort, "Wetter wird geladen …"); v.setViewPadding(R.id.ortzeile, 48, 48, 0, 0); v.setViewVisibility(R.id.uhr, View.GONE); v.setInt(android.R.id.background, "setBackgroundColor", 0xFF16202B); return v; }
     float dichte = Math.min(3f, x.getResources().getDisplayMetrics().density);
     Zeichner z = new Zeichner(w, b, h, dichte, d.hell(), d.deck(), d.leiste());
+    z.radius = x.getResources().getDimension(android.R.dimen.system_app_widget_background_radius) / x.getResources().getDisplayMetrics().density;
     v.setImageViewBitmap(R.id.bild, z.hintergrund(foto));
     v.setContentDescription(R.id.bild, w.ort.name + ", " + Wetter.grad(w.t) + ", " + Wetter.wort(w.c) + ". " + w.berichtKurz());
     v.setInt(android.R.id.background, "setBackgroundResource", R.drawable.rund);
@@ -62,12 +65,13 @@ public final class Widget extends AppWidgetProvider {
     v.setString(R.id.uhr, "setTimeZone", w.ort.tz);
     v.setViewPadding(R.id.ortzeile, Math.round(z.ortX * px), Math.round(z.ortY * px), Math.round((z.schmal ? 8 : 46) * px), 0);
     // untere Leiste
-    int n = 0;
-    if (z.unten() > 0) for (Bitmap s : z.seiten()) { if (n >= SEITEN.length) break; v.setImageViewBitmap(SEITEN[n], s); n++; }
-    // nicht gebrauchte Seiten zeigen dasselbe Bild wie die erste, damit der Wechsel nie auf eine leere Seite trifft
-    if (n > 0 && n < SEITEN.length) { List<Bitmap> s = z.seiten(); for (int i = n; i < SEITEN.length; i++) v.setImageViewBitmap(SEITEN[i], s.get(i % n)); }
-    v.setViewVisibility(R.id.seiten, n > 0 ? View.VISIBLE : View.GONE);
-    v.setOnClickPendingIntent(R.id.seiten, PendingIntent.getBroadcast(x, 100 + id, new Intent(x, Widget.class).setAction(WEITER).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+    List<Bitmap> seiten = z.unten() > 0 ? z.seiten() : new java.util.ArrayList<>();
+    PendingIntent weiter = PendingIntent.getBroadcast(x, 100 + id, new Intent(x, Widget.class).setAction(WEITER).putExtra("id", id).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    for (int k = 0; k < 3; k++) {
+      boolean an = seiten.size() == k + 3;
+      v.setViewVisibility(WECHSLER[k], an ? View.VISIBLE : View.GONE);
+      if (an) { for (int i = 0; i < seiten.size(); i++) v.setImageViewBitmap(SEITEN[k][i], seiten.get(i)); v.setOnClickPendingIntent(WECHSLER[k], weiter); }
+    }
     v.setOnClickPendingIntent(R.id.tipp_temp, PendingIntent.getActivity(x, 3, new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.wetteronline.de/regenradar" + (w.ort.bayern ? "/bayern" : ""))), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
     // Regen und Schnee: zwei Ebenen in Endlosschleife
     v.setViewPadding(R.id.zone, 0, Math.round((z.oben() - 4) * px), 0, Math.round(Math.max(0, z.unten() - 4) * px));
