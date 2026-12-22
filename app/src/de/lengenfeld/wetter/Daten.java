@@ -96,7 +96,7 @@ final class Daten {
           if (dwd != null) e.putString("dwd", dwd.toString()); else if (neu) e.remove("dwd");
           e.commit();
         } else if (!o.daheim) p.edit().putString("ort", o.speichern().toString()).commit();
-      } catch (Exception e) { gut = false; android.util.Log.w("Wetter", "Laden: " + e.getClass().getSimpleName());   // ohne Meldungstext, der könnte Ortsdaten enthalten }
+      } catch (Exception e) { gut = false; android.util.Log.w("Wetter", "Laden: " + e.getClass().getSimpleName()); /* ohne Meldungstext, der könnte Ortsdaten enthalten */ }
       Widget.alle(x);
       Meldung.pruefe(this);
       Ort o = ort();

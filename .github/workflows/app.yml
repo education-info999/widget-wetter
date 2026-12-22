@@ -19,6 +19,10 @@ jobs:
         run: |
           mkdir -p /tmp/aus; set -o pipefail
           VCODE=${{ github.run_number }} VNAME="1.${{ github.run_number }}" app/bauen.sh /tmp/aus/unsigniert.apk 2>&1 | tee /tmp/aus/bau.txt
+      - name: Sicherheitsprüfung
+        run: |
+          (cd /tmp/aus && bash $GITHUB_WORKSPACE/app/sicherheit.sh /tmp/aus/unsigniert.apk) 2>&1 | tee /tmp/aus/sicherheit.txt || true
+          pip install -q mobsfscan 2>&1 | tail -1; timeout 200 mobsfscan app/src app/AndroidManifest.xml > /tmp/aus/mobsfscan.txt 2>&1 || true
       - name: Testbau
         run: |
           cp -r app /tmp/t && cd /tmp/t
