@@ -1,0 +1,10 @@
+12-22 17:43:54.165   516   572 I AppsFilter: interaction: PackageSetting{2d7228d de.lengenfeld.wetter/10192} -> PackageSetting{448ea7a com.google.android.contacts/10155} BLOCKED
+12-22 17:44:07.567  4438  5879 I Wetter  : gps: kein neuer Wert
+12-22 17:44:10.044  4438  5879 I Wetter  : Stand unterwegs, Standort ok, gut true, 51968 ms
+12-22 17:44:10.053  4438  5880 W ngenfeld.wetter: Long monitor contention with owner auffrischen (5879) at boolean de.lengenfeld.wetter.Daten.auffrischen(boolean)(Daten.java:117) waiters=0 in boolean de.lengenfeld.wetter.Daten.auffrischen(boolean) for 51.965s
+12-22 17:44:22.067  4438  5880 I Wetter  : fused: kein neuer Wert
+12-22 17:44:28.375   516   572 I AppsFilter: interaction: PackageSetting{2d7228d de.lengenfeld.wetter/10192} -> PackageSetting{30e8a8f com.google.android.contacts/10155} BLOCKED
+12-22 17:44:34.122  4438  5880 I Wetter  : network: kein neuer Wert
+12-22 17:44:38.843   516   572 I AppsFilter: interaction: PackageSetting{2d7228d de.lengenfeld.wetter/10192} -> PackageSetting{12ac69 com.google.android.contacts/10155} BLOCKED
+12-22 17:44:59.161  4438  5880 I Wetter  : gps: kein neuer Wert
+12-22 17:45:00.240  4438  5880 I Wetter  : Stand unterwegs, Standort ok, gut true, 50187 ms

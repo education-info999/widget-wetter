@@ -1,0 +1,4 @@
+/usr/local/lib/android/sdk/build-tools/37.0.0 /usr/local/lib/android/sdk/platforms/android-36/android.jar
+Note: src/de/lengenfeld/wetter/Widget.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+-rw-r--r-- 1 runner runner 3488673 Dec 22 17:40 /tmp/aus/unsigniert.apk

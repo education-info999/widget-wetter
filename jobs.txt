@@ -1,0 +1,170 @@
+  JOB #u0a192/1: e2bb5d4 de.lengenfeld.wetter/.Auftrag
+    Unsatisfied constraints: DEADLINE [0x40000000]
+      ACTIVE: expirationTime=86449967, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86440139, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      EXEMPTED: expirationTime=86445403, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86457642, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86439910, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      EXEMPTED: expirationTime=86427974, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86448000, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86449113, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      EXEMPTED: expirationTime=86427974, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86439910, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86539255, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86449967, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86448036, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      EXEMPTED: expirationTime=86449122, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      EXEMPTED: expirationTime=86444895, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86476589, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86448001, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+      ACTIVE: expirationTime=86445777, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB #u0a192/1: e2bb5d4 de.lengenfeld.wetter/.Auftrag
+    u0a192 tag=*job*/de.lengenfeld.wetter/.Auftrag#1
+    Source: uid=u0a192 user=0 pkg=de.lengenfeld.wetter
+    JobInfo:
+      Service: de.lengenfeld.wetter/.Auftrag
+      PERIODIC: interval=+15m0s0ms flex=+15m0s0ms
+      PERSISTED
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Has late constraint
+    Required constraints: TIMING_DELAY DEADLINE [0xc0000000]
+    Preferred constraints:
+    Dynamic constraints:
+    Satisfied constraints: TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x8b400000]
+    Unsatisfied constraints: DEADLINE [0x40000000]
+    Constraint history:
+      -1m49s478ms = TIMING_DELAY [0x80000000]
+      -1m49s478ms = TIMING_DELAY BACKGROUND_NOT_RESTRICTED [0x80400000]
+      -1m49s478ms = TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82400000]
+      -1m49s478ms = TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400000]
+      -1m49s478ms = TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0x8b400000]
+    Tracking: TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: true
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: ACTIVE
+    Enqueue time: -1m49s478ms
+    Run time: earliest=-1m49s478ms, latest=+13m10s522ms, original latest=+13m10s522ms
+    Restricted due to: none.
+    Ready: false (job=true user=true !restricted=true !pending=true !active=false !backingup=true comp=true)
+
+PrefetchController:
+  Cached launch times:
+  
+  
+  Prefetch threshold alarms:
+    NOT WAITING
+
+FlexibilityController:
+  # Constraints Satisfied: 2
+  Satisfied Flexible Constraints:  CHARGING BATTERY_NOT_LOW [0x3]
+--
+      IS_UID_ACTIVE_RAW: count=6, total=0.7ms, avg=0.112ms, max calls/s=0 max dur/s=0.0ms max time=0.4ms
+  
+  ##u0a192/1 from u0a192 idle: de.lengenfeld.wetter [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a184/-200 from u0a184 active: com.google.android.providers.media.module [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a184/-500 from u0a184 active: com.google.android.providers.media.module [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a183/0 from u0a183 active: com.google.android.rkpdapp [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/3 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/7 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/2 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/6 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/4 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/9 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/0 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a173/8 from u0a173 active: com.google.android.permissioncontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a171/1 from u0a171 idle: com.google.android.devicelockcontroller [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a156/2 from u0a156 idle: com.google.android.apps.youtube.music [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a156/3 from u0a156 idle: com.google.android.apps.youtube.music [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a156/1 from u0a156 idle: com.google.android.apps.youtube.music [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a156/0 from u0a156 idle: com.google.android.apps.youtube.music [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a155/10000 from u0a155 active: com.google.android.contacts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a155/10022 from u0a155 active: com.google.android.contacts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a155/100010 from u0a155 active: com.google.android.contacts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a155/10032 from u0a155 active: com.google.android.contacts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a155/1007999 from u0a155 active: com.google.android.contacts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a155/7 from u0a155 active: com.google.android.contacts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a150/1 from u0a150 idle: com.google.android.tts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a150/5 from u0a150 idle: com.google.android.tts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a150/4 from u0a150 idle: com.google.android.tts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a150/0 from u0a150 idle: com.google.android.tts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a150/2 from u0a150 idle: com.google.android.tts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a150/3 from u0a150 idle: com.google.android.tts [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a143/555000002 from u0a143 idle: com.google.android.gm [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a143/555000001 from u0a143 idle: com.google.android.gm [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a143/1007999 from u0a143 idle: com.google.android.gm [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/1534697245 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/1350725024 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/-625184177 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/-1481937176 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/380288759 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/671901099 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/-1115903610 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a141/1111301416 from u0a141 active: com.google.android.inputmethod.latin [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+  ##u0a139/7 from u0a139 idle: com.google.android.youtube [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+--
+  Idle mode: false
+  
+  ##u0a192/1 from u0a192: de.lengenfeld.wetter RUNNABLE
+  ##u0a184/-200 from u0a184: com.google.android.providers.media.module RUNNABLE
+  ##u0a184/-500 from u0a184: com.google.android.providers.media.module RUNNABLE
+  ##u0a183/0 from u0a183: com.google.android.rkpdapp RUNNABLE
+  ##u0a173/3 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a173/7 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a173/2 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a173/6 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a173/4 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a173/9 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a173/0 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a173/8 from u0a173: com.google.android.permissioncontroller RUNNABLE
+  ##u0a171/1 from u0a171: com.google.android.devicelockcontroller RUNNABLE
+  ##u0a156/2 from u0a156: com.google.android.apps.youtube.music RUNNABLE
+  ##u0a156/3 from u0a156: com.google.android.apps.youtube.music RUNNABLE
+  ##u0a156/1 from u0a156: com.google.android.apps.youtube.music RUNNABLE
+  ##u0a156/0 from u0a156: com.google.android.apps.youtube.music RUNNABLE
+  ##u0a155/10000 from u0a155: com.google.android.contacts RUNNABLE
+  ##u0a155/10022 from u0a155: com.google.android.contacts RUNNABLE
+  ##u0a155/100010 from u0a155: com.google.android.contacts RUNNABLE ALLOWED_IN_DOZE
+  ##u0a155/10032 from u0a155: com.google.android.contacts RUNNABLE
+  ##u0a155/1007999 from u0a155: com.google.android.contacts RUNNABLE
+  ##u0a155/7 from u0a155: com.google.android.contacts RUNNABLE
+  ##u0a150/1 from u0a150: com.google.android.tts RUNNABLE
+  ##u0a150/5 from u0a150: com.google.android.tts RUNNABLE ALLOWED_IN_DOZE
+  ##u0a150/4 from u0a150: com.google.android.tts RUNNABLE ALLOWED_IN_DOZE
+  ##u0a150/0 from u0a150: com.google.android.tts RUNNABLE
+  ##u0a150/2 from u0a150: com.google.android.tts RUNNABLE ALLOWED_IN_DOZE
+  ##u0a150/3 from u0a150: com.google.android.tts RUNNABLE ALLOWED_IN_DOZE
+  ##u0a143/555000002 from u0a143: com.google.android.gm RUNNABLE
+  ##u0a143/555000001 from u0a143: com.google.android.gm RUNNABLE
+  ##u0a143/1007999 from u0a143: com.google.android.gm RUNNABLE
+  ##u0a141/1534697245 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a141/1350725024 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a141/-625184177 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a141/-1481937176 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a141/380288759 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a141/671901099 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a141/-1115903610 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a141/1111301416 from u0a141: com.google.android.inputmethod.latin RUNNABLE
+  ##u0a139/7 from u0a139: com.google.android.youtube RUNNABLE
+--
+    com.google.android.apps.nexuslauncher.NexusLauncherActivity
+  TopAppTimer{<0>com.google.android.googlesdksetup} NOT active
+  TopAppTimer{<0>de.lengenfeld.wetter} NOT active
+  
+  Cached execution stats:
+    <0>com.google.android.youtube
+      ACTIVE: expirationTime=86449967, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.googlequicksearchbox
+      ACTIVE: expirationTime=86440139, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.android.providers.downloads
+      EXEMPTED: expirationTime=86445403, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.apps.messaging
+      ACTIVE: expirationTime=86457642, allowedTimePerPeriodMs=600000, windowSizeMs=600000, jobCountLimit=75, sessionCountLimit=75, executionTimeInWindow=0, bgJobCountInWindow=0, executionTimeInMaxPeriod=0, bgJobCountInMaxPeriod=0, sessionCountInWindow=0, inQuotaTime=0, rateLimitJobCountExpirationTime=0, rateLimitJobCountWindow=0, rateLimitSessionCountExpirationTime=0, rateLimitSessionCountWindow=0
+    <0>com.google.android.configupdater
