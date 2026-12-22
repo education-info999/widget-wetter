@@ -23,12 +23,13 @@ for m in re.finditer(r'<node [^>]*>',s):
         a=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1))));print((a[0]+a[2])//2,(a[1]+a[3])//2);break
 PY
 }
-adb shell input swipe 500 1500 500 1100 300; sleep 1
-tipp "Startbildschirm hinzuf"; sleep 4; adb exec-out screencap -p > $A/anheften.png
-tipp "add to home|add automatically|^add$"; sleep 4
+adb shell input tap 540 1365; sleep 5; adb exec-out screencap -p > $A/anheften.png
+tipp "add to home|add automatically|^add$"; sleep 2; adb shell input tap 800 2230; sleep 4; adb exec-out screencap -p > $A/anheften2.png
 adb shell input keyevent HOME; sleep 6; adb exec-out screencap -p > $A/start1.png; sleep 11; adb exec-out screencap -p > $A/start2.png
 ort app2_koeln 6.957 50.938; adb shell input keyevent HOME; sleep 3; adb exec-out screencap -p > $A/start3.png
 ort app3_weissenburg 10.971 49.030; adb shell input keyevent HOME; sleep 3; adb exec-out screencap -p > $A/start4.png
 adb shell dumpsys jobscheduler $P | grep -E "JOB #|Period|READY|satisfied" | head -20 > $A/jobs.txt
+adb shell dumpsys appwidget | grep -A6 -i lengenfeld | head -40 > $A/appwidget.txt
+adb shell dumpsys jobscheduler | grep -B2 -A40 -i "lengenfeld" | head -150 >> $A/jobs.txt
 adb logcat -d | grep -E "$P|AndroidRuntime|Wetter|Probe|RemoteViews|AppWidget" | tail -200 > $A/log.txt
 true

@@ -122,8 +122,8 @@ final class Zeichner {
     float x = e + tb + 10, rechts = W - 46;
     // Aktualisieren
     float nx = W - 24, ny = 38;
-    Path pf = new Path(); pf.addArc(new RectF(nx - 7, ny - 7, nx + 7, ny + 7), -40, 310); c.drawPath(pf, strich(0xE6FFFFFF, 1.8f));
-    Path sp = new Path(); sp.moveTo(nx + 7.4f, ny - 9); sp.lineTo(nx + 7.4f, ny - 3.6f); sp.lineTo(nx + 2, ny - 3.6f); c.drawPath(sp, strich(0xE6FFFFFF, 1.8f));
+    Path pf = new Path(); pf.addArc(new RectF(nx - 7, ny - 7, nx + 7, ny + 7), 10, 310); c.drawPath(pf, strich(0xE6FFFFFF, 1.8f));
+    Path sp = new Path(); sp.moveTo(nx + 6.6f, ny - 9); sp.lineTo(nx + 6.6f, ny - 3.8f); sp.lineTo(nx + 1.4f, ny - 3.8f); c.drawPath(sp, strich(0xE6FFFFFF, 1.8f));
     TextPaint wp = schrift(W >= 300 ? 14 : 13, FETT, INK);
     String wo = kuerze(Wetter.wort(w.c), wp, rechts - x);
     c.drawText(wo, x, 35, wp);

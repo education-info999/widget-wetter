@@ -29,7 +29,7 @@ final class Foto {
     {"Q2978", "Regensburger Altstadt von oben .jpg"}, {"Q14859", "Ansbach, Martin-Luther-Platz-001.jpg"}, {"Q252772", "Eichstätt Blick vom Frauenberg 03.jpg"}, {"Q489902", "Nördlingen 009.jpg"}, {"Q14889", "Schwabach Altstadt Mai 2021 4.jpg"},
     {"Q2999", "Residenz Würzburg von oben.jpg"}, {"Q3936", "Bamberg Neue Residenz Luftbild-20230406-RM-162028.jpg"}, {"Q64", "Cityscape Berlin.jpg"}, {"Q1055", "Hamburg view St. Nikolai.jpg"}, {"Q365", "Stadtbild Köln (50MP).jpg"}, {"Q1794", "Blick vom Kaiserdom über Frankfurt zur Skyline.jpg"},
     {"Q1731", "Dresden-Elbpanorama-Staendehaus-Residenz-Hofkirche-Zwinger-gje.jpg"}, {"Q127043", "Garmisch P.jpg"}, {"Q34713", "Salzburg Altstadt Panorama 20170409 01.jpg"}, {"Q194136", "Riva del Garda, Province of Trento, Italy - panoramio (4).jpg"},
-    {"Q90", "La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg"}, {"Q597", "Aerial photograph of Lisbon 3.jpg"}, {"Q312335", "Spalt Stadtansicht.jpg"}/*MEHR*/};
+    {"Q90", "La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg"}, {"Q597", "Aerial photograph of Lisbon 3.jpg"}, {"Q312335", "Spalt Stadtansicht.jpg"}, {"Q1735", "Innsbruck aerial view of the old city.jpg"}, {"Q1085", "20190817 View of Prague Castle from Petřín 1345 5542.jpg"}, {"Q491743", "Dinkelsbuehl Kirchturm West.jpg"}};
 
   /** Sucht Kandidaten, bewertet sie und gibt die besten zurück (das erste ist das beste). */
   static List<Foto> suche(Ort o) {

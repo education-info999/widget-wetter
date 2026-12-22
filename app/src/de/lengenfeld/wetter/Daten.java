@@ -29,7 +29,7 @@ final class Daten {
 
   float hell() { return p.getFloat("hell", 1f); }
   float deck() { return p.getFloat("deck", 1f); }
-  float leiste() { return p.getFloat("leiste", 0.5f); }
+  float leiste() { return p.getFloat("leiste", 0.55f); }
   boolean bewegung() { return p.getBoolean("bewegung", true); }
   boolean folgen() { return p.getBoolean("folgen", true); }
 

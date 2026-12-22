@@ -49,7 +49,7 @@ public final class App extends Activity {
   @Override protected void onResume() {
     super.onResume();
     zeige();
-    if (d.p.getLong("geladen", 0) < System.currentTimeMillis() - 10 * Wetter.MIN || d.darfOrt() != d.p.getBoolean("warErlaubt", false)) { d.p.edit().putBoolean("warErlaubt", d.darfOrt()).apply(); lade(true); }
+    lade(d.p.getLong("geladen", 0) < System.currentTimeMillis() - 10 * Wetter.MIN);   // Standort immer prüfen, Wetter nur, wenn es älter ist oder der Ort gewechselt hat
   }
 
   private void erlaube() {
