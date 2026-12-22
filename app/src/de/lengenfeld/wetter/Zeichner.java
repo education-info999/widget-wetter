@@ -121,7 +121,7 @@ final class Zeichner {
   }
   /** Schwebende Glasplatte: Schlagschatten auf dem Foto, Glanz oben, helle Kante oben links, dunkle unten rechts. */
   private void platte(Canvas c, RectF r) {
-    float e = Math.max(10, radius - 6);
+    float e = Math.min(18, Math.max(10, radius - 6));
     schatten(c, r, e, 7, 5);
     c.drawRoundRect(r, e, e, voll(mitAlpha(0x0A1018, Math.min(0.9, leiste + (1 - deck) * 0.5 + Math.max(0, hell - 1)))));
     Paint g = voll(-1); g.setShader(new LinearGradient(0, r.top, 0, r.bottom, new int[] {h(0.2), h(0.07), h(0.0), s(0.12)}, new float[] {0, 0.3f, 0.55f, 1}, Shader.TileMode.CLAMP)); c.drawRoundRect(r, e, e, g);
@@ -177,7 +177,7 @@ final class Zeichner {
   }
 
   private void kopf(Canvas c) {
-    float e = schmal ? 12 : 14, gr = W < 160 ? 28 : W < 300 ? 30 : 34;
+    float e = schmal ? 16 : 18, gr = W < 160 ? 28 : W < 300 ? 30 : 34;
     TextPaint tp = schrift(gr, LEICHT, INK); tp.setShadowLayer(4, 0.8f, 2.4f, s(0.75));
     String te = Wetter.grad(w.t);
     float tb = tp.measureText(te);
@@ -190,9 +190,9 @@ final class Zeichner {
       return;
     }
     c.drawText(te, e, 50, tp);
-    float x = e + tb + 10, rechts = W - 46;
+    float x = e + tb + 10, rechts = W - 48;
     // Aktualisieren
-    float nx = W - 24, ny = 38;
+    float nx = W - 28, ny = 38;
     Path pf = new Path(); pf.addArc(new RectF(nx - 7, ny - 7, nx + 7, ny + 7), 10, 310); c.drawPath(pf, strich(0xE6FFFFFF, 1.8f));
     Path sp = new Path(); sp.moveTo(nx + 6.6f, ny - 9); sp.lineTo(nx + 6.6f, ny - 3.8f); sp.lineTo(nx + 1.4f, ny - 3.8f); c.drawPath(sp, strich(0xE6FFFFFF, 1.8f));
     TextPaint wp = schrift(W >= 300 ? 14 : 13, FETT, INK);
@@ -234,7 +234,7 @@ final class Zeichner {
   private void mitte(Canvas c, String t, float x, float y, TextPaint p) { c.drawText(t, x - p.measureText(t) / 2, y, p); }
 
   private void tage(Canvas c) {
-    int n = W >= 300 ? 7 : 5; float e = 10, b = (W - 2 * e) / n;
+    int n = W >= 300 ? 7 : 5; float e = 12, b = (W - 2 * e) / n;
     for (int k = 0; k < n; k++) {
       Wetter.Tag d = w.tag(k - 1); if (d == null) continue;
       float x = e + b * k, m = x + b / 2; boolean heute = k == 1;
@@ -251,7 +251,7 @@ final class Zeichner {
   }
   private void bericht(Canvas c) {
     TextPaint a = schrift(12, NORMAL, INK), b = schrift(12, FETT, INK); String l = w.berichtLang();
-    c.drawText(a.measureText(l) <= W - 28 ? l : kuerze(w.berichtKurz(), a, W - 28), 14, 13, a); c.drawText(w.boden(), 14, 28, b);
+    c.drawText(a.measureText(l) <= W - 40 ? l : kuerze(w.berichtKurz(), a, W - 40), 20, 13, a); c.drawText(w.boden(), 20, 28, b);
   }
   private void sonne(Canvas c) {
     Wetter.Tag d = w.td, v = w.tag(-1); double diff = v == null ? 0 : d.dl - v.dl; String vz = diff >= 0 ? "+" : "\u2212";
@@ -263,16 +263,16 @@ final class Zeichner {
     if (W >= 330) l.add(new String[] {"Regen 48 h", Wetter.mm(w.regen(48))});
     TextPaint a = schrift(11, NORMAL, SOFT), b = schrift(12, FETT, INK); float summe = 0; float[] br = new float[l.size()];
     for (int i = 0; i < l.size(); i++) summe += br[i] = Math.max(a.measureText(l.get(i)[0]), b.measureText(l.get(i)[1]));
-    float luecke = (W - 28 - summe) / Math.max(1, l.size() - 1), x = 14;
+    float luecke = (W - 40 - summe) / Math.max(1, l.size() - 1), x = 20;
     for (int i = 0; i < l.size(); i++) { c.drawText(l.get(i)[0], x, 12, a); c.drawText(l.get(i)[1], x, 27, b); x += br[i] + luecke; }
   }
   private void stunden(Canvas c) {
-    int n = W >= 300 ? 7 : 5; float b = (W - 20) / n; int i = 0, k = 0;
+    int n = W >= 300 ? 7 : 5; float b = (W - 24) / n; int i = 0, k = 0;
     for (Wetter.Stunde s : w.stunden) {
       if (s.at <= w.now - Wetter.HR) continue;
       if (i++ % 2 != 0) continue;
       if (k >= n) break;
-      float m = 10 + b * k + b / 2; boolean j = k == 0;
+      float m = 12 + b * k + b / 2; boolean j = k == 0;
       TextPaint kp = schrift(11, j ? FETT : NORMAL, j ? INK : SOFT); String t = j ? "jetzt" : String.format("%02d", w.stunde(s.at)); float tb = kp.measureText(t), x0 = m - (tb + 16) / 2;
       c.drawText(t, x0, 13, kp); symbol(c, j ? w.c : s.c, j ? w.nacht : w.nachtUm(s.at), x0 + tb + 3, 3, 13);
       mitte(c, Wetter.grad(j ? w.t : s.t), m, 27, schrift(11, FETT, INK));
@@ -280,7 +280,7 @@ final class Zeichner {
       k++;
     }
   }
-  private void tippsSeite(Canvas c) { List<String> t = w.tipps(); TextPaint p = schrift(12, FETT, INK); if (t.size() == 1) c.drawText(kuerze(t.get(0), p, W - 28), 14, 20, p); else for (int i = 0; i < 2; i++) c.drawText(kuerze(t.get(i), p, W - 28), 14, 13 + 15 * i, p); }
+  private void tippsSeite(Canvas c) { List<String> t = w.tipps(); TextPaint p = schrift(12, FETT, INK); if (t.size() == 1) c.drawText(kuerze(t.get(0), p, W - 40), 20, 20, p); else for (int i = 0; i < 2; i++) c.drawText(kuerze(t.get(i), p, W - 40), 20, 13 + 15 * i, p); }
 
   // ---------- Wettersymbole ----------
   static void wolke(Canvas c, float x, float y, float g, int f) { Paint p = voll(f); p.setShader(new LinearGradient(0, y + g * 0.2f, 0, y + g * 0.85f, 0xFFFFFFFF, 0xFFC3D0DE, Shader.TileMode.CLAMP)); p.setShadowLayer(1.6f, 0, 1.1f, 0x90000000); Path a = new Path(); a.addCircle(x + g * 0.3f, y + g * 0.62f, g * 0.2f, Path.Direction.CW); a.addCircle(x + g * 0.52f, y + g * 0.46f, g * 0.27f, Path.Direction.CW); a.addCircle(x + g * 0.74f, y + g * 0.64f, g * 0.18f, Path.Direction.CW); a.addRoundRect(new RectF(x + g * 0.12f, y + g * 0.56f, x + g * 0.92f, y + g * 0.82f), g * 0.13f, g * 0.13f, Path.Direction.CW); c.drawPath(a, p); }
