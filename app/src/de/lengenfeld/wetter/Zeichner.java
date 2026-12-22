@@ -168,7 +168,7 @@ final class Zeichner {
     for (int j = 0; j < bh; j++) {
       float y = j * dp, dy = Math.min(y, H - y); boolean kante = dy < breit * 2.1f; b.getPixels(z, 0, bw, 0, j, bw, 1);
       // neben der Schrift schmaler, im freien Bild darf der Reif weiter hinein
-      float frei = Math.max(0, Math.min(1, Math.min(y - y0, y1 - y) / 14)), grenze = breit * (0.55f + 0.45f * frei);
+      float frei = Math.max(0, Math.min(1, Math.min(y - y0, y1 - y) / 14)), grenze = breit * (0.42f + 0.58f * frei);
       for (int i = 0; i < bw; i++) {
         if (!kante && i == saum && bw - saum > i) i = bw - saum;
         float x = i * dp, dx = Math.min(x, W - x), d, u;   // d: Abstand zur Kante, u: Strecke an der Kante entlang

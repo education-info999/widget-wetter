@@ -5,7 +5,7 @@ cd "$(dirname "$0")"; F=0
 gut() { echo "OK    $1"; }; schlecht() { echo "FUND  $1"; F=1; }
 nicht() { if grep -rnE "$2" ${3:-src AndroidManifest.xml res}; then schlecht "$1"; else gut "$1"; fi; }
 # Rechte: nur diese, jedes weitere muss hier bewusst eingetragen werden
-R=$(grep -o 'android.permission\.[A-Z_]*"/>' AndroidManifest.xml | sed 's/"\/>//; s/.*\.//' | sort | tr '\n' ' ')
+R=$(grep 'uses-permission' AndroidManifest.xml | grep -o 'permission\.[A-Z_]*' | sed 's/.*\.//' | sort | tr '\n' ' ')
 [ "$R" = "ACCESS_BACKGROUND_LOCATION ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION INTERNET POST_NOTIFICATIONS RECEIVE_BOOT_COMPLETED " ] && gut "Rechte unverändert" || schlecht "Rechte: $R"
 [ "$(grep -c 'exported="true"' AndroidManifest.xml)" = 1 ] && gut "von außen ist nur das App-Fenster erreichbar" || schlecht "exported"
 for a in 'allowBackup="false"' 'usesCleartextTraffic="false"' 'taskAffinity=""' 'networkSecurityConfig' 'dataExtractionRules'; do grep -q "$a" AndroidManifest.xml && gut "$a" || schlecht "$a fehlt"; done
