@@ -1,103 +1,15 @@
-2|Augsburg||Augsburg Rathaus Perlachturm Rathausplatz;Augsburg Panorama Altstadt Rathaus
-13|Rosenheim||Rosenheim Max-Josefs-Platz;Rosenheim Altstadt Panorama
-18|Freising||Freising Domberg;Freising Blick Dom Altstadt
-19|Dachau||Dachau Schloss Altstadt;Dachau Altstadt Panorama
-35|Friedberg (Bayern)||Friedberg Bayern Marienplatz Rathaus;Wittelsbacher Schloss Friedberg
-40|Königsbrunn||Königsbrunn Augsburg Rathaus;Königsbrunn St. Ulrich
-47|Waldkraiburg||Waldkraiburg Stadtplatz Rathaus;Waldkraiburg
-51|Vaterstetten||Vaterstetten Kirche;Baldham
-54|Senden (Bayern)||Senden Iller Rathaus;Senden Bayern Kirche
-57|Bad Kissingen||Bad Kissingen Regentenbau;Bad Kissingen Arkadenbau Kurgarten;Bad Kissingen Panorama
-900|Haar (bei München)||Haar bei München Kirche;Haar München Rathaus
-66|Karlsfeld||Karlsfelder See;Karlsfeld Kirche
-70|Puchheim||Puchheim Oberbayern Kirche;Puchheim Rathaus
-71|Dingolfing||Dingolfing Pfarrkirche St. Johannes;Dingolfing Herzogsburg;Dingolfing Stadt
-87|Marktoberdorf||Marktoberdorf Schloss St. Martin;Marktoberdorf Panorama
-93|Ismaning||Ismaning Schloss;Ismaning Kirche
-103|Bremen||Bremen Marktplatz Rathaus Dom;Bremen Weser Schlachte Panorama
-108|Bochum||Bochum Bergbaumuseum Förderturm;Bochum Skyline Innenstadt Panorama
-112|Mannheim||Mannheim Wasserturm;Mannheim Schloss Luftbild;Mannheim Skyline
-146|Neuss||Neuss Quirinus Münster;Neuss Panorama Quirinus
-155|Bottrop||Bottrop Tetraeder;Bottrop Halde
-190|Sankt Petersburg||Saint Petersburg Neva Peter and Paul Fortress panorama;Saint Isaac's Cathedral aerial
-206|Kasan||Kazan Kremlin panorama;Kazan Kul Sharif
-221|Odessa||Odessa Opera Theater;Odesa Potemkin stairs aerial
-234|Saragossa||Zaragoza Basilica del Pilar Ebro;Basílica del Pilar Zaragoza panorama
-260|Toulouse||Toulouse Garonne Pont Neuf;Toulouse Capitole panorama
-267|Murcia||Catedral de Murcia;Murcia vista panorámica
-200|Barcelona||Barcelona panorama Bunkers del Carmel;Barcelona skyline Sagrada Familia aerial;Barcelona vista desde Montjuïc
-220|Neapel||Napoli panorama Vesuvio;Naples panorama Vesuvius Posillipo
-226|Turin||Torino panorama Mole Antonelliana Alpi;Turin skyline Mole Antonelliana
-228|Valencia||Ciudad de las Artes y las Ciencias Valencia;Valencia panorama Micalet
-240|Palermo||Palermo cathedral panorama;Palermo Monte Pellegrino panorama
-247|Genua||Genova panorama porto antico;Genoa harbour panorama
-268|Palma||Palma de Mallorca panorama cathedral;Palma Mallorca La Seu harbour
-272|Zürich||Zürich Limmat Grossmünster;Zurich panorama Altstadt Limmat
-275|Bologna||Bologna panorama torri;Bologna San Luca panorama tetti
-280|Florenz||Firenze panorama Piazzale Michelangelo;Florence skyline Duomo
-292|Rothsee (Mittelfranken)|49.228,11.180|Rothsee Mittelfranken;Rothsee Talsperre Luftaufnahme;Rothsee Hilpoltstein See
-294|Dutzendteich (Nürnberg)|49.432,11.115|Dutzendteich Nürnberg See;Großer Dutzendteich Kongresshalle
-308|Alpsee (bei Schwangau)|47.548,10.726|Alpsee Schwangau;Alpsee Hohenschwangau See
-314|Wörthsee|48.06,11.18|Wörthsee See Oberbayern;Wörthsee Luftaufnahme
-340|Genfersee||Lavaux Lac Léman vignobles;Lake Geneva panorama Montreux
-345|Naturpark Altmühltal||Altmühltal Panorama;Altmühl Tal Blick Dollnstein
-357|Nebelhorn|47.42,10.342|Nebelhorn Allgäuer Alpen;Nebelhorn Oberstdorf Gipfel
-359|Wank (Berg)||Wank Garmisch-Partenkirchen Berg;Wank Estergebirge Blick
-361|Kampenwand||Kampenwand Chiemgau;Kampenwand Gipfel Aschau
-365|Feldberg (Berg)|47.874,8.004|Feldberg Schwarzwald Gipfel;Feldberg Schwarzwald Panorama;Feldberg Black Forest
-368|Bastei (Sächsische Schweiz)|50.962,14.073|Basteibrücke Sächsische Schweiz;Bastei Elbsandsteingebirge
-369|Fichtelberg (Erzgebirge)|50.4286,12.954|Fichtelberg Oberwiesenthal;Fichtelberg Erzgebirge
-384|Saalbach-Hinterglemm||Saalbach-Hinterglemm;Saalbach Hinterglemm Dorf
-387|Ischgl||Ischgl Ort Panorama;Ischgl village summer;Ischgl Kirche
-424|Plönlein|49.3757,10.1789|Plönlein Rothenburg ob der Tauber;Rothenburg Plönlein Siebersturm
-432|Freiburger Münster||Freiburger Münster Schlossberg Blick;Freiburg Münster Panorama Altstadt
-437|Deutsches Eck|50.3644,7.606|Deutsches Eck Koblenz;Deutsches Eck Luftaufnahme Koblenz Ehrenbreitstein
-440|Nürburgring||Nürburgring Nordschleife;Nürburg Burg Nürburgring
-466|Stephansdom||Stephansdom Wien;St. Stephen's Cathedral Vienna aerial
-475|Eiffelturm||Tour Eiffel Champ de Mars Paris;Eiffel Tower Paris from Trocadéro;Eiffel Tower aerial Paris
-476|Louvre||Louvre pyramid day;Cour Napoléon Louvre;Palais du Louvre
-481|Mont-Saint-Michel|48.636,-1.511|Mont-Saint-Michel;Mont Saint-Michel vu du ciel
-482|Straßburger Münster||Cathédrale Notre-Dame de Strasbourg;Strasbourg cathedral aerial view
-499|Park Güell||Park Güell Barcelona entrance;Parc Güell mirador
-512|Grand-Place|50.8467,4.3525|Grand-Place Brussels;Grand Place Bruxelles Hôtel de Ville
-515|Kinderdijk|51.8836,4.6403|Kinderdijk windmills;Kinderdijk molens
-524|Wawel|50.054,19.9354|Wawel Castle Kraków Vistula;Wawel aerial
-528|Legoland Billund||Legoland Billund Miniland
-529|Tallinn|59.437,24.7453|Tallinn old town panorama;Tallinn Toompea view
-901|Eichstätt||Q252772
-902|Dinkelsbühl||Q491743
-903|Spalt||Q312335
-904|Salzburg||Q34713
-905|Innsbruck||Q1735
-906|Riva del Garda||Q194136
-907|Hilpoltstein||Hilpoltstein Burg Altstadt;Hilpoltstein Residenz
-908|Beilngries||Beilngries Schloss Hirschberg;Beilngries Altstadt
-909|Berching||Berching Stadtmauer;Berching Altstadt
-910|Kelheim||Kelheim Befreiungshalle Donau;Kelheim Altstadt Panorama
-911|Füssen||Füssen Hohes Schloss Lech;Füssen Altstadt Panorama
-912|Berchtesgaden||Berchtesgaden Watzmann;Berchtesgaden Panorama
-913|Oberstdorf||Oberstdorf Panorama;Oberstdorf Kirche Berge
-914|Mittenwald||Mittenwald Karwendel;Mittenwald Obermarkt Kirche
-915|Feuchtwangen||Feuchtwangen Marktplatz;Feuchtwangen Altstadt
-916|Bad Windsheim||Bad Windsheim Marktplatz;Bad Windsheim Kiliani
-917|Hersbruck||Hersbruck Altstadt;Hersbruck Wassertor Pegnitz
-918|Volkach||Volkach Mainschleife;Volkach Marktplatz
-919|Ochsenfurt||Ochsenfurt Altstadt Main;Ochsenfurt Rathaus
-920|Pottenstein (Oberfranken)||Pottenstein Fränkische Schweiz;Pottenstein Burg Ort
-921|Bozen||Bozen Panorama Rosengarten;Bolzano Dom Waltherplatz
-922|Meran||Meran Panorama;Merano Passer
-923|Brixen||Brixen Dom Panorama;Bressanone
-924|Venedig||Venice Grand Canal Santa Maria della Salute;Venezia aerial San Marco
-925|Verona||Verona Castel San Pietro panorama;Verona Ponte Pietra
-926|Luzern||Q
-927|Bern||Bern Altstadt Aare;Bern Rosengarten Panorama
-928|Basel||Basel Rhein Münster;Basel Mittlere Brücke
-929|Straßburg||Strasbourg Petite France;Strasbourg panorama
-930|Split||Split Croatia Riva panorama;Split Marjan view
-931|Linz||Linz Donau Panorama;Linz Hauptplatz
-932|Graz||Graz Schlossberg Panorama;Graz Altstadt Uhrturm
-933|Pilsen||Plzeň náměstí katedrála;Pilsen panorama
-934|Bad Wildbad||Wildbad Sommerberg;Bad Wildbad Panorama
-935|Bischofsmais||Geißkopf Bischofsmais;Bischofsmais
-936|Porto||Porto Ribeira Dom Luís;Porto panorama Douro
-937|Nizza||Nice Baie des Anges Promenade des Anglais;Nice panorama
+2|Augsburg||incategory:"Views of Augsburg|Panoramics of Augsburg|Aerial photographs of Augsburg|Exterior of Augsburger Rathaus|Augsburger Rathaus"
+18|Freising||incategory:"Domberg (Freising)|Views of Freising|Aerial photographs of Freising|Freisinger Dom (exterior)";Freising Dom Luftbild
+93|Ismaning||incategory:"Schloss Ismaning|Ismaning"
+71|Dingolfing||incategory:"St. Johannes (Dingolfing)|Herzogsburg (Dingolfing)|Views of Dingolfing"
+103|Bremen||incategory:"Bremer Marktplatz|Rathaus (Bremen)|Schlachte (Bremen)|Views of Bremen"
+226|Turin||incategory:"Panoramics of Turin|Views of Turin|Skylines of Turin|Views from Monte dei Cappuccini|Aerial photographs of Turin";intitle:Torino intitle:panorama
+267|Murcia|37.992,-1.13|incategory:"Cathedral of Murcia|Views of Murcia|Plaza del Cardenal Belluga, Murcia"
+357|Nebelhorn|47.42,10.342|incategory:"Nebelhorn (Allgäu Alps)|Nebelhorn (Allgäuer Alpen)|Nebelhorn (Berg)|Nebelhornbahn";intitle:Nebelhorn Allgäu
+365|Feldberg im Schwarzwald|47.874,8.004|incategory:"Feldberg (Black Forest)|Feldberg (Schwarzwald)|Feldberg (Baden)|Summit of Feldberg (Black Forest)";intitle:Feldberg intitle:Schwarzwald
+368|Bastei|50.962,14.073|incategory:"Bastei|Bastei Bridge|Basteibrücke|Bastei bridge";intitle:Bastei Sachsen;intitle:Basteibrücke
+424|Plönlein|49.3757,10.1789|incategory:"Plönlein|Plönlein (Rothenburg ob der Tauber)|Siebersturm";intitle:Plönlein
+475|Eiffelturm||incategory:"Eiffel Tower viewed from Trocadéro|Eiffel Tower from Trocadéro|Views of the Eiffel Tower|Eiffel Tower from Champ-de-Mars|Remote views of the Eiffel Tower"
+481|Mont Saint-Michel|48.636,-1.511|incategory:"Mont Saint-Michel|Exterior views of Mont Saint-Michel|Remote views of Mont Saint-Michel|Panoramics of Mont Saint-Michel|Aerial photographs of Mont Saint-Michel";intitle:"Mont Saint-Michel"
+512|Grand-Place|50.8467,4.3525|incategory:"Grand-Place, Brussels|Grand-Place/Grote Markt|Panoramics of Grand-Place, Brussels|Brussels Town Hall|Town Hall, Brussels";intitle:"Grand Place" Brussels;intitle:"Grand-Place" Bruxelles
+526|Meerjungfrau|55.6929,12.5993|incategory:"The Little Mermaid (statue)";intitle:"Little Mermaid" Copenhagen
