@@ -76,7 +76,7 @@ public final class Widget extends AppWidgetProvider {
     ebene(v, regen && d.bewegung(), R.id.regen_nah, R.id.regen_nah_a, R.id.regen_nah_b, regen ? z.regenEbene(true) : null);
     ebene(v, schnee, R.id.schnee_fern, R.id.schnee_fern_a, R.id.schnee_fern_b, schnee ? z.schneeEbene(false) : null);
     ebene(v, schnee && d.bewegung(), R.id.schnee_nah, R.id.schnee_nah_a, R.id.schnee_nah_b, schnee ? z.schneeEbene(true) : null);
-    for (int f : new int[] {R.id.regen_fern, R.id.schnee_fern}) v.setBoolean(f, "setAutoStart", d.bewegung());
+    for (int f : new int[] {R.id.regen_fern, R.id.schnee_fern}) v.setInt(f, "setFlipInterval", !d.bewegung() ? 86400000 : f == R.id.regen_fern ? 1100 : 14000);
     return v;
   }
   private static void ebene(RemoteViews v, boolean an, int f, int a, int b, Bitmap bild) {
