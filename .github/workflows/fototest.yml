@@ -1,0 +1,26 @@
+name: Fototest
+on:
+  push:
+    branches: [android-app]
+    paths: ['app/src/**/Foto.java', 'app/src/**/Ort.java', 'app/test/FotoTest.java', '.github/workflows/fototest.yml']
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fotos suchen
+        run: |
+          curl -sSLo /tmp/json.jar https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          mkdir -p /tmp/k && javac -encoding UTF-8 -cp /tmp/json.jar -d /tmp/k app/src/de/lengenfeld/wetter/{Netz,Ort,Foto}.java app/test/FotoTest.java
+          java -Dfile.encoding=UTF-8 -cp /tmp/json.jar:/tmp/k de.lengenfeld.wetter.FotoTest /tmp/fotos
+          sudo apt-get install -y -qq imagemagick >/dev/null
+          cd /tmp/fotos && montage *.jpg -resize 374x204^ -gravity center -extent 374x204 -geometry +4+4 -tile 6x -set label '' bogen.jpg || true
+          ls -la
+      - name: Ergebnis ablegen
+        run: |
+          mkdir /tmp/aus && cp /tmp/fotos/liste.txt /tmp/fotos/bogen*.jpg /tmp/aus/
+          cd /tmp/aus && git init -q -b test-fotos && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Fototest"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-fotos
