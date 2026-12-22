@@ -22,7 +22,7 @@ import java.util.Random;
 final class Zeichner {
   static final float OBEN = 68, STREIFEN = 32, UNTEN = 60;
   static final int INK = Color.WHITE, SOFT = 0xDBFFFFFF;
-  static final Typeface LEICHT = Typeface.create("sans-serif-light", Typeface.NORMAL), NORMAL = Typeface.create("sans-serif", Typeface.NORMAL), FETT = Typeface.create("sans-serif", 600, false);
+  static final Typeface LEICHT = Typeface.create("sans-serif-light", Typeface.NORMAL), NORMAL = Typeface.create("sans-serif", Typeface.NORMAL), FETT = Typeface.create(Typeface.create("sans-serif", Typeface.NORMAL), 600, false);
 
   final Wetter w;
   final float W, H, dichte;
