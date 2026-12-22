@@ -1,0 +1,48 @@
+name: App bauen und testen
+on:
+  push:
+    branches: [android-app]
+    paths: ['app/**', '.github/workflows/app.yml']
+permissions:
+  contents: write
+concurrency: {group: app, cancel-in-progress: true}
+jobs:
+  bau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: App bauen
+        run: |
+          mkdir -p /tmp/aus; set -o pipefail
+          VCODE=${{ github.run_number }} VNAME="1.${{ github.run_number }}" app/bauen.sh /tmp/aus/unsigniert.apk 2>&1 | tee /tmp/aus/bau.txt
+      - name: Testbau
+        run: |
+          cp -r app /tmp/t && cd /tmp/t
+          curl -sfLo assets/muenchen.jpg -A "WetterLengenfeldTest/1.0 (https://github.com/${{ github.repository }})" "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Stadtbild_M%C3%BCnchen.jpg/1280px-Stadtbild_M%C3%BCnchen.jpg"
+          sed -i 's#</application>#<activity android:name=".Probe" android:exported="true"/></application>#; s#<application #<application android:debuggable="true" #' AndroidManifest.xml
+          ./bauen.sh /tmp/probe0.apk probe
+          BT=$(ls -d $ANDROID_HOME/build-tools/3[5-9]* | sort -V | tail -1)
+          keytool -genkeypair -keystore /tmp/t.jks -storepass android -keypass android -alias a -keyalg RSA -dname CN=Test -validity 100
+          $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/probe.apk /tmp/probe0.apk
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash app/probe/emulator.sh
+      - name: Ergebnis ablegen
+        if: always()
+        run: |
+          cd /tmp/aus && git init -q -b test-app && git add -A . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Bau ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-app

@@ -1,0 +1,50 @@
+package de.lengenfeld.wetter;
+
+import android.app.Activity;
+import android.graphics.*;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.io.*;
+import org.json.*;
+
+/** Nur im Testbau: malt erfundene Wetterlagen in verschiedenen Größen als Bilder. */
+public final class Probe extends Activity {
+  static JSONObject wetter(long now, int code, double temp, double prec, int tagcode, double wind) throws Exception {
+    long s = now / 1000, H = 3600, D = 86400; java.time.ZoneId z = java.time.ZoneId.of("Europe/Berlin");
+    long d0 = java.time.Instant.ofEpochSecond(s).atZone(z).toLocalDate().atStartOfDay(z).toEpochSecond();
+    JSONObject cur = new JSONObject().put("temperature_2m", temp).put("apparent_temperature", temp - 3).put("weather_code", code).put("is_day", 1).put("wind_speed_10m", wind).put("wind_direction_10m", 240).put("wind_gusts_10m", wind * 2).put("precipitation", prec);
+    JSONObject h = new JSONObject(), d = new JSONObject(), m = new JSONObject();
+    for (int i = -48; i < 30; i++) { long t = s / H * H + i * H; h.accumulate("time", t).accumulate("temperature_2m", temp + 2 * Math.sin(i / 4.0)).accumulate("precipitation_probability", prec > 0 ? 80 : 5).accumulate("weather_code", code).accumulate("precipitation", prec).accumulate("snow_depth", temp < 0 ? 0.05 : 0).accumulate("wind_gusts_10m", wind * 2); }
+    int[] c = {3, 2, 61, 1, 2, 3, 80, tagcode, 2, 61, 0, 71, 95, 45};
+    java.time.LocalDate basis = java.time.Instant.ofEpochSecond(s).atZone(z).toLocalDate(); int doy = basis.getDayOfYear(); double dl = (12 + 4.1 * Math.sin(2 * Math.PI * (doy - 80) / 365)) * 3600;
+    for (int i = -7; i < 7; i++) { long t = basis.plusDays(i).atStartOfDay(z).toEpochSecond(); long mitte = java.time.LocalDate.ofEpochDay(basis.toEpochDay() + i).toEpochDay() * D + 11 * H + 1000; d.accumulate("time", t).accumulate("weather_code", c[i + 7]).accumulate("temperature_2m_max", temp + 3 + i % 3).accumulate("temperature_2m_min", temp - 5 + i % 2).accumulate("precipitation_probability_max", 40).accumulate("precipitation_sum", prec).accumulate("snowfall_sum", 0).accumulate("wind_gusts_10m_max", 30).accumulate("sunrise", (long) (mitte - dl / 2)).accumulate("sunset", (long) (mitte + dl / 2)).accumulate("daylight_duration", dl + i * 90).accumulate("uv_index_max", 3); }
+    for (int i = 0; i < 9; i++) m.accumulate("time", s / 900 * 900 + i * 900).accumulate("precipitation", prec / 4);
+    return new JSONObject().put("timezone", "Europe/Berlin").put("current", cur).put("hourly", h).put("daily", d).put("minutely_15", m);
+  }
+  @Override protected void onCreate(Bundle b) {
+    super.onCreate(b); FrameLayout f = new FrameLayout(this); setContentView(f);
+    Object[][] l = {
+      {"01_daheim_heute", "2026-12-22T14:00:00Z", 2, 4.0, 0.0, 374f, 204f, true}, {"02_schnee", "2027-01-15T11:00:00Z", 73, -4.0, 0.8, 374f, 204f, true}, {"03_regen", "2027-10-10T11:00:00Z", 63, 11.0, 2.0, 374f, 204f, true},
+      {"04_nacht", "2027-07-16T21:30:00Z", 0, 17.0, 0.0, 374f, 204f, true}, {"05_ort", "2027-07-16T10:00:00Z", 1, 27.0, 0.0, 374f, 204f, false}, {"06_gewitter", "2027-07-16T15:00:00Z", 95, 31.0, 4.0, 374f, 204f, false},
+      {"07_gross", "2027-05-04T17:40:00Z", 2, 14.0, 0.0, 374f, 419f, true}, {"08_klein", "2027-05-04T09:00:00Z", 45, 9.0, 0.0, 179f, 204f, true}, {"09_flach", "2026-12-22T14:00:00Z", 3, 1.0, 0.0, 374f, 100f, false}, {"10_schmal", "2027-04-04T14:00:00Z", 61, 0.5, 1.0, 270f, 180f, true}};
+    Daten d = new Daten(this);
+    try {
+      for (Object[] x : l) {
+        long now = java.time.Instant.parse((String) x[1]).toEpochMilli(); Ort o = new Ort(); boolean heim = (Boolean) x[7];
+        if (!heim) { o.daheim = false; o.name = x[0].equals("09_flach") ? "Rothenburg o.d. Tauber" : "München"; o.lat = 48.13; o.lon = 11.57; }
+        JSONObject dwd = x[0].equals("06_gewitter") ? new JSONObject("{\"alerts\":[{\"status\":\"actual\",\"event_de\":\"SCHWERES GEWITTER mit HEFTIGEM STARKREGEN\",\"severity\":\"severe\",\"onset\":\"2027-07-16T13:00:00+00:00\",\"expires\":\"2027-07-16T19:00:00+00:00\"}]}") : null;
+        Wetter w = new Wetter(o, wetter(now, (Integer) x[2], (Double) x[3], (Double) x[4], (Integer) x[2], 18), null, dwd, now).um(now);
+        Bitmap foto = heim ? BitmapFactory.decodeStream(getAssets().open(w.dorffoto() + ".jpg")) : x[0].equals("09_flach") ? null : BitmapFactory.decodeStream(getAssets().open("muenchen.jpg"));
+        float px = getResources().getDisplayMetrics().density, bw = (Float) x[5], h = (Float) x[6];
+        View v = Widget.baue(this, d, w, foto, bw, h, 0).apply(this, f);
+        v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(bw * px), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Math.round(h * px), View.MeasureSpec.EXACTLY)); v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
+        Bitmap aus = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888); v.draw(new Canvas(aus));
+        try (OutputStream s = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + ".png"))) { aus.compress(Bitmap.CompressFormat.PNG, 100, s); }
+        int k = 0; for (Bitmap s : new Zeichner(w, bw, h, px, 1, 1, .5).seiten()) try (OutputStream a = new FileOutputStream(new File(getExternalFilesDir(null), x[0] + "_seite" + k++ + ".png"))) { Bitmap g = Bitmap.createBitmap(s.getWidth(), s.getHeight(), Bitmap.Config.ARGB_8888); Canvas c = new Canvas(g); c.drawColor(0xFF16202B); c.drawBitmap(s, 0, 0, null); g.compress(Bitmap.CompressFormat.PNG, 100, a); }
+      }
+      Log.i("Probe", "FERTIG");
+    } catch (Throwable e) { Log.e("Probe", "FEHLER", e); }
+  }
+}
