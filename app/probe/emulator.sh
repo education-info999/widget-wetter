@@ -24,10 +24,16 @@ for m in re.finditer(r'<node [^>]*>',s):
 PY
 }
 adb shell input tap 540 1365; sleep 5; adb exec-out screencap -p > $A/anheften.png
-tipp "add to home|add automatically|^add$"; sleep 2; adb shell input tap 800 2230; sleep 4; adb exec-out screencap -p > $A/anheften2.png
+tipp "add to home|add automatically|^add$"; sleep 5; adb exec-out screencap -p > $A/anheften2.png
 adb shell input keyevent HOME; sleep 6; adb exec-out screencap -p > $A/start1.png; sleep 11; adb exec-out screencap -p > $A/start2.png
-ort app2_koeln 6.957 50.938; adb shell input keyevent HOME; sleep 3; adb exec-out screencap -p > $A/start3.png
-ort app3_weissenburg 10.971 49.030; adb shell input keyevent HOME; sleep 3; adb exec-out screencap -p > $A/start4.png
+# Ortswechsel nur im Hintergrund: App beendet, nur der regelmäßige Auftrag läuft
+hinten() { adb shell am kill $P; for i in $(seq 5); do adb emu geo fix $2 $3; sleep 1; done; adb shell cmd jobscheduler run -f $P 1; for i in $(seq 9); do adb emu geo fix $2 $3; sleep 4; done; adb exec-out screencap -p > $A/$1.png; }
+adb shell input keyevent HOME
+hinten hinten1_koeln 6.957 50.938
+hinten hinten2_weissenburg 10.971 49.030
+hinten hinten3_dollnstein 11.074 48.873
+hinten hinten4_prag 14.421 50.087
+adb shell input tap 940 600; sleep 12; adb exec-out screencap -p > $A/tipp_neu.png
 adb shell dumpsys jobscheduler $P | grep -E "JOB #|Period|READY|satisfied" | head -20 > $A/jobs.txt
 adb shell dumpsys appwidget | grep -A6 -i lengenfeld | head -40 > $A/appwidget.txt
 adb shell dumpsys jobscheduler | grep -B2 -A40 -i "lengenfeld" | head -150 >> $A/jobs.txt
