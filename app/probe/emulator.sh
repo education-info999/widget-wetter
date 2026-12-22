@@ -6,7 +6,7 @@ adb wait-for-device; adb shell settings put global window_animation_scale 0
 adb install -g -r /tmp/probe.apk
 adb logcat -c
 adb shell am start -W -n $P/.Probe; for i in $(seq 40); do adb logcat -d -s Probe | grep -q -E "FERTIG|FEHLER" && break; sleep 2; done
-adb pull /sdcard/Android/data/$P/files $A/probe
+adb logcat -d -s Probe > $A/probe.txt; adb pull /sdcard/Android/data/$P/files $A/probe
 adb shell cmd location set-location-enabled true
 ort() { for i in 1 2 3 4 5 6; do adb emu geo fix $2 $3; sleep 1; done; adb shell am force-stop $P; adb shell am start -n $P/.App; for i in $(seq 8); do adb emu geo fix $2 $3; sleep 4; done; sleep 12; adb exec-out screencap -p > $A/$1.png; }
 ort app1_muenchen 11.575 48.137
@@ -34,8 +34,8 @@ for i in 0 1 2 3 4 5 6; do adb exec-out screencap -p > $A/tipp$i.png; adb shell 
 # dasselbe, wenn die App beendet ist
 adb shell am kill $P; sleep 1; adb exec-out screencap -p > $A/tot0.png; adb shell input tap 540 760; sleep 4; adb exec-out screencap -p > $A/tot1.png
 for i in 0 1 2; do adb shell run-as $P true; adb shell input tap 540 760; sleep 1; adb exec-out screencap -p > $A/schnell$i.png; done
-adb shell am start -n $P/.App; sleep 6; adb shell input tap 550 768; sleep 3; adb shell input tap 540 1403; sleep 2; adb exec-out screencap -p > $A/einst1.png
-adb shell input tap 540 1403; sleep 2; adb shell input tap 540 1728; sleep 2; adb exec-out screencap -p > $A/einst2.png; adb shell input tap 540 1728; sleep 2; adb shell input tap 540 1891; sleep 2; adb shell input swipe 540 2000 540 1000; sleep 2; adb exec-out screencap -p > $A/einst3.png
+adb shell am start -n $P/.App; sleep 8; adb shell input tap 550 768; sleep 3; n=1
+for y in 1445 1608 1771 1934 2097 2260; do adb shell input tap 540 $y; sleep 2; adb shell input swipe 540 1900 540 1300 600; sleep 1; adb exec-out screencap -p > $A/auf$n.png; n=$((n+1)); adb shell input swipe 540 1300 540 2300 200; adb shell input swipe 540 1300 540 2300 200; sleep 1; adb shell input tap 540 $y; sleep 1; done
 # zweiter Weg fürs Tippen
 adb shell am force-stop $P; adb shell am broadcast -a x >/dev/null; adb shell run-as $P sed -i 's#</map>#<boolean name="tippweg" value="true" /></map>#' shared_prefs/w.xml; adb shell am start -n $P/.App; sleep 12; adb exec-out screencap -p > $A/einst4.png; adb shell input keyevent HOME; sleep 4
 for i in 0 1 2 3; do adb exec-out screencap -p > $A/weg$i.png; adb shell input tap 540 760; sleep 3; done

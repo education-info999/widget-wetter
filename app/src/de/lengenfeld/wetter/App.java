@@ -41,7 +41,7 @@ public final class App extends Activity {
   private FrameLayout vorschau;
   private LinearLayout regler;
   private ScrollView rolle;
-  private Button ortKnopf, fotoKnopf, neuKnopf;
+  private Button ortKnopf, fotoKnopf, neuKnopf, platzKnopf;
   private int beispiel, offen = -1;
   private final AtomicInteger stand = new AtomicInteger();
   private final ExecutorService maler = Executors.newSingleThreadExecutor();
@@ -58,7 +58,7 @@ public final class App extends Activity {
     ortKnopf = knopf(l, "", true, v -> erlaube());
     neuKnopf = knopf(l, "Jetzt aktualisieren", false, v -> lade(true));
     fotoKnopf = knopf(l, "Anderes Ortsfoto", false, v -> naechstesFoto());
-    if (AppWidgetManager.getInstance(this).getAppWidgetIds(new ComponentName(this, Widget.class)).length == 0) knopf(l, "Widget zum Startbildschirm hinzufügen", false, v -> AppWidgetManager.getInstance(this).requestPinAppWidget(new ComponentName(this, Widget.class), null, null));
+    platzKnopf = knopf(l, "Widget zum Startbildschirm hinzufügen", false, v -> AppWidgetManager.getInstance(this).requestPinAppWidget(new ComponentName(this, Widget.class), null, null));
     regler = new LinearLayout(this); regler.setOrientation(LinearLayout.VERTICAL); l.addView(regler); einstellungen();
     TextView h = text("Im Landkreis Weißenburg-Gunzenhausen wird dein Standort nur hier auf dem Handy geprüft. Außerhalb gehen die auf rund 100 m gerundeten Koordinaten an Open-Meteo, Bright Sky, BigDataCloud und Wikipedia. Kommen Updates zu selten: App-Info > Akku > „Nicht eingeschränkt“.", 12, 0xB3FFFFFF, false); h.setPadding(0, i(16), 0, 0); l.addView(h);
   }
@@ -191,6 +191,7 @@ public final class App extends Activity {
   private void zeige() {
     status.setText(d.status());
     ortKnopf.setVisibility(d.darfImmer() || !d.folgen() ? View.GONE : View.VISIBLE); ortKnopf.setText(d.darfOrt() ? "Standort auf „Immer zulassen“ stellen" : "Standort erlauben");
+    platzKnopf.setVisibility(AppWidgetManager.getInstance(this).getAppWidgetIds(new ComponentName(this, Widget.class)).length == 0 ? View.VISIBLE : View.GONE);
     fotoKnopf.setEnabled(true); fotoKnopf.setVisibility(!d.ort().daheim && d.fotoAnzahl() > 1 ? View.VISIBLE : View.GONE);
     male();
   }
