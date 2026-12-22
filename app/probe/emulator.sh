@@ -28,12 +28,12 @@ tipp "add to home|add automatically|^add$"; sleep 5; adb exec-out screencap -p >
 adb shell input keyevent HOME; sleep 6; adb exec-out screencap -p > $A/start1.png; sleep 11; adb exec-out screencap -p > $A/start2.png
 # Ortswechsel nur im Hintergrund: App beendet, nur der regelmäßige Auftrag läuft
 hinten() { adb shell am kill $P; for i in $(seq 5); do adb emu geo fix $2 $3; sleep 1; done; adb shell cmd jobscheduler run -f $P 1; for i in $(seq 17); do adb emu geo fix $2 $3; sleep 4; done; adb exec-out screencap -p > $A/$1.png; adb shell dumpsys location | grep -E "last location|last coarse" >> $A/orte.txt; adb shell run-as $P cat shared_prefs/w.xml | grep -o -E "name=.(ort|fotokey|fotovon|lage).>[^<]*" >> $A/orte.txt; }
-adb shell settings put global location_background_throttle_interval_ms 1000; adb shell settings get global location_background_throttle_interval_ms
-hinten hinten1_koeln 6.957 50.938
-hinten hinten2_weissenburg 10.971 49.030
-hinten hinten3_dollnstein 11.074 48.873
-hinten hinten4_prag 14.421 50.087
-adb shell input tap 940 600; sleep 12; adb exec-out screencap -p > $A/tipp_neu.png
+# Tippen auf die untere Leiste: jede Aufnahme muss eine Seite weiter sein
+adb logcat -c
+for i in 0 1 2 3 4 5 6; do adb exec-out screencap -p > $A/tipp$i.png; adb shell input tap 540 760; sleep 2; done
+# dasselbe, wenn die App beendet ist
+adb shell am kill $P; sleep 1; adb exec-out screencap -p > $A/tot0.png; adb shell input tap 540 760; sleep 4; adb exec-out screencap -p > $A/tot1.png
+adb logcat -d | grep -i -E "WEITER|BroadcastQueue|AppWidget|lengenfeld" | tail -80 > $A/tipplog.txt
 adb shell dumpsys jobscheduler $P | grep -E "JOB #|Period|READY|satisfied" | head -20 > $A/jobs.txt
 adb shell dumpsys appwidget | grep -A6 -i lengenfeld | head -40 > $A/appwidget.txt
 adb shell dumpsys jobscheduler | grep -B2 -A40 -i "lengenfeld" | head -150 >> $A/jobs.txt
