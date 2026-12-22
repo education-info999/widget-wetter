@@ -16,7 +16,7 @@ def pkt(s): x,y=s[6:-1].split();return float(y),float(x)
 def km(a,b): return math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*math.cos(math.radians(a[0])))
 orte=[];AL={}
 for l in open('orte/nach.txt',encoding='utf8'):
-    n,t,pos,q=l.rstrip('\n').split('|');o=dict(nr=int(n),name=re.sub(r' \(.*','',t),titel=t,id='',fragen=[] if q.startswith('Q') else q.split(';'));orte.append(o)
+    n,t,pos,q=l.rstrip('\n').split('|',3);o=dict(nr=int(n),name=re.sub(r' \(.*','',t),titel=t,id='',fragen=[] if q.startswith('Q') else q.split(';'));orte.append(o)
     if pos:o['pos']=tuple(map(float,pos.split(',')))
 for i in range(0,len(orte),40):
     r=hole('https://de.wikipedia.org/w/api.php',{'action':'query','format':'json','redirects':1,'prop':'coordinates|pageprops|pageimages','piprop':'name','pilimit':50,'colimit':'max','ppprop':'wikibase_item','titles':'|'.join(o['titel'] for o in orte[i:i+40])}).json()['query']
