@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/rund" android:clipToOutline="true">
+  <ImageView android:id="@+id/bild" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
+  <FrameLayout android:id="@+id/zone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="66dp" android:paddingBottom="56dp">
+    <ViewFlipper android:id="@+id/schnee_fern" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:autoStart="true" android:flipInterval="14000" android:inAnimation="@anim/schnee_fern_rein" android:outAnimation="@anim/schnee_fern_raus">
+      <ImageView android:id="@+id/schnee_fern_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+      <ImageView android:id="@+id/schnee_fern_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    </ViewFlipper>
+    <ViewFlipper android:id="@+id/schnee_nah" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:autoStart="true" android:flipInterval="9000" android:inAnimation="@anim/schnee_nah_rein" android:outAnimation="@anim/schnee_nah_raus">
+      <ImageView android:id="@+id/schnee_nah_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+      <ImageView android:id="@+id/schnee_nah_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    </ViewFlipper>
+    <ViewFlipper android:id="@+id/regen_fern" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:autoStart="true" android:flipInterval="1100" android:inAnimation="@anim/regen_fern_rein" android:outAnimation="@anim/regen_fern_raus">
+      <ImageView android:id="@+id/regen_fern_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+      <ImageView android:id="@+id/regen_fern_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    </ViewFlipper>
+    <ViewFlipper android:id="@+id/regen_nah" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:autoStart="true" android:flipInterval="700" android:inAnimation="@anim/regen_nah_rein" android:outAnimation="@anim/regen_nah_raus">
+      <ImageView android:id="@+id/regen_nah_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+      <ImageView android:id="@+id/regen_nah_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    </ViewFlipper>
+  </FrameLayout>
+  <LinearLayout android:id="@+id/ortzeile" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <TextView android:id="@+id/ort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:textColor="#DBFFFFFF" android:includeFontPadding="false" android:textSize="12dp"/>
+    <TextClock android:id="@+id/uhr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:textColor="#DBFFFFFF" android:includeFontPadding="false" android:textSize="12dp" android:format24Hour="' · 'HH:mm" android:format12Hour="' · 'HH:mm"/>
+  </LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal">
+    <FrameLayout android:id="@+id/tipp_temp" android:layout_width="72dp" android:layout_height="match_parent" android:contentDescription="Regenradar öffnen"/>
+    <FrameLayout android:id="@+id/tipp_app" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:contentDescription="App öffnen"/>
+    <FrameLayout android:id="@+id/tipp_neu" android:layout_width="48dp" android:layout_height="match_parent" android:contentDescription="Aktualisieren"/>
+  </LinearLayout>
+  <ViewFlipper android:id="@+id/seiten" android:layout_width="match_parent" android:layout_height="52dp" android:layout_gravity="bottom" android:autoStart="true" android:flipInterval="10000" android:inAnimation="@anim/rein" android:outAnimation="@anim/raus">
+    <ImageView android:id="@+id/seite0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone"/>
+    <ImageView android:id="@+id/seite1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone"/>
+    <ImageView android:id="@+id/seite2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone"/>
+    <ImageView android:id="@+id/seite3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone"/>
+    <ImageView android:id="@+id/seite4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone"/>
+  </ViewFlipper>
+</FrameLayout>

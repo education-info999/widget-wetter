@@ -5,5 +5,5 @@ public class FotoTest{public static void main(String[] a)throws Exception{
  Path d=Paths.get(a[0]);Files.createDirectories(d);StringBuilder b=new StringBuilder();int n=0;
  for(String s:o){String[] t=s.split(",");long z=System.currentTimeMillis();Ort x=Ort.suche(Double.parseDouble(t[1]),Double.parseDouble(t[2]));List<Foto> f=Foto.suche(x);
   b.append(String.format("%02d %s -> %s %s (%d ms)%n",n,t[0],x.name,x.ids,System.currentTimeMillis()-z));
-  int k=0;for(Foto g:f){b.append(String.format("   %.0f %s%n",g.punkte,g.titel));if(k<3)try{Files.write(d.resolve(String.format("%02d_%d.jpg",n,k)),Netz.hole(g.url,8000000));}catch(Exception e){b.append("   !! "+e+"\n");}k++;}n++;}
+  int k=0;for(Foto g:f){b.append(String.format("   %.0f %s%n",g.punkte,g.titel));if(k<4)try{Files.write(d.resolve(String.format("%02d_%d.jpg",n,k)),Netz.hole(g.url,8000000));}catch(Exception e){b.append("   !! "+e+"\n");}k++;}n++;}
  Files.write(d.resolve("liste.txt"),b.toString().getBytes("UTF-8"));System.out.println(b);}}

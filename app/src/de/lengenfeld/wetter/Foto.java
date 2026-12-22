@@ -18,7 +18,7 @@ final class Foto {
   double punkte;
 
   private static final int U = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
-  private static final Pattern NIE = Pattern.compile("wappen|\\bcoats?\\b|\\bcoa\\b|karte|\\bmaps?\\b|\\blogo|\\bflag|fahne|\\bplan\\b|stadtplan|\\blage\\b|montage|collage|gemälde|painting|zeichnung|drawing|\\bfenster|\\bstich\\b|kupferstich|engraving|merian|urkunde|siegel|portr[aä]t|\\bgrab\\b|friedhof|cemetery|innenraum|innenansicht|interior|inside|\\bhall\\b|altar|orgel|\\btafel\\b|bautafel|modell|\\bmodel\\b|orthofoto|satellit|satellite|radar|nasa|landsat|sentinel|\\biss\\b|airport|flughafen|airline|boeing|airbus|bahnhof|station|u-bahn|\\btrain|baustelle|construction|schild|\\bsign\\b|museum|ausstellung|autobahn|industriegebiet|gewerbegebiet|klinik|hospital|stadion|arena|kraftwerk|\\bzoo\\b|deponie|ruine nach|zerst|destroyed|\\b1[5-9]\\d\\d\\b|postcard|postkarte|ansichtskarte|schwarzwei|black and white|stereo|briefmarke|nacht|night|nebel|fog|360|equirect|little planet|fisheye", U);
+  private static final Pattern NIE = Pattern.compile("wappen|\\bcoats?\\b|\\bcoa\\b|karte|\\bmaps?\\b|\\blogo|\\bflag|fahne|\\bplan\\b|stadtplan|\\blage\\b|montage|collage|gemälde|painting|zeichnung|drawing|\\bfenster|\\bstich\\b|kupferstich|engraving|merian|urkunde|siegel|portr[aä]t|\\bgrab\\b|friedhof|cemetery|innenraum|innenansicht|interior|inside|\\bhall\\b|altar|orgel|\\btafel\\b|bautafel|modell|\\bmodel\\b|orthofoto|satellit|satellite|radar|nasa|landsat|sentinel|\\biss\\d*\\b|earth\\b|gefängnis|prison|\\bjva\\b|justiz|airfield|flugplatz|segelflug|retirement|altenheim|güterverkehr|\\bgvz\\b|\\bzob\\b|gründerzentrum|gymnasium|schule|school|universit|parkplatz|parking|empty lot|kreisverkehr|sitzungssaal|fabrik|factory|screenshot|poly haven|sonnenuntergang|sunset|evening|abends|dusk|by night|night|regnerisch|calçada|and trees|hotel|stadium|estadio|treffen|parteitag|konzert|festival|zerstör|mahnmal|gedenk|airport|flughafen|airline|boeing|airbus|bahnhof|station|u-bahn|\\btrain|baustelle|construction|schild|\\bsign\\b|museum|ausstellung|autobahn|industriegebiet|gewerbegebiet|klinik|hospital|stadion|arena|kraftwerk|\\bzoo\\b|deponie|ruine nach|zerst|destroyed|\\b1[5-9]\\d\\d\\b|postcard|postkarte|ansichtskarte|schwarzwei|black and white|stereo|briefmarke|nacht|night|nebel|fog|360|equirect|little planet|fisheye", U);
   private static final Pattern LUFT = Pattern.compile("luftbild|luftaufnahme|aerial|from above|von oben|drohne|drone|aus der luft|vogelperspektive", U);
   private static final Pattern WEIT = Pattern.compile("panoram|skyline|stadtansicht|ortsansicht|cityscape|stadtbild|blick (auf|über|vom|von)|view (of|over|from)|gesamtansicht|dächer|rooftops", U);
   private static final Pattern WAHR = Pattern.compile("altstadt|old town|dom\\b|cathedral|münster|frauenkirche|burg\\b|castle|schloss|residenz|kloster|abbey|festung|fortress|marktplatz|rathaus|town hall|skyline|innenstadt|zentrum|city cent", U);
@@ -31,17 +31,16 @@ final class Foto {
     // 1. Bilder, die Wikidata dem Ort zuordnet: P8592 Luftbild, P18 Ortsbild; P373 nennt die Kategorie auf Commons
     String kategorie = "";
     for (String id : o.ids) {
+      try { if (kategorie.isEmpty()) { kategorie = eigenschaft(id, "P373").replaceAll("[\"|]", ""); if (!kategorie.isEmpty()) name += "|" + kategorie; } } catch (Exception e) { /* ohne */ }
       try {
         String w = eigenschaft(id, "P8592") + "\n" + eigenschaft(id, "P18");
         List<String> namen = new ArrayList<>();
         Matcher m = Pattern.compile("[^\\n]+?\\.(?:jpe?g|png)(?=, |\\n|$)", U).matcher(w);
         while (m.find()) namen.add(m.group().replaceFirst("^, ", ""));
-        boolean luft = false;
         for (String n : namen) if (gut(n)) {
           // Bilder aus Wikidata sind von Hand ausgewählt: Vorsprung
           for (Foto f : titel(Collections.singletonList(n), 34, name, gesehen)) alle.add(f);
         }
-        if (kategorie.isEmpty()) kategorie = eigenschaft(id, "P373").replaceAll("[\"|]", "");
       } catch (Exception e) { /* nächster Weg */ }
     }
     // 2. Kategorien wie "Aerial photographs of Munich", "Panoramics in Munich"
@@ -52,8 +51,8 @@ final class Foto {
     }
     // 3. Bilder, die laut Beschriftung den Ort zeigen, und Treffer im Dateinamen
     if (!o.ids.isEmpty()) such(alle, "haswbstatement:P180=" + o.ids.get(0), 6, name, gesehen);
-    if (!name.isEmpty() && !name.equals("Unterwegs")) {
-      String n = name.replace("\"", "");
+    if (!name.isEmpty() && !name.startsWith("Unterwegs")) {
+      String n = name.split("\\|")[0].replace("\"", "");
       such(alle, "intitle:\"" + n + "\" (Luftbild OR Panorama OR Skyline OR aerial OR Altstadt OR Stadtansicht OR Ortsansicht)", 4, name, gesehen);
     }
     // 4. sonst eine Sehenswürdigkeit in der Nähe
@@ -126,7 +125,11 @@ final class Foto {
       if (luft) z += 26;
       if (weit) z += 18;
       if (WAHR.matcher(t).find()) z += 14;
-      if (t.toLowerCase(Locale.ROOT).contains(ort.toLowerCase(Locale.ROOT))) z += 8;
+      // Luftbilder einzelner Bauten am Stadtrand tragen den Stadtnamen meist nicht im Titel
+      boolean genannt = false;
+      for (String n : ort.split("\\|")) if (n.length() > 2 && schlicht(t).contains(schlicht(n))) genannt = true;
+      z += genannt ? 8 : luft ? -22 : -6;
+      if (Pattern.compile("stra(ß|ss)e|street|\\bweg\\b|\\bpark\\b|garten|siedlung|bezirk|bei ", U).matcher(t).find()) z -= 9;
       if (guete.contains("featured")) z += 16;
       else if (guete.contains("quality")) z += 10;
       else if (guete.contains("valued")) z += 6;
@@ -140,6 +143,7 @@ final class Foto {
     }
   }
 
+  private static String schlicht(String s) { return java.text.Normalizer.normalize(s.toLowerCase(Locale.ROOT).replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss"), java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("(ae|oe|ue)", "$1"); }
   private static String wert(JSONObject e, String k) { JSONObject x = e == null ? null : e.optJSONObject(k); return x == null ? "" : x.optString("value", ""); }
 
   static String adresse(String u) {

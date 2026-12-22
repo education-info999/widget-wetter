@@ -55,13 +55,15 @@ final class Ort {
       if (adm == null) adm = new JSONArray();
       String city = a.optString("city", "");
       JSONObject stadt = null, teil = null;
+      List<JSONObject> staedte = new ArrayList<>();
       for (int i = 0; i < adm.length(); i++) {
         JSONObject x = adm.optJSONObject(i);
         if (x == null) continue;
         if ("Landkreis Weißenburg-Gunzenhausen".equals(x.optString("name"))) return heim();
-        if (x.optInt("adminLevel", -1) >= 6 && x.optString("name").equals(city)) stadt = x;
+        if (x.optInt("adminLevel", -1) >= 4 && x.optString("name").equals(city)) { stadt = x; staedte.add(0, x); }
       }
-      if (stadt != null) for (int i = 0; i < adm.length(); i++) {
+      // kreisfreie Städte (Ebene 4 bis 6) immer als Ganzes, sonst darf es der Ortsteil sein
+      if (stadt != null && staedte.get(staedte.size() - 1).optInt("adminLevel") > 6) for (int i = 0; i < adm.length(); i++) {
         JSONObject x = adm.optJSONObject(i);
         if (x != null && x.optInt("adminLevel", -1) > Math.max(8, stadt.optInt("adminLevel")) && !x.optString("description").toLowerCase().matches(".*(stadt(teil|bezirk|viertel)|quartier|distrikt|bezirk).*")) teil = x;
       }
@@ -70,7 +72,8 @@ final class Ort {
       if (name.isEmpty() || kurz(name).length() > 28) name = Netz.text(a.optString("principalSubdivision"), 28);
       if (!name.isEmpty()) o.name = kurz(name);
       o.stadt = Netz.text(city, 60);
-      for (JSONObject x : new JSONObject[] {teil, stadt}) if (x != null && x.optString("wikidataId").matches("Q\\d{1,12}")) o.ids.add(x.optString("wikidataId"));
+      if (teil != null) staedte.add(0, teil);
+      for (JSONObject x : staedte) if (o.ids.size() < 3 && x.optString("wikidataId").matches("Q\\d{1,12}")) o.ids.add(x.optString("wikidataId"));
       o.bayern = "DE-BY".equals(a.optString("principalSubdivisionCode"));
       o.offen = false;
     } catch (Exception e) { /* ohne Ortsnamen weiter, beim nächsten Mal neu */ }

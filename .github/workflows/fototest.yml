@@ -17,7 +17,7 @@ jobs:
           mkdir -p /tmp/k && javac -encoding UTF-8 -cp /tmp/json.jar -d /tmp/k app/src/de/lengenfeld/wetter/{Netz,Ort,Foto}.java app/test/FotoTest.java
           java -Dfile.encoding=UTF-8 -cp /tmp/json.jar:/tmp/k de.lengenfeld.wetter.FotoTest /tmp/fotos
           sudo apt-get install -y -qq imagemagick >/dev/null
-          cd /tmp/fotos && montage *.jpg -resize 374x204^ -gravity center -extent 374x204 -geometry +4+4 -tile 6x -set label '' bogen.jpg || true
+          cd /tmp/fotos && for r in 0 1 2 3; do montage -label '%f' ${r}[0-9]_*.jpg -resize 300x164^ -gravity center -extent 300x164 -geometry +3+3 -tile 4x -quality 80 bogen$r.jpg; done || true
           ls -la
       - name: Ergebnis ablegen
         run: |

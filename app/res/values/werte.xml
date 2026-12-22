@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Wetter Lengenfeld</string>
+  <string name="beschreibung">Wetter daheim in Lengenfeld, unterwegs am aktuellen Ort mit passendem Foto</string>
+  <style name="App" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:windowBackground">#FF0E141B</item>
+    <item name="android:statusBarColor">#FF0E141B</item>
+    <item name="android:navigationBarColor">#FF0E141B</item>
+    <item name="android:colorAccent">#FF5CC8FF</item>
+  </style>
+</resources>
