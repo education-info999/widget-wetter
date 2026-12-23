@@ -1,0 +1,103 @@
+12-22 23:55:54.410   524  2318 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:55:55.151   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:55:55.157   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +908ms
+12-22 23:55:55.242   524   824 I ImeTracker: de.lengenfeld.wetter:b505d904: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:55:55.242   524   824 I ImeTracker: de.lengenfeld.wetter:b505d904: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:55:55.259  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:55:55.321   524   577 I AppsFilter: interaction: PackageSetting{835d918 de.lengenfeld.wetter/10192} -> PackageSetting{a527e2d com.google.android.contacts/10154} BLOCKED
+12-22 23:55:59.628  5297  5940 I Probe   : AUF 16 368x223 4477 ms
+12-22 23:56:05.275   524   577 I AppsFilter: interaction: PackageSetting{835d918 de.lengenfeld.wetter/10192} -> PackageSetting{94890b4 com.google.android.contacts/10154} BLOCKED
+12-22 23:56:18.685   524  2150 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:56:19.623   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:56:19.624   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +993ms
+12-22 23:56:19.637   524  1659 I ImeTracker: de.lengenfeld.wetter:7740ccab: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:56:19.641   524  1659 I ImeTracker: de.lengenfeld.wetter:7740ccab: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:56:19.725  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:56:21.962  5297  6059 W ngenfeld.wetter: Long monitor contention with owner auffrischen (5750) at android.widget.RemoteViews de.lengenfeld.wetter.Widget.baue(android.content.Context, de.lengenfeld.wetter.Daten, de.lengenfeld.wetter.Wetter, android.graphics.Bitmap, float, float, int, boolean
+12-22 23:56:21.964  5297  5750 I Wetter  : Stand daheim, Standort ok, gut true, 47977 ms
+12-22 23:56:25.905  5297  6059 I Probe   : AUF 17 368x223 6363 ms
+12-22 23:56:25.990  5297  5751 I Wetter  : fused: Wert, 5 m, 76 s alt
+12-22 23:56:33.110  5297  5751 I Wetter  : Stand daheim, Standort ok, gut true, 11146 ms
+12-22 23:56:41.159   524   577 I AppsFilter: interaction: PackageSetting{835d918 de.lengenfeld.wetter/10192} -> PackageSetting{7dca327 com.google.android.contacts/10154} BLOCKED
+12-22 23:56:41.828   524   541 W system_server: Long monitor contention with owner AppWidgetServiceImpl (791) at android.content.pm.UserInfo com.android.server.pm.UserManagerService.getUserInfo(int)(UserManagerService.java:1711) waiters=0 in android.content.pm.UserInfo com.android.server.pm.UserMana
+12-22 23:56:42.249   524   577 I AppsFilter: interaction: PackageSetting{835d918 de.lengenfeld.wetter/10192} -> PackageSetting{8ba8beb com.google.android.contacts/10154} BLOCKED
+12-22 23:56:45.152  5297  5749 I Wetter  : fused: kein neuer Wert
+12-22 23:56:47.105   524  1215 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:56:48.405   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:56:48.408   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +1s602ms
+12-22 23:56:48.435   524  1659 I ImeTracker: de.lengenfeld.wetter:dd402039: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:56:48.436   524  1659 I ImeTracker: de.lengenfeld.wetter:dd402039: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:56:48.480  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:56:50.737  5297  6252 I Probe   : AUF 18 368x223 2853 ms
+12-22 23:56:52.217   524   577 I AppsFilter: interaction: PackageSetting{835d918 de.lengenfeld.wetter/10192} -> PackageSetting{c695b85 com.google.android.contacts/10154} BLOCKED
+12-22 23:56:57.300  5297  5749 I Wetter  : network: kein neuer Wert
+12-22 23:57:11.825   524  1826 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:57:12.640   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:57:12.655   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +833ms
+12-22 23:57:12.722   524  2018 I ImeTracker: de.lengenfeld.wetter:89eb257: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:57:12.722   524  2018 I ImeTracker: de.lengenfeld.wetter:89eb257: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:57:12.753  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:57:14.748  5297  6390 I Probe   : AUF 19 368x223 2106 ms
+12-22 23:57:16.128  5297  5749 I Wetter  : gps: Wert, 5 m, 0 s alt
+12-22 23:57:20.521  5297  5749 I Wetter  : Stand daheim, Standort ok, gut true, 47411 ms
+12-22 23:57:30.553   524   615 D ActivityManager: freezing 5297 de.lengenfeld.wetter
+12-22 23:57:36.829   524  1659 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:57:37.231   524   544 D ActivityManager: sync unfroze 5297 de.lengenfeld.wetter for 1
+12-22 23:57:38.241   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:57:38.242   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +1s461ms
+12-22 23:57:38.265   524   824 I ImeTracker: de.lengenfeld.wetter:548b522: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:57:38.265   524   824 I ImeTracker: de.lengenfeld.wetter:548b522: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:57:38.271  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:57:40.400  5297  6519 I Probe   : AUF 20 368x223 2596 ms
+12-22 23:57:45.310   524   577 I AppsFilter: interaction: PackageSetting{835d918 de.lengenfeld.wetter/10192} -> PackageSetting{1da48a5 com.google.android.contacts/10154} BLOCKED
+12-22 23:57:50.879   524   615 D ActivityManager: freezing 5297 de.lengenfeld.wetter
+12-22 23:57:55.491   524   577 I AppsFilter: interaction: PackageSetting{835d918 de.lengenfeld.wetter/10192} -> PackageSetting{501a88f com.google.android.contacts/10154} BLOCKED
+12-22 23:58:02.249   524  2150 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:58:02.508   524   544 D ActivityManager: sync unfroze 5297 de.lengenfeld.wetter for 1
+12-22 23:58:03.436   524   595 I ImeTracker: de.lengenfeld.wetter:d514a882: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:58:03.436   524   595 I ImeTracker: de.lengenfeld.wetter:d514a882: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:58:03.438  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:58:03.443   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:58:03.445   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +1s240ms
+12-22 23:58:06.170  5297  6646 I Probe   : AUF 21 368x223 3291 ms
+12-22 23:58:16.536   524   615 D ActivityManager: freezing 5297 de.lengenfeld.wetter
+12-22 23:58:26.880   524  1659 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:58:27.059   524   544 D ActivityManager: sync unfroze 5297 de.lengenfeld.wetter for 1
+12-22 23:58:28.035   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:58:28.039   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +1s173ms
+12-22 23:58:28.050   524  2530 I ImeTracker: de.lengenfeld.wetter:13460ce7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:58:28.051   524  2530 I ImeTracker: de.lengenfeld.wetter:13460ce7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:58:28.066  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:58:30.390  5297  6694 I Probe   : AUF 22 368x223 2823 ms
+12-22 23:58:40.971   524   615 D ActivityManager: freezing 5297 de.lengenfeld.wetter
+12-22 23:58:51.242   524   962 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:58:51.502   524   544 D ActivityManager: sync unfroze 5297 de.lengenfeld.wetter for 1
+12-22 23:58:51.990  3587  3587 I LauncherAppWidgetHostView: App widget created with id: 2
+12-22 23:58:51.990  3587  3587 I LauncherAppWidgetHostView: App widget with id: 2 loaded
+12-22 23:58:52.010  3587  3587 D b/267448330: provider: ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.Widget}, paddedSizes: [368.0x223.2381, 368.0x223.2381, 731.4286x126.47619, 731.4286x126.47619], getMinMaxSizes: Rect(368, 126 - 731, 223)
+12-22 23:58:52.042   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:58:52.074  3587  3587 D b/267448330: provider: ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.Widget}, paddedSizes: [368.0x223.2381, 368.0x223.2381, 731.4286x126.47619, 731.4286x126.47619], getMinMaxSizes: Rect(368, 126 - 731, 223)
+12-22 23:58:52.074   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +864ms
+12-22 23:58:52.088   524  2018 I ImeTracker: de.lengenfeld.wetter:2d1033ec: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:58:52.089   524  2018 I ImeTracker: de.lengenfeld.wetter:2d1033ec: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:58:52.090  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:58:54.881  5297  6826 I Probe   : AUF 17 368x223 3002 ms
+12-22 23:59:05.477   524   615 D ActivityManager: freezing 5297 de.lengenfeld.wetter
+12-22 23:59:22.312   524   538 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:59:22.683   524   544 D ActivityManager: sync unfroze 5297 de.lengenfeld.wetter for 1
+12-22 23:59:23.406   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:59:23.442   524  2529 I ImeTracker: de.lengenfeld.wetter:3e18c915: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:59:23.443   524  2529 I ImeTracker: de.lengenfeld.wetter:3e18c915: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:59:23.593   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +1s143ms
+12-22 23:59:23.630  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:59:27.197  5297  6917 I Probe   : AUF 16 368x223 4332 ms
+12-22 23:59:37.563   524   615 D ActivityManager: freezing 5297 de.lengenfeld.wetter
+12-22 23:59:52.097   524  2529 I ActivityTaskManager: START u0 {flg=0x18000000 cmp=de.lengenfeld.wetter/.Probe (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 23:59:52.348   524   544 D ActivityManager: sync unfroze 5297 de.lengenfeld.wetter for 1
+12-22 23:59:52.885   524   541 W ziparchive: Unable to open '/data/app/~~sUP4IAi_Rjmh73wpOTL9GQ==/de.lengenfeld.wetter-mem205zWG3rQanqfIrudqw==/base.dm': No such file or directory
+12-22 23:59:52.886   524   541 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.Probe for user 0: +859ms
+12-22 23:59:52.920   524  1117 I ImeTracker: de.lengenfeld.wetter:d202689d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-22 23:59:52.920   524  1117 I ImeTracker: de.lengenfeld.wetter:d202689d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 23:59:52.949  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintTex
+12-22 23:59:54.840  5297  7000 I Probe   : AUF 18 368x223 2084 ms
+12-23 00:00:05.195   524   615 D ActivityManager: freezing 5297 de.lengenfeld.wetter
