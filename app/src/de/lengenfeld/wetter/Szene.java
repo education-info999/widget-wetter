@@ -29,10 +29,12 @@ final class Szene {
 
   private Szene(Wetter w, Lage k, Optik o, float W, float H) { this.w = w; this.k = k; this.o = o; this.W = W; this.H = H; dorf = w.ort.daheim && w.ort.fest.isEmpty(); }
 
+  static boolean ohneGrafik;   // nur für den Testbau: erzwingt das einfache Bild
+
   /** platz: so viele Bytes dürfen die Bilder zusammen belegen, Android begrenzt das je Widget. */
   static Szene baue(Context x, Wetter w, Lage k, Optik o, float W, float H, float dichte, Bitmap foto, boolean bewegt, long platz, String wisch) {
     Szene s = new Szene(w, k, o, W, H); int bw = Math.max(1, Math.round(W * dichte)), bh = Math.max(1, Math.round(H * dichte)); Bitmap f = foto != null ? foto : s.himmel(); s.aus = s.ausschnitt(f.getWidth() / (float) f.getHeight());
-    try (Grafik g = new Grafik(bw, bh, text(x, "shader.glsl"))) { s.grafik = true; s.rechne(x, g, f, bw, bh, bewegt, platz, wisch); }
+    try (Grafik g = new Grafik(bw, bh, ohneGrafik ? "" : text(x, "shader.glsl"))) { s.grafik = true; s.rechne(x, g, f, bw, bh, bewegt, platz, wisch); }
     catch (Exception | OutOfMemoryError e) { android.util.Log.w("Wetter", "Grafik: " + e.getClass().getSimpleName()); s.grafik = false; s.glas = s.leben = s.flirren = s.blitze = null; s.bytes = 0; s.einfach(f, bw, bh); }   // ohne Grafikkarte bleibt ein ruhigeres, aber vollständiges Bild
     return s;
   }
@@ -40,8 +42,8 @@ final class Szene {
   private void rechne(Context x, Grafik g, Bitmap f, int bw, int bh, boolean bewegt, long platz, String wisch) throws Exception {
     g.bild(0, f); if (dorf) try (InputStream i = x.getAssets().open("maske.png")) { g.bild(2, BitmapFactory.decodeStream(i)); }
     Glas t = new Glas(W, H, k, w.geladen); t.laufe(900); if (!t.leer()) g.bild(3, t.relief()); if (k.beschlag > 0.01) g.bild(4, t.frei(wisch, System.currentTimeMillis()));
-    float zeit = w.now / 1000 % 3000; werte(g, zeit); g.wert("uKorn", 1 / 255f);
-    bild = g.male(0, 0, bw, bh); nach(new Canvas(bild), bw / W, false); bytes = bild.getByteCount(); if (!bewegt) return;
+    float zeit = w.now / 1000 % 3000; werte(g, zeit);
+    boolean eng = platz < bw * 9L * bh; g.wert("uKorn", eng ? 1 / 30f : 1 / 255f); bild = g.male(0, 0, bw, bh); if (eng) bild = klein(bild, bw / W, 0); else nach(new Canvas(bild), bw / W, false); bytes = bild.getByteCount(); if (!bewegt) return;   // sehr große Widgets: Foto mit halbem Speicherbedarf
     long halb = bw * 2L * bh;
     if (k.tropfen > 0.1 && bytes + 2 * halb < platz) {
       // Zwei weitere Augenblicke der Scheibe; weich überblendet scheinen die Tropfen zu wandern

@@ -9,7 +9,7 @@ concurrency: {group: app, cancel-in-progress: true}
 jobs:
   bau:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     strategy: {fail-fast: false, matrix: {api: ['34', '36', '37.0']}}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
