@@ -1,0 +1,9 @@
+--------- beginning of main
+12-23 00:35:58.715  4089  4089 I Probe   : Netzantwort: zu tief verschachtelt
+12-23 00:35:58.718  4089  4089 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:58.718  4089  4089 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:58.718  4089  4089 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:58.719  4089  4089 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:58.719  4089  4089 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:58.720  4089  4089 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:58.720  4089  4089 I Probe   : FERTIG

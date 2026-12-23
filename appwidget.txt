@@ -1,0 +1,13 @@
+  [28] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.Widget}}
+    min=(64001x28161)   minResize=(33281x23041) updatePeriodMillis=1800000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f050035 initialKeyguardLayout=#0   zombie=false
+ 
+Widgets:
+  [0] id=2
+    host=HostId{user:0, app:10169, hostId:1024, pkg:com.google.android.apps.nexuslauncher}
+    provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.Widget}}
+    host.callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@63c52bc
+    views=android.widget.RemoteViews@24cb245
+ 
+Hosts:
+  [0] hostId=HostId{user:0, app:10169, hostId:1024, pkg:com.google.android.apps.nexuslauncher}
+    callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@63c52bc

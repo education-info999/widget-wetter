@@ -1,0 +1,14 @@
+--------- beginning of main
+12-23 00:42:32.840  7405  7515 I Probe   : AUF 4 368x223 1781 ms
+--------- beginning of main
+12-23 00:42:40.234  7405  7563 I Probe   : AUF 7 368x223 1897 ms
+--------- beginning of main
+12-23 00:42:51.324  7405  7602 I Probe   : AUF 8 368x223 2361 ms
+--------- beginning of main
+12-23 00:43:02.808  7405  7644 I Probe   : AUF 16 368x223 2433 ms
+--------- beginning of main
+12-23 00:43:10.941  7405  7680 I Probe   : AUF 11 368x223 2310 ms
+--------- beginning of main
+12-23 00:43:37.935  7405  7757 I Probe   : AUF 11 368x223 2275 ms
+--------- beginning of main
+12-23 00:43:49.051  7405  7794 I Probe   : AUF 7 368x223 1844 ms
