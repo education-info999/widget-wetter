@@ -1,0 +1,9 @@
+--------- beginning of main
+12-23 00:35:50.012  2730  2730 I Probe   : Netzantwort: zu tief verschachtelt
+12-23 00:35:50.016  2730  2730 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:50.016  2730  2730 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:50.016  2730  2730 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:50.016  2730  2730 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:50.016  2730  2730 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:50.017  2730  2730 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:35:50.017  2730  2730 I Probe   : FERTIG
