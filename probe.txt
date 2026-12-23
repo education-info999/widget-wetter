@@ -1,0 +1,9 @@
+--------- beginning of main
+12-23 00:37:21.751  2641  2641 I Probe   : Netzantwort: zu tief verschachtelt
+12-23 00:37:21.757  2641  2641 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:37:21.757  2641  2641 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:37:21.757  2641  2641 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:37:21.757  2641  2641 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:37:21.757  2641  2641 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:37:21.757  2641  2641 I Probe   : gesperrt: Adresse nicht erlaubt
+12-23 00:37:21.757  2641  2641 I Probe   : FERTIG

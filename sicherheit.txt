@@ -1,0 +1,25 @@
+OK    Rechte unverändert
+OK    von außen ist nur das App-Fenster erreichbar
+OK    allowBackup="false"
+OK    usesCleartextTraffic="false"
+OK    taskAffinity=""
+OK    networkSecurityConfig
+OK    dataExtractionRules
+OK    kein Testmodus
+OK    keine veränderbaren PendingIntents
+OK    alle PendingIntents unveränderlich
+OK    kein Browserfenster, kein Fremdcode, keine Befehle
+OK    TLS-Prüfung nicht abgeschaltet
+OK    keine Standortdaten im Protokoll
+OK    keine Fehlertexte im Protokoll
+OK    keine weltlesbaren Dateien
+OK    Netzzugriff nur über die geprüfte Stelle
+OK    Daten werden nur an der geprüften Stelle eingelesen
+      Adressen im Code: https://air-quality-api.open-meteo.com https://api.bigdatacloud.net https://api.brightsky.dev https://api.open-meteo.com https://commons.wikimedia.org https://de.wikipedia.org https://github.com https://thumb https://upload https://www.wetteronline.de 
+OK    kein Schlüssel im Repo
+OK    kein Geheimnis im Repo
+OK    alle Bau-Schritte auf feste Version genagelt
+      Inhalt: 211 Dateien, 1 Codedatei
+OK    Adressen in der fertigen App = Adressen im Quellcode
+OK    kein fremder Maschinencode
+ERGEBNIS: keine Funde

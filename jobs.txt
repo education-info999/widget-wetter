@@ -1,0 +1,170 @@
+  JOB #u0a234/1: d08b4f7 de.lengenfeld.wetter/.Auftrag
+    Unsatisfied constraints: TIMING_DELAY DEADLINE [0xc0000000]
+    JobStatus{4bfa97b #1000/882313 android/com.android.server.net.watchlist.ReportWatchlistJobService u=0 s=1000 TIME=-13m29s89ms:+11h46m30s911ms BATNOTLOW IDLE PERIODIC satisfied:0x83600002 unsatisfied:0x4}: 21629474
+    JobStatus{2bdfb84 androidx.work.systemjobscheduler:u0a179/0 #superpacks_gc_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10179 IDLE satisfied:0x3600000 unsatisfied:0x4}: 21648058
+    JobStatus{caeeb16 androidx.work.systemjobscheduler:u0a179/6 #mdd_periodical_task_MDD.WIFI.CHARGING.PERIODIC.TASK#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10179 NET CHARGING IDLE satisfied:0x13600003 unsatisfied:0x4}: 21648595
+    JobStatus{f5d24aa androidx.work.systemjobscheduler:u0a179/1 #directory_auto_cleaner_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10179 BATNOTLOW IDLE satisfied:0x3600002 unsatisfied:0x4}: 21648145
+    JobStatus{49df856 androidx.work.systemjobscheduler:u0a179/3 #mdd_periodical_task_MDD.CHARGING.PERIODIC.TASK#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10179 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21648456
+    JobStatus{ba1529b androidx.work.systemjobscheduler:u0a181/2 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.tts/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10181 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21671468
+    JobStatus{1f967b4 androidx.work.systemjobscheduler:u0a159/7 #TikTokWorker#com.android.dialer.calllog.datasources.systemcalllog.iccidcleanup.IccIdCleanupWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10159 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21982445
+    JobStatus{80b10c8 #u0a229/8 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.v34.SafetyLabelChangesJobService u=0 s=10229 IDLE satisfied:0x3600000 unsatisfied:0x4}: 21685367
+    JobStatus{4620a21 #u0a112/-101 com.android.providers.downloads/.MediaScanTriggerJob u=0 s=10112 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21663698
+    JobStatus{cf34feb androidx.work.systemjobscheduler:u0a211/5 #MediaResetWorker#@androidx.work.systemjobscheduler@com.google.android.providers.media.module/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10211 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 22325916
+    JobStatus{23fd44a androidx.work.systemjobscheduler:u0a179/4 #mdd_periodical_task_MDD.MAINTENANCE.PERIODIC.GCM.TASK#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10179 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21648585
+    JobStatus{d25818f androidx.work.systemjobscheduler:u0a181/3 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.tts/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10181 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21672216
+    JobStatus{6b07cf #1000/16942831 android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService u=0 s=1000 BATNOTLOW IDLE PERSISTED satisfied:0x3600002 unsatisfied:0x4}: 22016980
+    JobStatus{1c870e9 #1000/1740526926 android/com.android.server.BinaryTransparencyService$UpdateMeasurementsJobService u=0 s=1000 TIME=-13m20s758ms:none CHARGING IDLE satisfied:0x83600003 unsatisfied:0x4}: 21997805
+    JobStatus{6b75e38 androidx.work.systemjobscheduler:u0a159/8 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10159 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21982469
+    JobStatus{8e2ac7e androidx.work.systemjobscheduler:u0a159/11 #TikTokWorker#com.android.dialer.darpa.impl.worker.DarpaDataUpdateWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10159 IDLE satisfied:0x3600000 unsatisfied:0x4}: 21983633
+    JobStatus{25ca62f androidx.work.systemjobscheduler:u0a161/6 #AppCorpusInitWorker#@androidx.work.systemjobscheduler@com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10161 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 23280523
+    JobStatus{450b2a androidx.work.systemjobscheduler:u0a179/9 #expression_data_prune_periodic_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10179 BATNOTLOW IDLE satisfied:0x3600002 unsatisfied:0x4}: 22276689
+    <0>com.google.android.dialer::.schedulePersisted():
+      74274
+    <0>de.lengenfeld.wetter::.schedulePersisted():
+      531036, 807734
+    <0>com.google.android.apps.photos::.schedulePersisted():
+      67221, 67268, 78774, 78918
+    <0>com.android.settings::.schedulePersisted():
+      44555
+    <0>com.google.android.settings.intelligence::.schedulePersisted():
+      85836, 85839
+    <0>com.google.android.apps.pulse::timeout-reg:
+      693459
+    <0>com.google.android.apps.pulse::timeout-total:
+      693459
+    <0>com.google.android.inputmethod.latin::.schedulePersisted():
+      48015, 48117, 52530, 66329, 66337, 140358, 140369, 140811, 141135
+  
+  Cached execution stats:
+    <0>com.google.android.ext.services::timeout-reg:
+      expirationTime=86473461, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.ext.services::.schedulePersisted():
+      expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.ext.services::anr:
+      expirationTime=86473425, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.ext.services::timeout-total:
+      expirationTime=86473425, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::timeout-reg:
+      expirationTime=86456653, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::.schedulePersisted():
+      expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::anr:
+      expirationTime=86456645, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::timeout-total:
+      expirationTime=86456645, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::.schedulePersisted():
+      expirationTime=86483640, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::anr:
+      expirationTime=86483640, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::timeout-total:
+      expirationTime=86483640, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::timeout-ej:
+      expirationTime=86483652, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.downloads::timeout-reg:
+--
+    <0>com.google.android.dialer::timeout-ej:
+      expirationTime=86478456, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::timeout-reg:
+      expirationTime=86931037, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::.schedulePersisted():
+      expirationTime=867734, windowSizeMs=60000, countLimit=250, countInWindow=1, inQuotaTime=0
+    <0>de.lengenfeld.wetter::anr:
+      expirationTime=86931036, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::timeout-total:
+      expirationTime=86931036, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::timeout-ej:
+      expirationTime=86931050, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.networkstack::.schedulePersisted():
+      expirationTime=86430147, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.networkstack::anr:
+      expirationTime=86430147, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.networkstack::timeout-total:
+      expirationTime=86430147, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::timeout-reg:
+      expirationTime=86481856, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::.schedulePersisted():
+      expirationTime=86481853, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::anr:
+      expirationTime=86481853, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::timeout-total:
+      expirationTime=86481853, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::timeout-reg:
+      expirationTime=86484188, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::.schedulePersisted():
+      expirationTime=86484178, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::anr:
+      expirationTime=86484178, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::timeout-total:
+      expirationTime=86484178, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::timeout-reg:
+      expirationTime=86472436, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::.schedulePersisted():
+      expirationTime=86468424, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::anr:
+      expirationTime=86468424, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::timeout-total:
+      expirationTime=86468424, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.partnersetup::timeout-reg:
+      expirationTime=86463424, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.partnersetup::.schedulePersisted():
+      expirationTime=86458813, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.partnersetup::anr:
+      expirationTime=86458813, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.partnersetup::timeout-total:
+      expirationTime=86458813, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.apps.photos::timeout-reg:
+--
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB #u0a234/1: d08b4f7 de.lengenfeld.wetter/.Auftrag
+    u0a234 tag=*job*r/de.lengenfeld.wetter/.Auftrag
+    Source: uid=u0a234 user=0 pkg=de.lengenfeld.wetter
+    JobInfo:
+      Service: de.lengenfeld.wetter/.Auftrag
+      PERIODIC: interval=+15m0s0ms flex=+15m0s0ms
+      PERSISTED
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Has media backup exemption=false 
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Has late constraint
+    Required constraints: TIMING_DELAY DEADLINE FLEXIBILITY [0xc0200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Unsatisfied constraints: TIMING_DELAY DEADLINE [0xc0000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -25s517ms = FLEXIBILITY [0x200000]
+      -25s517ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -25s517ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -25s517ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Uid: active
+    Tracking: TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: true
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: ACTIVE
+    Enqueue time: -25s517ms
+    Run time: earliest=+14m29s140ms, latest=+29m29s140ms, original latest=+29m29s140ms
+    Last successful run: 2026-12-23 00:48:19
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+
+PrefetchController:
+  Cached launch times:
+  
+  
+  Prefetch threshold alarms:
+    NOT WAITING
+
+--
+  
+  Job scores:
+    10234/de.lengenfeld.wetter: {-2m54s625ms=5}
+    10229/com.google.android.permissioncontroller: {-11m59s798ms=6}
+    10211/com.google.android.providers.media.module: {-13m8s914ms=16}
+    10207/com.android.devicelockcontroller: {-12m41s532ms=5}
