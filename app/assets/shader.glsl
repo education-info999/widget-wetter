@@ -33,7 +33,8 @@ void main() {
   if (uBoden > 0.) { float n = .5 * ra(P * 1.6) + .5 * ra(P * 3.9); col = mix(col, vec3(.8, .88, .97) * (.35 + .75 * l), uBoden * gr * (.24 + .75 * n * n + .16 * nah) * (1. - m.r)); }
   // Glatteis: Straßen und Wege spiegeln, der Glanz wandert mit Blick und Zeit
   if (uEis > 0.) { float w = pow(ra(vec2(P.x * .05 + P.y * .16 - uT * .32 - uMaus.x * 2.4, P.y * .33 + uMaus.y)), 2.) * 1.6, fl = max(m.b, (1. - uHeim) * .35 * nah) + .1 * gr; col = mix(col, himmel * 1.1 + .1, clamp(uEis * fl * (.35 + w), 0., .85)); col += uEis * fl * pow(w * .62, 6.) * .9 * (.3 + .7 * uTag); }
-  if (uHeim > 0.) col += m.r * uLeben * pow(ra(P * vec2(.8, 2.1) + uT * vec2(.6, 1.7)), 9.) * (.25 + .9 * uSonne) * uTag;
+  // Glanz auf dem Fluss: längliche Lichter aus zwei gegeneinander laufenden Wellen, nur dort, wo sich ohnehin Licht spiegelt
+  if (uHeim > 0.) { float wl = ra(P * vec2(.32, 1.25) + uT * vec2(.45, 1.25)) * ra(P * vec2(.55, 1.9) + uT * vec2(-.35, .95)); col += m.r * uLeben * smoothstep(.34, .78, wl) * (.05 + .5 * uSonne) * uTag * smoothstep(.16, .62, dot(col, vec3(.3, .59, .11))) * vec3(1., .96, .88); }
   // Tageslicht
   l = dot(col, vec3(.3, .59, .11)); col = mix(vec3(l), col, uFarbe * (1. - .5 * min(1., uNacht)));
   l = dot(col, vec3(.3, .59, .11)); col = mix(col, vec3(l) * vec3(.84, .93, 1.06), .5 * uTrueb) * (1. - .42 * uTrueb);

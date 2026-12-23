@@ -17,7 +17,7 @@ final class Lage {
     double r6 = v != null ? v.feucht : w.regen(6), r1 = v != null ? v.feucht : w.regen(1.2), prec = w.prec;
     if (nassC && !Wetter.hagel(c)) { regen = fein ? 0.3 : klemm(0.42 + prec * 0.17 + (c == 63 || c == 81 ? 0.12 : c == 65 || c == 67 || c == 82 || c == 95 ? 0.3 : 0), 0.4, 1.35); niesel = fein ? 1 : 0; }
     trueb = c >= 95 ? 1 : c == 65 || c == 82 ? 0.85 : c == 63 || c == 81 || c == 67 ? 0.55 : nassC && c != 80 ? 0.35 : c == 75 || c == 86 ? 0.4 : c == 3 ? 0.18 : 0;
-    tropfen = nassC ? 0.35 + 0.65 * Math.min(1, regen > 0 ? regen : 0.8) : c >= 45 && c <= 48 ? 0.3 : 0;
+    tropfen = nassC ? 0.35 + 0.65 * Math.min(1, regen > 0 ? regen : 0.8) : 0;
     schnee = c == 71 ? 0.45 : c == 73 ? 0.85 : c == 75 ? 1.6 : c == 77 ? 0.35 : c == 85 ? 0.6 : c == 86 ? 1.25 : 0;
     hagel = c == 96 ? 0.7 : c == 99 ? 1.2 : 0; gewitter = c >= 95 ? 1 : 0;
     nebel = c == 48 ? 1 : c == 45 ? 0.85 : schnee > 1.2 ? 0.55 : regen > 0.7 || schnee > 0.7 ? 0.3 : regen > 0 || schnee > 0 ? 0.16 : 0;

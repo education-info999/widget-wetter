@@ -82,7 +82,7 @@ public final class Widget extends AppWidgetProvider {
     Zeichner z = f.z; Lage k = f.k; Szene s = f.s;
     v.setImageViewBitmap(R.id.bild, s.bild); v.setImageViewBitmap(R.id.schleier, f.schleier); v.setImageViewBitmap(R.id.vorn, f.vorn); v.setFloat(R.id.tief, "setAlpha", o.deck);
     v.setContentDescription(R.id.bild, w.ort.name + ", " + Wetter.grad(w.t) + ", " + Wetter.wort(w.c) + ". " + w.berichtKurz());
-    bewegung(x, v, w, k, s, bewegt, px, h);
+    bewegung(x, v, k, s, bewegt, px, b * px, h * px);
     // Beschlagene Scheibe: Ein Tipp wischt die Stelle für rund fünf Minuten frei
     v.removeAllViews(R.id.wischen);
     if (s.grafik && k.beschlag > 0.15 && h - z.oben() - z.unten() > 40) {
@@ -128,7 +128,7 @@ public final class Widget extends AppWidgetProvider {
   private static final int[] BILDER = {R.id.b0, R.id.b1, R.id.b2, R.id.b3, R.id.b4, R.id.b5, R.id.b6}, WOLKEN = {R.layout.wolken_0, R.layout.wolken_1, R.layout.wolken_2, R.layout.wolken_3, R.layout.wolken_4, R.layout.wolken_5}, BLITZE = {R.layout.blitz0, R.layout.blitz1, R.layout.blitz2}, LICHT = {R.layout.licht0, R.layout.licht1};
 
   /** Jede Ebene behält ihre feste Nummer: Beim Auffrischen läuft sie dadurch weiter, statt von vorn zu beginnen. */
-  private static void bewegung(Context x, RemoteViews v, Wetter w, Lage k, Szene s, boolean an, float px, float h) {
+  private static void bewegung(Context x, RemoteViews v, Lage k, Szene s, boolean an, float px, float bw, float bh) {
     for (int i : new int[] {R.id.leben, R.id.ziehen, R.id.blitz, R.id.luft}) v.removeAllViews(i);
     double hell = 0.3 + 0.7 * k.tag;
     if (s.glas != null) v.addStableView(R.id.leben, bilder(x, R.layout.glas, s.glas), 11);
@@ -137,30 +137,30 @@ public final class Widget extends AppWidgetProvider {
     if (s.licht != null && an) for (int i = 0; i < 2; i++) { RemoteViews r = new RemoteViews(x.getPackageName(), LICHT[i]); r.setImageViewBitmap(R.id.fx, s.licht[i]); ort(r, s.lichtOrt, px); v.addStableView(R.id.leben, r, 14 + i); }
     if (k.wolken > 0.02) {   // Wolkenschatten ziehen mit dem echten Wind über das Land
       double t = k.kmh; int nr = t < 8 ? 0 : t < 16 ? 1 : t < 26 ? 2 : t < 40 ? 3 : t < 55 ? 4 : 5; RemoteViews r = new RemoteViews(x.getPackageName(), an ? WOLKEN[nr] : R.layout.wolken_still);
-      for (int i : an ? new int[] {R.id.fern_a, R.id.fern_b, R.id.nah_a, R.id.nah_b} : new int[] {R.id.fern_a, R.id.nah_a}) r.setInt(i, "setImageAlpha", stufe(0.8 * k.wolken)); v.addStableView(R.id.ziehen, r, 20 + (an ? nr : 9));
+      for (int i : an ? new int[] {R.id.fern_a, R.id.fern_b, R.id.nah_a, R.id.nah_b} : new int[] {R.id.fern_a, R.id.nah_a}) r.setInt(i, "setImageAlpha", stufe(0.95 * k.wolken)); v.addStableView(R.id.ziehen, r, 20 + (an ? nr : 9));
     }
     if (an && k.nebel > 0.12) {
       boolean wild = k.schnee > 0.6 && k.wind > 0.6; RemoteViews r = new RemoteViews(x.getPackageName(), wild ? R.layout.gestoeber : R.layout.nebel); double g = Math.max(0, Math.min(1, k.tag)); int f = 0xFF000000 | (int) (34 + 182 * g) << 16 | (int) (42 + 182 * g) << 8 | (int) (56 + 174 * g);
       for (int i : new int[] {R.id.na_a, R.id.na_b, R.id.nb_a, R.id.nb_b}) { r.setInt(i, "setImageAlpha", stufe((wild ? 0.62 : 0.72) * k.nebel)); r.setInt(i, "setColorFilter", f); } v.addStableView(R.id.ziehen, r, wild ? 31 : 30);
     }
-    if (an && k.rauch > 0.05) { boolean wind = k.wind > 0.3; RemoteViews r = new RemoteViews(x.getPackageName(), wind ? R.layout.fx_rauch_wind : R.layout.fx_rauch); float[] a = s.schirm(860, 150), b = s.schirm(1672, 500); ort(r, new float[] {a[0], a[1], b[0] - a[0], b[1] - a[1]}, px); r.setInt(R.id.fx, "setImageAlpha", stufe((0.55 + 0.45 * k.rauch) * Math.min(1, k.rauch * 3) * hell)); v.addStableView(R.id.ziehen, r, wind ? 33 : 32); }
+    if (an && k.rauch > 0.05) { boolean wind = k.wind > 0.3; RemoteViews r = new RemoteViews(x.getPackageName(), wind ? R.layout.fx_rauch_wind : R.layout.fx_rauch); float[] a = s.schirm(860, 150), b = s.schirm(1672, 500); int px0 = android.util.TypedValue.COMPLEX_UNIT_PX; r.setViewLayoutMargin(R.id.fx, RemoteViews.MARGIN_LEFT, a[0] * px, px0); r.setViewLayoutMargin(R.id.fx, RemoteViews.MARGIN_TOP, a[1] * px, px0); r.setFloat(R.id.fx, "setScaleX", (b[0] - a[0]) * px / 520); r.setFloat(R.id.fx, "setScaleY", (b[1] - a[1]) * px / 224); r.setInt(R.id.fx, "setImageAlpha", stufe((0.55 + 0.45 * k.rauch) * Math.min(1, k.rauch * 3) * hell)); v.addStableView(R.id.ziehen, r, wind ? 33 : 32); }
     if (s.blitze != null) for (int i = 0; i < s.blitze.length; i++) { RemoteViews r = new RemoteViews(x.getPackageName(), BLITZE[i]); r.setImageViewBitmap(R.id.fx, s.blitze[i]); r.setInt(R.id.fx, "setImageAlpha", stufe(0.6 + 0.4 * k.gewitter)); v.addStableView(R.id.blitz, r, 40 + i); }
     // Bewegtbilder: höchstens vier zugleich, das Wichtigste zuerst
-    int[] n = {0};
-    if (k.regen > 0.01) { boolean fein = k.niesel > 0.5, stark = k.regen >= 0.95; luft(x, v, n, fein ? R.layout.fx_niesel : stark ? R.layout.fx_wolkenbruch : k.wind > 0.3 ? R.layout.fx_regen_wind : R.layout.fx_regen, fein ? R.layout.st_niesel : stark ? R.layout.st_wolkenbruch : k.wind > 0.3 ? R.layout.st_regen_wind : R.layout.st_regen, an, (fein ? k.regen / 0.3 : 0.55 + 0.6 * k.regen) * Math.min(1, k.regen * 5) * (0.35 + 0.65 * k.tag), 50 + (fein ? 0 : stark ? 1 : k.wind > 0.3 ? 2 : 3)); if (k.regen > 1.6) luft(x, v, n, R.layout.fx_regen, 0, an, 0.8 * hell, 54); }
-    if (k.schnee > 0.01) { boolean sturm = k.schnee >= 0.8 && k.wind > 0.7, viel = k.schnee >= 0.6; luft(x, v, n, sturm ? R.layout.fx_schneesturm : viel ? R.layout.fx_schnee : R.layout.fx_schnee_leicht, sturm ? R.layout.st_schneesturm : viel ? R.layout.st_schnee : R.layout.st_schnee_leicht, an, Math.min(1, 0.55 + k.schnee) * Math.min(1, k.schnee * 4) * (0.4 + 0.6 * hell), 55 + (sturm ? 0 : viel ? 1 : 2)); if (k.schnee > 1.2) luft(x, v, n, sturm ? R.layout.fx_schnee : R.layout.fx_schnee_leicht, 0, an, 0.9 * (0.4 + 0.6 * hell), 58); }
-    if (k.hagel > 0.01) luft(x, v, n, R.layout.fx_hagel, R.layout.st_hagel, an, (0.45 + 0.55 * k.hagel) * Math.min(1, k.hagel * 5) * (0.4 + 0.6 * hell), 60);
-    if (k.sterne > 0.01) luft(x, v, n, R.layout.fx_sterne, R.layout.st_sterne, an, k.sterne * (1 - 0.7 * k.blau) * (1 - k.tag), 61);
-    if (k.gluehen > 0.01) luft(x, v, n, R.layout.fx_wuermchen, 0, an, k.gluehen, 62);
-    if (k.laub > 0.01) { boolean sturm = k.laub > 0.95; luft(x, v, n, sturm ? R.layout.fx_laub_sturm : R.layout.fx_laub, sturm ? R.layout.st_laub_sturm : R.layout.st_laub, an, Math.min(1, k.laub * 2.5) * (0.35 + 0.65 * hell), sturm ? 63 : 64); }
-    if (k.blueten > 0.01) luft(x, v, n, R.layout.fx_blueten, R.layout.st_blueten, an, k.blueten, 65);
-    if (k.pollen > 0.01) luft(x, v, n, R.layout.fx_pollen, 0, an, k.pollen, 66);
-    if (k.wind > 0.3) { boolean sturm = k.wind > 0.8; luft(x, v, n, sturm ? R.layout.fx_sturm : R.layout.fx_wind, 0, an, Math.min(1, 0.35 + k.wind * 0.8) * hell, sturm ? 67 : 68); }
-    if (k.tropfen > 0.25 && k.regen > 0.01) luft(x, v, n, R.layout.fx_tropfen, 0, an, Math.min(1, k.tropfen) * (0.45 + 0.55 * hell), 69);
-    if (k.voegel > 0.1) luft(x, v, n, R.layout.fx_voegel, 0, an, Math.min(1, k.voegel) * hell, 70);
+    int[] n = {0}; float voll = Math.max(bw / 748, bh / 420) * 1.01f, breit = bw / 748 * 1.01f;
+    if (k.regen > 0.01) { boolean fein = k.niesel > 0.5, stark = k.regen >= 0.95; luft(x, v, n, voll, fein ? R.layout.fx_niesel : stark ? R.layout.fx_wolkenbruch : k.wind > 0.3 ? R.layout.fx_regen_wind : R.layout.fx_regen, fein ? R.layout.st_niesel : stark ? R.layout.st_wolkenbruch : k.wind > 0.3 ? R.layout.st_regen_wind : R.layout.st_regen, an, (fein ? k.regen / 0.3 : 0.55 + 0.6 * k.regen) * Math.min(1, k.regen * 5) * (0.35 + 0.65 * k.tag), 50 + (fein ? 0 : stark ? 1 : k.wind > 0.3 ? 2 : 3)); if (k.regen > 1.6) luft(x, v, n, voll, R.layout.fx_regen, 0, an, 0.8 * hell, 54); }
+    if (k.schnee > 0.01) { boolean sturm = k.schnee >= 0.8 && k.wind > 0.7, viel = k.schnee >= 0.6; luft(x, v, n, voll, sturm ? R.layout.fx_schneesturm : viel ? R.layout.fx_schnee : R.layout.fx_schnee_leicht, sturm ? R.layout.st_schneesturm : viel ? R.layout.st_schnee : R.layout.st_schnee_leicht, an, Math.min(1, 0.55 + k.schnee) * Math.min(1, k.schnee * 4) * (0.4 + 0.6 * hell), 55 + (sturm ? 0 : viel ? 1 : 2)); if (k.schnee > 1.2) luft(x, v, n, voll, sturm ? R.layout.fx_schnee : R.layout.fx_schnee_leicht, 0, an, 0.9 * (0.4 + 0.6 * hell), 58); }
+    if (k.hagel > 0.01) luft(x, v, n, voll, R.layout.fx_hagel, R.layout.st_hagel, an, (0.45 + 0.55 * k.hagel) * Math.min(1, k.hagel * 5) * (0.4 + 0.6 * hell), 60);
+    if (k.sterne > 0.01) luft(x, v, n, breit, R.layout.fx_sterne, R.layout.st_sterne, an, k.sterne * (1 - 0.7 * k.blau) * (1 - k.tag), 61);
+    if (k.gluehen > 0.01) luft(x, v, n, voll, R.layout.fx_wuermchen, 0, an, k.gluehen, 62);
+    if (k.laub > 0.01) { boolean sturm = k.laub > 0.95; luft(x, v, n, voll, sturm ? R.layout.fx_laub_sturm : R.layout.fx_laub, sturm ? R.layout.st_laub_sturm : R.layout.st_laub, an, Math.min(1, k.laub * 2.5) * (0.35 + 0.65 * hell), sturm ? 63 : 64); }
+    if (k.blueten > 0.01) luft(x, v, n, voll, R.layout.fx_blueten, R.layout.st_blueten, an, k.blueten, 65);
+    if (k.pollen > 0.01) luft(x, v, n, voll, R.layout.fx_pollen, 0, an, k.pollen, 66);
+    if (k.wind > 0.3) { boolean sturm = k.wind > 0.8; luft(x, v, n, voll, sturm ? R.layout.fx_sturm : R.layout.fx_wind, 0, an, Math.min(1, 0.35 + k.wind * 0.8) * hell, sturm ? 67 : 68); }
+    if (k.tropfen > 0.25 && k.regen > 0.01) luft(x, v, n, voll, R.layout.fx_tropfen, 0, an, Math.min(1, k.tropfen) * (0.45 + 0.55 * hell), 69);
+    if (k.voegel > 0.1) luft(x, v, n, breit, R.layout.fx_voegel, 0, an, Math.min(1, k.voegel) * hell, 70);
   }
   private static int stufe(double a) { return (int) Math.round(255 * Math.max(0, Math.min(1, a))); }
-  private static void luft(Context x, RemoteViews v, int[] n, int lauf, int still, boolean an, double a, int nr) { if (n[0] >= 4 || (!an && still == 0) || a < 0.02) return; n[0]++; RemoteViews r = new RemoteViews(x.getPackageName(), an ? lauf : still); r.setInt(R.id.fx, "setImageAlpha", stufe(a)); v.addStableView(R.id.luft, r, an ? nr : nr + 100); }
+  private static void luft(Context x, RemoteViews v, int[] n, float gr, int lauf, int still, boolean an, double a, int nr) { if (n[0] >= 4 || (!an && still == 0) || a < 0.02) return; n[0]++; RemoteViews r = new RemoteViews(x.getPackageName(), an ? lauf : still); r.setInt(R.id.fx, "setImageAlpha", stufe(a)); r.setFloat(R.id.fx, "setScaleX", gr); r.setFloat(R.id.fx, "setScaleY", gr); v.addStableView(R.id.luft, r, an ? nr : nr + 100); }
   private static RemoteViews bilder(Context x, int layout, Bitmap[] b) { RemoteViews r = new RemoteViews(x.getPackageName(), layout); for (int i = 0; i < b.length; i++) r.setImageViewBitmap(BILDER[i], b[i]); return r; }
   private static void ort(RemoteViews r, float[] o, float px) { int e = android.util.TypedValue.COMPLEX_UNIT_PX; r.setViewLayoutWidth(R.id.fx, o[2] * px, e); r.setViewLayoutHeight(R.id.fx, o[3] * px, e); r.setViewLayoutMargin(R.id.fx, RemoteViews.MARGIN_LEFT, o[0] * px, e); r.setViewLayoutMargin(R.id.fx, RemoteViews.MARGIN_TOP, o[1] * px, e); }
 
