@@ -1,0 +1,170 @@
+  JOB #u0a216/1: 8192e3b de.lengenfeld.wetter/.Auftrag
+    Unsatisfied constraints: TIMING_DELAY DEADLINE [0xc0000000]
+    JobStatus{95fd5fe #1000/203142925 android/com.android.server.pm.DynamicCodeLoggingService u=0 s=1000 TIME=-13m31s646ms:+1h46m28s354ms BATNOTLOW IDLE PERIODIC satisfied:0x83600002 unsatisfied:0x4}: 21633491
+    JobStatus{36a5a29 #1000/882313 android/com.android.server.net.watchlist.ReportWatchlistJobService u=0 s=1000 TIME=-13m31s152ms:+11h46m28s848ms BATNOTLOW IDLE PERIODIC satisfied:0x83600002 unsatisfied:0x4}: 21633985
+    JobStatus{a032b64 #u0a105/-101 com.android.providers.downloads/.MediaScanTriggerJob u=0 s=10105 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21652240
+    JobStatus{e56a833 androidx.work.systemjobscheduler:u0a149/0 @androidx.work.systemjobscheduler@com.google.android.tts/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10149 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21664365
+    JobStatus{3fa75e7 #u0a206/8 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.v34.SafetyLabelChangesJobService u=0 s=10206 IDLE satisfied:0x3600000 unsatisfied:0x4}: 21671482
+    JobStatus{dbcb6e8 #u0a105/-100 com.android.providers.downloads/.DownloadIdleService u=0 s=10105 TIME=-13m7s107ms:+11h46m52s893ms CHARGING IDLE PERIODIC satisfied:0x83600003 unsatisfied:0x4}: 21658030
+    JobStatus{119f8d7 #u0a145/405939170 com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService u=0 s=10145 TIME=-13m14s409ms:+11h46m45s591ms IDLE PERIODIC satisfied:0x83600000 unsatisfied:0x4}: 22010728
+    JobStatus{bdfa772 androidx.work.systemjobscheduler:u0a149/3 @androidx.work.systemjobscheduler@com.google.android.tts/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10149 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21665053
+    JobStatus{160b548 #1000/1740526926 android/com.android.server.BinaryTransparencyService$UpdateMeasurementsJobService u=0 s=1000 TIME=-13m24s272ms:none CHARGING IDLE satisfied:0x83600003 unsatisfied:0x4}: 21820865
+    JobStatus{7d8a232 #u0a145/315933870 com.google.android.as/com.google.android.apps.miphone.aiai.echo.scheduler.EchoJobService u=0 s=10145 TIME=-13m14s484ms:+11h46m45s516ms IDLE PERIODIC satisfied:0x83600000 unsatisfied:0x4}: 22010653
+    JobStatus{39ffc80 androidx.work.systemjobscheduler:u0a152/5 @androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10152 BATNOTLOW IDLE satisfied:0x3600002 unsatisfied:0x4}: 21836018
+    JobStatus{56f7090 androidx.work.systemjobscheduler:u0a136/8 @androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10136 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21674566
+    JobStatus{d6ffbfd androidx.work.systemjobscheduler:u0a136/10 @androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10136 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21674644
+    JobStatus{bc2101e androidx.work.systemjobscheduler:u0a141/13 @androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10141 URIS=[android.app.job.JobInfo$TriggerContentUri@d9b0aa70] satisfied:0x3600000 unsatisfied:0x4000000}: 22580565
+    JobStatus{f6cfde5 androidx.work.systemjobscheduler:u0a145/13 @androidx.work.systemjobscheduler@com.google.android.as/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10145 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 23103101
+    JobStatus{f1e1b79 #1000/16942831 android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService u=0 s=1000 BATNOTLOW IDLE PERSISTED satisfied:0x3600002 unsatisfied:0x4}: 21833691
+    JobStatus{132f6a0 androidx.work.systemjobscheduler:u0a149/4 @androidx.work.systemjobscheduler@com.google.android.tts/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10149 NET CHARGING IDLE satisfied:0x13600003 unsatisfied:0x4}: 21665190
+    JobStatus{75c1fd6 androidx.work.systemjobscheduler:u0a190/1 @androidx.work.systemjobscheduler@com.google.android.providers.media.module/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10190 CHARGING IDLE satisfied:0x3600003 unsatisfied:0x4}: 21911268
+    <0>com.google.android.dialer::.schedulePersisted():
+      69210
+    <0>de.lengenfeld.wetter::.schedulePersisted():
+      533291, 813956
+    <0>com.google.android.apps.photos::.schedulePersisted():
+      249276, 249285, 249292, 249296
+    <0>com.google.android.settings.intelligence::.schedulePersisted():
+      78549, 78564, 523417, 523418
+  
+  Cached execution stats:
+    <0>com.google.android.ext.services::timeout-reg:
+      expirationTime=86468837, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.ext.services::.schedulePersisted():
+      expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.ext.services::anr:
+      expirationTime=86468820, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.ext.services::timeout-total:
+      expirationTime=86468820, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::timeout-reg:
+      expirationTime=86465310, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::.schedulePersisted():
+      expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::anr:
+      expirationTime=86465306, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.googlequicksearchbox::timeout-total:
+      expirationTime=86465306, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::.schedulePersisted():
+      expirationTime=86471942, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::anr:
+      expirationTime=86471942, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::timeout-total:
+      expirationTime=86471942, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.calendar::timeout-ej:
+      expirationTime=86471943, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.downloads::timeout-reg:
+      expirationTime=86453526, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.downloads::.schedulePersisted():
+      expirationTime=86452239, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.downloads::anr:
+      expirationTime=86452239, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.android.providers.downloads::timeout-total:
+      expirationTime=86452239, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.apps.messaging::timeout-reg:
+--
+    <0>com.google.android.dialer::timeout-total:
+      expirationTime=86469210, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::timeout-reg:
+      expirationTime=86933292, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::.schedulePersisted():
+      expirationTime=873956, windowSizeMs=60000, countLimit=250, countInWindow=1, inQuotaTime=0
+    <0>de.lengenfeld.wetter::anr:
+      expirationTime=86933291, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::timeout-total:
+      expirationTime=86933291, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>de.lengenfeld.wetter::timeout-ej:
+      expirationTime=86933300, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.webview::timeout-reg:
+      expirationTime=86534281, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.webview::.schedulePersisted():
+      expirationTime=86534271, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.webview::anr:
+      expirationTime=86534271, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.webview::timeout-total:
+      expirationTime=86534271, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.networkstack::.schedulePersisted():
+      expirationTime=86434690, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.networkstack::anr:
+      expirationTime=86434690, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.networkstack::timeout-total:
+      expirationTime=86434690, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::timeout-reg:
+      expirationTime=86469497, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::.schedulePersisted():
+      expirationTime=86469497, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::anr:
+      expirationTime=86469497, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.rkpdapp::timeout-total:
+      expirationTime=86469497, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::timeout-reg:
+      expirationTime=86472930, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::.schedulePersisted():
+      expirationTime=86472916, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::anr:
+      expirationTime=86472916, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.gms::timeout-total:
+      expirationTime=86472916, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::timeout-reg:
+      expirationTime=86465236, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::.schedulePersisted():
+      expirationTime=86464365, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::anr:
+      expirationTime=86464365, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.tts::timeout-total:
+      expirationTime=86464365, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.partnersetup::timeout-reg:
+--
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB #u0a216/1: 8192e3b de.lengenfeld.wetter/.Auftrag
+    u0a216 tag=*job*r/de.lengenfeld.wetter/.Auftrag
+    Source: uid=u0a216 user=0 pkg=de.lengenfeld.wetter
+    JobInfo:
+      Service: de.lengenfeld.wetter/.Auftrag
+      PERIODIC: interval=+15m0s0ms flex=+15m0s0ms
+      PERSISTED
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Has late constraint
+    Required constraints: TIMING_DELAY DEADLINE FLEXIBILITY [0xc0200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Unsatisfied constraints: TIMING_DELAY DEADLINE [0xc0000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -17s231ms = FLEXIBILITY [0x200000]
+      -17s231ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -17s231ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -17s231ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Uid: active
+    Tracking: TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: true
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: ACTIVE
+    Enqueue time: -17s232ms
+    Run time: earliest=+14m28s778ms, latest=+29m28s778ms, original latest=+29m28s778ms
+    Last successful run: 2026-12-23 00:47:51
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+
+PrefetchController:
+  Cached launch times:
+  
+  
+  Prefetch threshold alarms:
+    NOT WAITING
+
+FlexibilityController:
+--
+  
+  Job scores:
+    10216/de.lengenfeld.wetter: {-3m4s63ms=5}
+    10208/com.android.devicelockcontroller: {-12m59s626ms=5}
+    10206/com.google.android.permissioncontroller: {-12m50s722ms=6}
+    10190/com.google.android.providers.media.module: {-13m11s659ms=9}

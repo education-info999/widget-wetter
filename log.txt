@@ -1,0 +1,182 @@
+12-23 00:45:56.984   612  1148 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:45:57.008   612  1148 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:05.693   612  2361 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:05.719   612  2361 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:05.720   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:05.842   612  2361 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:08.428   612  2361 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:08.429   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:08.429  5871  6535 W ngenfeld.wetter: Long monitor contention with owner auffrischen (6337) at android.widget.RemoteViews de.lengenfeld.wetter.Widget.baue(android.content.Context, de.lengenfeld.wetter.Daten, de.lengenfeld.wetter.Wetter, android.graphics.Bitmap, float, float, int, boolean)(Widget.java:120) waiters=0 in void de.lengenfeld.wetter.Widget.alle(android.content.Context) for 2.703s
+12-23 00:46:08.430  5871  6337 I Wetter  : Stand unterwegs, Standort ok, gut true, 63841 ms
+12-23 00:46:08.431   612  2361 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:08.434  5871  6433 W ngenfeld.wetter: Long monitor contention with owner auffrischen (6337) at boolean de.lengenfeld.wetter.Daten.auffrischen(boolean)(Daten.java:128) waiters=0 in boolean de.lengenfeld.wetter.Daten.auffrischen(boolean) for 33.955s
+12-23 00:46:08.446   612  1148 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:08.467   612  1148 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:08.470   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:08.476   612  1148 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:08.529   612  1148 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:08.555   612  1148 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:08.557   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:09.938   612  1148 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:09.951   612  1918 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:09.964   612  1918 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:09.965   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:12.823   612  1914 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:12.835   612  1914 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:12.845   612  1914 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:12.846   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:15.662   612  1913 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:15.675   612  1913 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:15.691   612  1918 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:15.691   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:18.500   612  1918 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:18.512   612  1918 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:18.523   612  1918 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:18.524   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:20.442  5871  6433 I Wetter  : fused: kein neuer Wert
+12-23 00:46:20.518   612  1148 I ActivityManager: Killing 5871:de.lengenfeld.wetter/u0a216 (adj 700): kill background
+12-23 00:46:20.523   612   745 W UsageStatsService: Unexpected activity event reported! (de.lengenfeld.wetter/de.lengenfeld.wetter.App event : 23 instanceId : 46790420)
+12-23 00:46:20.541   612  1912 V ActivityManager: Got obituary of 5871:de.lengenfeld.wetter
+12-23 00:46:20.542   612  1916 E AppOps  : Operation not started: uid=10216 pkg=de.lengenfeld.wetter(null) op=MONITOR_LOCATION
+12-23 00:46:20.543   612  1560 I WindowManager: WIN DEATH: Window{a67d7d6 u0 de.lengenfeld.wetter/de.lengenfeld.wetter.App}
+12-23 00:46:22.415   612   678 I ActivityManager: Start proc 6600:de.lengenfeld.wetter/u0a216 for broadcast {de.lengenfeld.wetter/de.lengenfeld.wetter.Widget}
+12-23 00:46:22.480  6600  6600 D nativeloader: Configuring clns-9 for other apk /data/app/~~IFnNt06TOKLevYE_x-ubBw==/de.lengenfeld.wetter-cSYMC8tJTESol4tKgq7A1w==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~IFnNt06TOKLevYE_x-ubBw==/de.lengenfeld.wetter-cSYMC8tJTESol4tKgq7A1w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.lengenfeld.wetter
+12-23 00:46:22.489  6600  6600 V GraphicsEnvironment: de.lengenfeld.wetter is not listed in per-application setting
+12-23 00:46:22.489  6600  6600 V GraphicsEnvironment: de.lengenfeld.wetter is not listed in ANGLE allowlist or settings, returning default
+12-23 00:46:22.517   612   657 I AppWidgetServiceImpl: partiallyUpdateAppWidgetIds() 0
+12-23 00:46:22.517   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:22.518   612  1148 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-23 00:46:22.520   612   657 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:22.536   612   657 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-23 00:46:22.607   612   657 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:24.365   612  1560 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:24.365   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:27.313   612  1914 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:27.326   612  1914 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:27.338   612  1914 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:27.338   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:29.195   612  1560 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:29.207   612  1560 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:29.235   612  1560 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:29.235   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:31.154   612  1914 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:31.168   612  1914 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:31.177   612  1914 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:31.178   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:32.991   612  1914 V SplashScreenExceptionList: SplashScreen checking exception for package de.lengenfeld.wetter (target sdk:35) -> false
+12-23 00:46:32.994   612  1914 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=de.lengenfeld.wetter/.App} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-23 00:46:32.995  1013  1053 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App}, wasVisible=false
+12-23 00:46:32.998  1013  1053 V WindowManagerShell: Transition requested (#43): android.os.BinderProxy@b5cb167 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=24 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.lengenfeld.wetter/.App } baseActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} topActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} origActivity=null realActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} numActivities=1 lastActiveTime=702751 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@12f1b14} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{c6cfbd de.lengenfeld.wetter.App} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 696 - 805, 1776) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 43 }
+12-23 00:46:33.020   612   657 D CoreBackPreview: Window{1e00791 u0 Splash Screen de.lengenfeld.wetter}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b34bf93, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 00:46:33.219   612   668 V WindowManager: Sent Transition (#43) createdAt=12-23 00:46:32.989 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=24 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.lengenfeld.wetter/.App } baseActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} topActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} origActivity=null realActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} numActivities=1 lastActiveTime=702751 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{23e9f43 Task{1697d67 #24 type=standard I=de.lengenfeld.wetter/.App}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{a0269c0 de.lengenfeld.wetter.App} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 696 - 805, 1776) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 43 }
+12-23 00:46:33.219   612   668 V WindowManager:         {WCT{RemoteToken{23e9f43 Task{1697d67 #24 type=standard I=de.lengenfeld.wetter/.App}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=24)/@0x1b9dc54 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-23 00:46:33.530   612  1914 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:33.532   612  1914 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-23 00:46:33.537   612  1914 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-23 00:46:33.564  6600  6667 I Wetter  : fused: Wert, 100 m, 0 s alt
+12-23 00:46:33.616   612  1148 D CoreBackPreview: Window{3cf5d8a u0 de.lengenfeld.wetter/de.lengenfeld.wetter.App}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3cdc856, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 00:46:33.949   612   668 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.App for user 0: +959ms
+12-23 00:46:33.964   612  1148 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-23 00:46:33.974   612  1148 D CoreBackPreview: Window{1e00791 u0 Splash Screen de.lengenfeld.wetter EXITING}: Setting back callback null
+12-23 00:46:34.018   612   771 I ImeTracker: de.lengenfeld.wetter:81a06cf7: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-23 00:46:34.050  1534  1534 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=de.lengenfeld.wetter, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-23 00:46:34.053   612  1148 W PackageConfigPersister: App-specific configuration not found for packageName: de.lengenfeld.wetter and userId: 0
+12-23 00:46:34.146  6600  6600 I ImeTracker: de.lengenfeld.wetter:81a06cf7: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-23 00:46:35.841  6600  6667 W ngenfeld.wetter: Long monitor contention with owner pool-4-thread-1 (6666) at android.widget.RemoteViews de.lengenfeld.wetter.Widget.baue(android.content.Context, de.lengenfeld.wetter.Daten, de.lengenfeld.wetter.Wetter, android.graphics.Bitmap, float, float, int, boolean)(Widget.java:120) waiters=0 in void de.lengenfeld.wetter.Widget.alle(android.content.Context) for 2.159s
+12-23 00:46:35.842   612  1560 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:46:35.877   612  1560 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:46:35.900   612  1148 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:46:35.901   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:46:35.909  6600  6667 I Wetter  : Stand unterwegs, Standort ok, gut true, 2374 ms
+12-23 00:46:35.926   612  1148 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:36.203   612  1902 I ActivityManager: Force stopping de.lengenfeld.wetter appid=10216 user=0: from pid 6870
+12-23 00:47:36.220   612  1902 I ActivityManager: Killing 6600:de.lengenfeld.wetter/u0a216 (adj 0): stop de.lengenfeld.wetter due to from pid 6870
+12-23 00:47:36.221   612  1902 W ActivityTaskManager: Force removing ActivityRecord{60134524 u0 de.lengenfeld.wetter/.App t24 f}}: app died, no saved state
+12-23 00:47:36.224  1013  1053 V WindowManagerShell: Transition requested (#44): android.os.BinderProxy@5ee11b TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=24 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=de.lengenfeld.wetter/.App } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} numActivities=0 lastActiveTime=749582 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6de42b8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(276, 696 - 805, 1776) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 44 }
+12-23 00:47:36.238   612  1560 I AppWidgetServiceImpl: startListening() 0
+12-23 00:47:36.238   612  1902 I AppsFilter: interaction: PackageSetting{32a29e5 com.android.microdroid.empty_payload/10195} -> PackageSetting{9d29e37 de.lengenfeld.wetter/10216} BLOCKED
+12-23 00:47:36.242   612  1902 I AppWidgetServiceImpl: startListening() 0
+12-23 00:47:36.250   612   955 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_RESTARTED on user 0
+12-23 00:47:36.250   612   955 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package de.lengenfeld.wetter isStopped true
+12-23 00:47:36.250   612   955 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10216, cmp:ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.Widget}}}
+12-23 00:47:36.250   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package android with widget id: 2
+12-23 00:47:36.255  1182  1182 D CarrierSvcBindHelper: onHandleForceStop: [de.lengenfeld.wetter]
+12-23 00:47:36.276   612  1902 V ActivityManager: Got obituary of 6600:de.lengenfeld.wetter
+12-23 00:47:36.276   612  1902 I ImeTracker: de.lengenfeld.wetter:5059f3e0: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-23 00:47:36.276   612  1902 I ImeTracker: de.lengenfeld.wetter:5059f3e0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 00:47:36.291   612   672 W ActivityTaskManager: Unable to send transaction to client proc de.lengenfeld.wetter: no app thread
+12-23 00:47:36.292   612  2361 I WindowManager: WIN DEATH: Window{3cf5d8a u0 de.lengenfeld.wetter/de.lengenfeld.wetter.App}
+12-23 00:47:36.396   612   668 V WindowManager: Sent Transition (#44) createdAt=12-23 00:47:36.221 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=24 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=de.lengenfeld.wetter/.App } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} numActivities=0 lastActiveTime=749582 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{23e9f43 Task{1697d67 #24 type=standard I=de.lengenfeld.wetter/.App}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(276, 696 - 805, 1776) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 44 }
+12-23 00:47:36.397   612   668 V WindowManager:         {WCT{RemoteToken{23e9f43 Task{1697d67 #24 type=standard I=de.lengenfeld.wetter/.App}}} m=CLOSE f=NONE leash=Surface(name=Task=24)/@0x1b9dc54 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-23 00:47:36.473   612   657 V SplashScreenExceptionList: SplashScreen checking exception for package de.lengenfeld.wetter (target sdk:35) -> false
+12-23 00:47:36.478   612   657 I ActivityTaskManager: Add Task{1697d67 #24 type=standard I=de.lengenfeld.wetter/.App} to hidden list because adding Task{201585d #25 type=standard I=de.lengenfeld.wetter/.App}
+12-23 00:47:36.478   612   657 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=de.lengenfeld.wetter/.App} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-23 00:47:36.493   612  1755 W WindowManager: Exception thrown during dispatchAppVisibility Window{3cf5d8a u0 de.lengenfeld.wetter/de.lengenfeld.wetter.App EXITING}
+12-23 00:47:36.498  1013  1053 V WindowManagerShell: Transition requested (#45): android.os.BinderProxy@16209fc TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=25 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.lengenfeld.wetter/.App } baseActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} topActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} origActivity=null realActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} numActivities=1 lastActiveTime=813062 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ab13885} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{88bc6da de.lengenfeld.wetter.App} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 696 - 805, 1776) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 45 }
+12-23 00:47:36.596   612   678 I ActivityManager: Start proc 6886:de.lengenfeld.wetter/u0a216 for next-top-activity {de.lengenfeld.wetter/de.lengenfeld.wetter.App}
+12-23 00:47:36.604   612   657 D CoreBackPreview: Window{726a782 u0 Splash Screen de.lengenfeld.wetter}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2d60ec9, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 00:47:36.769   612  1560 I AppsFilter: interaction: PackageSetting{32a29e5 com.android.microdroid.empty_payload/10195} -> PackageSetting{fbf10ef de.lengenfeld.wetter/10216} BLOCKED
+12-23 00:47:36.776   612   955 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-23 00:47:36.776   612   955 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package de.lengenfeld.wetter isStopped false
+12-23 00:47:36.777   612   955 W BroadcastLoopers: Found previously unknown looper Thread[AppWidgetServiceImpl,5,main]
+12-23 00:47:36.778   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:47:36.844   612   668 V WindowManager: Sent Transition (#45) createdAt=12-23 00:47:36.420 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=25 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=de.lengenfeld.wetter/.App } baseActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} topActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} origActivity=null realActivity=ComponentInfo{de.lengenfeld.wetter/de.lengenfeld.wetter.App} numActivities=1 lastActiveTime=813062 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{b033c39 Task{201585d #25 type=standard I=de.lengenfeld.wetter/.App}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{9d0327e de.lengenfeld.wetter.App} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 696 - 805, 1776) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 45 }
+12-23 00:47:36.844   612   668 V WindowManager:         {WCT{RemoteToken{b033c39 Task{201585d #25 type=standard I=de.lengenfeld.wetter/.App}}} m=OPEN f=NONE leash=Surface(name=Task=25)/@0xbdbf532 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-23 00:47:37.110  6886  6886 D nativeloader: Configuring clns-9 for other apk /data/app/~~IFnNt06TOKLevYE_x-ubBw==/de.lengenfeld.wetter-cSYMC8tJTESol4tKgq7A1w==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~IFnNt06TOKLevYE_x-ubBw==/de.lengenfeld.wetter-cSYMC8tJTESol4tKgq7A1w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.lengenfeld.wetter
+12-23 00:47:37.133  6886  6886 V GraphicsEnvironment: de.lengenfeld.wetter is not listed in per-application setting
+12-23 00:47:37.133  6886  6886 V GraphicsEnvironment: de.lengenfeld.wetter is not listed in ANGLE allowlist or settings, returning default
+12-23 00:47:37.347   612  1560 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:37.347   612   657 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-23 00:47:37.348   612   657 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-23 00:47:37.371   612   657 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-23 00:47:37.372   612   657 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-23 00:47:37.402   612   657 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:37.453  6886  6907 I Wetter  : fused: Wert, 100 m, 0 s alt
+12-23 00:47:37.478   612  1560 D CoreBackPreview: Window{6aac7de u0 de.lengenfeld.wetter/de.lengenfeld.wetter.App}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f64fccb, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 00:47:37.607   612  1560 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:47:37.856   612   668 I ActivityTaskManager: Displayed de.lengenfeld.wetter/.App for user 0: +1s441ms
+12-23 00:47:37.876   612  1381 D CoreBackPreview: Window{726a782 u0 Splash Screen de.lengenfeld.wetter EXITING}: Setting back callback null
+12-23 00:47:37.885   612  1755 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-23 00:47:37.967   612   771 I ImeTracker: de.lengenfeld.wetter:dc7ce897: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-23 00:47:38.006  1534  1534 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=de.lengenfeld.wetter, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-23 00:47:38.009   612  1755 W PackageConfigPersister: App-specific configuration not found for packageName: de.lengenfeld.wetter and userId: 0
+12-23 00:47:38.023  6886  6886 I ImeTracker: de.lengenfeld.wetter:dc7ce897: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-23 00:47:40.073   612  1755 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:47:40.074   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:47:40.089  6886  6906 W ngenfeld.wetter: Long monitor contention with owner Thread-3 (6911) at android.widget.RemoteViews de.lengenfeld.wetter.Widget.baue(android.content.Context, de.lengenfeld.wetter.Daten, de.lengenfeld.wetter.Wetter, android.graphics.Bitmap, float, float, int, boolean)(Widget.java:120) waiters=0 in android.widget.RemoteViews de.lengenfeld.wetter.Widget.baue(android.content.Context, de.lengenfeld.wetter.Daten, de.lengenfeld.wetter.Wetter, android.graphics.Bitmap, float, float, int, boolean) for 2.546s
+12-23 00:47:41.541   612  1381 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:41.585   612  1381 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:47:41.601   612  1381 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:47:41.601   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:47:41.602  6886  6907 I Wetter  : Stand unterwegs, Standort ok, gut true, 4242 ms
+12-23 00:47:41.607  6886  6915 I Wetter  : fused: Wert, 100 m, 4 s alt
+12-23 00:47:41.616   612  1381 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:48.965   612  1381 I AppWidgetServiceImpl: startListening() 0
+12-23 00:47:49.157   612   668 V WindowManager:         {WCT{RemoteToken{b033c39 Task{201585d #25 type=standard I=de.lengenfeld.wetter/.App}}} m=TO_BACK f=NONE leash=Surface(name=Task=25)/@0xbdbf532 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-23 00:47:49.831   612  1913 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:49.842   612  1913 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:47:51.295   612  1913 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:47:51.295   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:47:51.296  6886  6915 I Wetter  : Stand unterwegs, Standort ok, gut true, 9693 ms
+12-23 00:47:51.302  6886  6916 I Wetter  : fused: Wert, 100 m, 13 s alt
+12-23 00:47:51.305   612  1913 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:51.320   612  1913 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:47:51.351   612   657 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:47:51.356  6886  6916 I Wetter  : Stand unterwegs, Standort ok, gut true, 60 ms
+12-23 00:47:51.364   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:47:53.870   612  1913 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:53.883   612  1913 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:47:53.894   612  1913 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:47:53.896   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:47:57.747   612  1914 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:47:57.760   612  1914 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:47:57.771   612  1560 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:47:57.772   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:48:01.664   612  1914 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:48:01.678   612  1914 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:48:01.693   612  1914 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:48:01.694   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
+12-23 00:48:05.510   612  1912 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-23 00:48:05.523   612  1912 I AppWidgetServiceImpl: getAppWidgetOptions() 0
+12-23 00:48:05.536   612  1912 I AppWidgetServiceImpl: updateAppWidgetIds() 0
+12-23 00:48:05.537   612   955 D AppWidgetServiceImpl: Trying to notify widget update for package de.lengenfeld.wetter with widget id: 2
