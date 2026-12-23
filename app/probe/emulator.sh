@@ -5,7 +5,7 @@ A=/tmp/aus; mkdir -p $A; P=de.lengenfeld.wetter
 adb wait-for-device; adb shell settings put global window_animation_scale 0
 adb shell settings put global hide_error_dialogs 1; sleep 10; adb install -g -r /tmp/probe.apk
 adb logcat -c
-adb shell am start -W -n $P/.Probe; for i in $(seq 40); do adb logcat -d -s Probe | grep -q -E "FERTIG|FEHLER" && break; sleep 2; done
+adb shell am start -W -n $P/.Probe; for i in $(seq 100); do adb logcat -d -s Probe | grep -q -E "FERTIG|FEHLER" && break; sleep 2; done
 adb logcat -d -s Probe > $A/probe.txt; adb pull /sdcard/Android/data/$P/files $A/probe
 adb shell cmd location set-location-enabled true
 ort() { for i in 1 2 3 4 5 6; do adb emu geo fix $2 $3; sleep 1; done; adb shell am force-stop $P; adb shell am start -n $P/.App; for i in $(seq 8); do adb emu geo fix $2 $3; sleep 4; done; sleep 12; adb exec-out screencap -p > $A/$1.png; }

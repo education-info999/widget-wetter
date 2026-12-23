@@ -33,7 +33,7 @@ final class Lage {
     if ((nassC || r1 >= 0.3) && t > 1) nass = nassC ? 1 : 0.7;
     // Die Scheibe beschlägt, wenn es draußen kalt und feucht ist: bei Nebel, kaltem Regen, Schneefall und an kalten Morgen
     beschlag = c == 45 || c == 48 ? 0.75 : (nassC || schneeC) && t < 10 ? klemm((11 - t) / 12, 0.2, 0.75) : t < 5 && std >= 5 && std < 10 ? 0.4 : 0; if (v != null && v.beschlag > 0) beschlag = v.beschlag;
-    if (t >= o.hitzeAb) hitze = Math.min(1, (t - o.hitzeAb + 2) / 11) * tag;
+    if (t >= o.hitzeAb && trocken) hitze = Math.min(1, (t - o.hitzeAb + 2) / 11) * tag;
     if (trocken && hell && flora && (m == 4 || m == 5)) blueten = 1;
     if (trocken && flora && (m == 10 || m == 11)) laub = 0.35 + wind; if (wind > 0.9 && flora && m >= 5 && trocken) laub = Math.max(laub, 0.7);
     if (trocken && hell && w.pollenHeute >= 10) pollen = klemm(w.pollenHeute / 60, 0.3, 1);

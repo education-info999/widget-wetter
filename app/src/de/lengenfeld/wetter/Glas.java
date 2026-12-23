@@ -63,7 +63,7 @@ final class Glas {
     for (float[] p : punkte(wisch, jetzt)) {
       // ein Wisch mit dem Finger: mehrere weiche Kreise auf einem leichten Bogen
       Random z = new Random((long) (p[0] * 991 + p[1] * 7919)); float neigung = (z.nextFloat() - 0.5f) * 0.5f;
-      for (int i = -5; i <= 5; i++) { float x = p[0] * W + i * 5.6f, y = p[1] * H + i * 5.6f * neigung + i * i * 0.28f, r = 15 - Math.abs(i) * 0.55f; kreis(f, x * GW / W, y * GH / H, r * GW / W, r * GH / H); }
+      for (int i = -6; i <= 6; i++) { float x = p[0] * W + i * 6.4f, y = p[1] * H + i * 6.4f * neigung + i * i * 0.26f, r = 21 - Math.abs(i) * 0.7f; kreis(f, x * GW / W, y * GH / H, r * GW / W, r * GH / H); }
     }
     int[] d = new int[f.length]; for (int i = 0; i < d.length; i++) d[i] = 0xFF000000 | Math.round(255 * Math.min(1, f[i])) << 16; return Bitmap.createBitmap(d, GW, GH, Bitmap.Config.ARGB_8888);
   }
