@@ -1,0 +1,8 @@
+/usr/local/lib/android/sdk/build-tools/37.0.0 /usr/local/lib/android/sdk/platforms/android-36/android.jar
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+-rw-r--r-- 1 runner runner 21323714 Dec 23 00:03 /tmp/unsigniert.apk
+/usr/local/lib/android/sdk/build-tools/37.0.0 /usr/local/lib/android/sdk/platforms/android-36/android.jar
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+-rw-r--r-- 1 runner runner 21758873 Dec 23 00:04 /tmp/probe0.apk
