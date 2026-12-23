@@ -6,6 +6,8 @@ permissions: {contents: write}
 jobs:
   p:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy: {fail-fast: false, matrix: {api: ['31', '36', '37.0']}}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
       - run: |
@@ -15,24 +17,13 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d   # v2
         continue-on-error: true
         with:
-          api-level: '37.0'
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_7
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            adb shell cmd location set-location-enabled true
-            adb emu geo fix 11.184 48.892
-            adb install -g alt.apk >> /tmp/a/p.txt 2>&1
-            adb shell am start -W -n de.lengenfeld.wetter/.App >> /tmp/a/p.txt 2>&1
-            for i in 1 2 3 4 5 6 7 8 9 10 11 12; do adb emu geo fix 11.184 48.892; sleep 4; done
-            sleep 25; adb exec-out screencap -p > /tmp/a/s1.png
-            adb install -r app.apk >> /tmp/a/p.txt 2>&1
-            adb shell am start -W -n de.lengenfeld.wetter/.App >> /tmp/a/p.txt 2>&1
-            for i in 1 2 3 4 5 6; do adb emu geo fix 11.184 48.892; sleep 4; done
-            sleep 20; adb exec-out screencap -p > /tmp/a/s2.png
-            adb logcat -d | grep -E "FATAL|AndroidRuntime.*lengenfeld" >> /tmp/a/p.txt || true
+          script: bash pruefen.sh
       - if: always()
         run: |
-          cd /tmp/a && git init -q -b test-pruefung && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm p
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-pruefung
+          cd /tmp/a && git init -q -b test-pruefung5-${{ matrix.api }} && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm p
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-pruefung5-${{ matrix.api }}
